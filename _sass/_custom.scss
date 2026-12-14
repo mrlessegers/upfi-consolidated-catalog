@@ -615,9 +615,14 @@ $v-aat: #7a5a2b; $v-geo: #5a4f86; $v-wd: #006699; $v-fiaf: #2f5d50; $v-grey: #5d
 .upfi-pk .upfi-pk-row { display: block; }
 .upfi-edtf { font-size: .8rem; margin-top: .3rem; min-height: 1.2rem;
   .muted { color: var(--upfi-muted); } .ok { color: $v-fiaf; font-weight: 600; } .warn { color: var(--upfi-accent); font-weight: 600; } }
-.upfi-cr-row { grid-template-columns: 1.4fr 1fr 3.2rem 4.6rem 2rem; }
-.upfi-cr-row .cr-wd { font-size: .62rem; font-weight: 700; letter-spacing: .04em; color: $v-wd; border: 1px solid rgba($v-wd, .4); background: var(--upfi-surface); padding: .2rem .25rem; }
-.upfi-cr-row .cr-wd.is-linked { background: $v-wd; color: #fff; font-family: SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; }
+.upfi-cr-row { grid-template-columns: 1.4fr 1fr 3.2rem 4.8rem 2rem; }
+.upfi-cr-row .cr-namewrap { position: relative; }
+.upfi-cr-row .cr-namewrap .opt-h { padding: .35rem .75rem .2rem; font-size: .68rem; font-weight: 700; color: var(--upfi-muted); }
+.upfi-cr-row .upfi-drop .opt.ext.wd { color: $v-wd; }
+.upfi-cr-row .cr-src { font-size: .6rem; font-weight: 700; letter-spacing: .04em; border-radius: 2px; padding: .2rem .25rem; border: 1px solid var(--upfi-rule); background: var(--upfi-surface); color: var(--upfi-muted); min-height: 1.6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upfi-cr-row .cr-src.is-none { visibility: hidden; }
+.upfi-cr-row .cr-src.is-lc { background: $lc-blue; border-color: $lc-blue; color: #fff; }
+.upfi-cr-row .cr-src.is-wd { background: $v-wd; border-color: $v-wd; color: #fff; font-family: SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; }
 .upfi-credits-edit > .upfi-ext { margin-top: .4rem; }
 /* item page tags */
 .upfi-pill-lc.upfi-v-aat { background: $v-aat; }
@@ -630,3 +635,4 @@ $v-aat: #7a5a2b; $v-geo: #5a4f86; $v-wd: #006699; $v-fiaf: #2f5d50; $v-grey: #5d
 .upfi-cr-linked .upfi-pill-lc, .upfi-edtf-raw .upfi-pill-lc, dd > .upfi-pill-lc.upfi-v-pbcore {
   border-radius: 2px; margin: 0 0 0 .35rem; padding: .05rem .3rem; font-size: .54rem; vertical-align: .12em; display: inline-block; }
 .upfi-edtf-raw { color: var(--upfi-muted); font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; margin-left: .4rem; }
+.upfi-cr-row .cr-namewrap .upfi-drop { right: auto; width: max(100%, 24rem); }

@@ -5,7 +5,7 @@
  *   data-authority="aat"       Getty Art & Architecture Thesaurus (vocab.getty.edu SPARQL)
  *   data-authority="geonames"  GeoNames places (needs a free GeoNames username in _config.yml: geonames-username)
  *   data-authority="iso639"    ISO 639-2 languages (static list, Philippine languages first)
- *   credits rows               Wikidata people lookup for each credited name
+ *   credits rows               each name from the catalog (local), LC name authorities or Wikidata
  *   [name=date]                EDTF date helper (Extended Date/Time Format, Library of Congress)
  *   data-vocab-badge           a source tag on plain dropdowns (FIAF, PBCore, ISO 3166)
  *
@@ -144,33 +144,89 @@
     redraw();
   }
 
-  /* ---------- Wikidata for credited people ---------- */
+  /* ---------- Credits: each name from the catalog (local), LC names or Wikidata ---------- */
   function wdPeople(q) {
     return fetch("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&type=item&limit=8&search=" + encodeURIComponent(q))
       .then(function (r) { return r.json(); }).then(function (j) {
         return (j.search || []).map(function (s) { return { label: s.label, uri: "http://www.wikidata.org/entity/" + s.id, id: s.id, note: s.description || "" }; });
       }, function () { throw new Error("Wikidata could not be reached. Try again in a moment."); });
   }
+  function crNames() {
+    var L = window.UPFI_LISTS || {}, c = {};
+    (L.persons || []).concat(L.corporate || []).forEach(function (x) { c[x[0]] = (c[x[0]] || 0) + x[1]; });
+    return Object.keys(c).map(function (k) { return [k, c[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+  }
+  function srcOf(uri) { return !uri ? "local" : uri.indexOf("wikidata.org") > -1 ? "wd" : "lc"; }
   function creditRows() {
+    var names = null;
     document.querySelectorAll(".upfi-cr-row").forEach(function (row) {
-      if (row.querySelector(".cr-wd")) { return; }
-      var b = el("button", "btn btn-sm cr-wd", "WD"); b.type = "button"; b.title = "Find this person or body in Wikidata";
+      if (row.querySelector(".cr-src")) { return; }
+      var input = row.querySelector(".cr-name"), wrap = el("div", "cr-namewrap"), drop = el("div", "upfi-drop"), active = -1;
+      input.parentNode.insertBefore(wrap, input); wrap.appendChild(input); wrap.appendChild(drop);
+      input.placeholder = "Search names, e.g. Brocka";
+      var b = el("button", "cr-src"); b.type = "button";
       row.insertBefore(b, row.querySelector(".cr-del"));
-      function mark() { var n = row.querySelector(".cr-name").value.trim(), u = links()[n]; b.classList.toggle("is-linked", !!u); b.textContent = u ? u.split("/").pop() : "WD"; }
-      row.querySelector(".cr-name").addEventListener("input", mark); mark();
-      b.addEventListener("click", function () {
-        var name = row.querySelector(".cr-name").value.trim(); if (!name) { return; }
-        var q = name.indexOf(",") > -1 ? name.split(",").slice(0, 2).reverse().join(" ").trim() : name;
+      function mark() {
+        var n = input.value.trim(), u = links()[n], k = srcOf(u);
+        b.className = "cr-src is-" + (n ? k : "none");
+        b.textContent = !n ? "" : k === "wd" ? u.split("/").pop() : k === "lc" ? "LCNAF" : "Local";
+        b.title = !n ? "" : u ? "Linked to " + u + ". Click to unlink." : "A local name, not linked to LC or Wikidata.";
+      }
+      function pick(label, uri) {
+        var old = input.value.trim(); if (old && old !== label) { setLink(old, ""); }
+        input.value = label; setLink(label, uri || ""); input.dispatchEvent(new Event("input", { bubbles: true })); mark(); close();
+      }
+      function close() { drop.classList.remove("open"); active = -1; }
+      function draw() {
+        var q = input.value.trim(), w = norm(q).split(" ").filter(Boolean); if (!q) { close(); return; }
+        names = names || crNames();
+        var known = (window.UPFI_LISTS || {}).lcshUris || {};
+        var hits = names.filter(function (x) { var n = norm(x[0]); return w.every(function (t) { return n.indexOf(t) > -1; }); }).slice(0, 6);
+        drop._hits = hits;
+        drop.innerHTML = '<div class="opt-h">In the catalog</div>' + (hits.length ? hits.map(function (x, i) {
+          var u = known[x[0]] || links()[x[0]];
+          return '<div class="opt" data-i="' + i + '"><span>' + esc(x[0]) + '</span><small>' + (u ? (srcOf(u) === "wd" ? "Wikidata · " : "LC · ") : "") + x[1] + " record" + (x[1] == 1 ? "" : "s") + "</small></div>";
+        }).join("") : '<div class="opt-msg">No name in the catalog matches.</div>') +
+          '<div class="opt ext" data-ext="lc">Search Library of Congress names for “' + esc(q) + '”</div>' +
+          '<div class="opt ext wd" data-ext="wd">Search Wikidata for “' + esc(q) + '”</div>' +
+          '<div class="opt add" data-add="1">Keep “' + esc(q) + '” as a local name</div>';
+        drop.classList.add("open"); active = -1;
+      }
+      function choose(o) {
+        var q = input.value.trim();
+        if (o.dataset.ext) { remote(o.dataset.ext, q); close(); return; }
+        if (o.dataset.add) { pick(q, ""); return; }
+        var x = drop._hits[+o.dataset.i], known = (window.UPFI_LISTS || {}).lcshUris || {};
+        pick(x[0], known[x[0]] || links()[x[0]] || "");
+      }
+      function remote(kind, q) {
         var box = row.closest(".upfi-credits-edit"), p = box.querySelector(":scope > .upfi-ext") || box.appendChild(el("div", "upfi-ext"));
-        p.innerHTML = '<div class="upfi-ext-h"><span>Wikidata people and organisations · “' + esc(q) + '”</span><button type="button" title="Close">&times;</button></div><div class="upfi-ext-b"><div class="upfi-ext-msg">Searching…</div></div>';
+        var wq = q.indexOf(",") > -1 ? q.split(",").slice(0, 2).reverse().join(" ").trim() : q;
+        p.innerHTML = '<div class="upfi-ext-h"><span>' + (kind === "wd" ? "Wikidata people and organisations · “" + esc(wq) : "Library of Congress names · “" + esc(q)) + '”</span><button type="button" title="Close">&times;</button></div><div class="upfi-ext-b"><div class="upfi-ext-msg">Searching…</div></div>';
         p.classList.add("open"); p.querySelector(".upfi-ext-h button").onclick = function () { p.classList.remove("open"); };
         var body = p.querySelector(".upfi-ext-b");
-        wdPeople(q).then(function (hits) {
-          if (!hits.length) { body.innerHTML = '<div class="upfi-ext-msg">No Wikidata match. That is fine for most student crews.</div>'; return; }
-          body.innerHTML = hits.map(function (h, i) { return '<div class="xr" data-i="' + i + '"><div class="h">' + esc(h.label) + ' <small class="text-muted">' + esc(h.id) + '</small></div><div class="src">' + esc(h.note) + ' · <a href="https://www.wikidata.org/wiki/' + esc(h.id) + '" target="_blank" rel="noopener">view</a></div></div>'; }).join("");
-          body.querySelectorAll(".xr").forEach(function (r) { r.addEventListener("click", function (e) { if (e.target.tagName === "A") { return; } setLink(name, hits[+r.dataset.i].uri); mark(); p.classList.remove("open"); }); });
+        var go = kind === "wd" ? wdPeople(wq) : window.UPFIAuthority.lookupNames(q, "name").then(function (h) { return h.map(function (x) { return { label: x.label, uri: x.uri, id: x.uri.split("/").pop(), note: x.see ? "also: " + x.see : "" }; }); },
+          function () { throw new Error("The Library of Congress could not be reached. Try again in a moment."); });
+        go.then(function (hits) {
+          if (!hits.length) { body.innerHTML = '<div class="upfi-ext-msg">No match. Keep it as a local name; that is fine for most student crews.</div>'; return; }
+          body.innerHTML = hits.map(function (h, i) { return '<div class="xr" data-i="' + i + '"><div class="h">' + esc(h.label) + ' <small class="text-muted">' + esc(h.id) + '</small></div><div class="src">' + esc(h.note) + (h.note ? " · " : "") + '<a href="' + esc(kind === "wd" ? "https://www.wikidata.org/wiki/" + h.id : h.uri) + '" target="_blank" rel="noopener">view</a></div></div>'; }).join("");
+          body.querySelectorAll(".xr").forEach(function (r) { r.addEventListener("click", function (e) { if (e.target.tagName === "A") { return; } var h = hits[+r.dataset.i];
+            /* LC: use the authorized form; Wikidata: keep the name as typed (inverted), link the Q-number */
+            pick(kind === "wd" ? q : h.label, h.uri); p.classList.remove("open"); }); });
         }).catch(function (e) { body.innerHTML = '<div class="upfi-ext-msg">' + esc(e.message) + "</div>"; });
+      }
+      input.addEventListener("input", function () { mark(); draw(); });
+      input.addEventListener("focus", draw);
+      input.addEventListener("blur", function () { setTimeout(close, 180); });
+      input.addEventListener("keydown", function (ev) {
+        var opts = drop.querySelectorAll(".opt"); if (!drop.classList.contains("open")) { return; }
+        if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); active = Math.max(0, Math.min(opts.length - 1, active + (ev.key === "ArrowDown" ? 1 : -1))); opts.forEach(function (o, i) { o.classList.toggle("active", i === active); }); }
+        else if (ev.key === "Enter") { ev.preventDefault(); if (active > -1) { choose(opts[active]); } else { close(); } }
+        else if (ev.key === "Escape") { close(); }
       });
+      drop.addEventListener("mousedown", function (ev) { var o = ev.target.closest(".opt"); if (o) { ev.preventDefault(); choose(o); } });
+      b.addEventListener("click", function () { var n = input.value.trim(); if (n && links()[n]) { setLink(n, ""); mark(); } else { input.focus(); draw(); } });
+      mark();
     });
   }
 
