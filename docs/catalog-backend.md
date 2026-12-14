@@ -28,14 +28,17 @@ One-time setup takes about 15 minutes. Use the archive's Google account througho
 
 ## 3. A Google sign-in client ID
 
-1. Open <https://console.cloud.google.com/>, create a project (e.g. `UPFI Catalog`).
-2. **APIs & Services → OAuth consent screen:** User type **External**, app name `UPFI Catalog`,
-   your e-mail as support and developer contact. Save. (No scopes are needed; publish the app
-   so it is not limited to test users.)
-3. **APIs & Services → Credentials → Create credentials → OAuth client ID.**
-   Application type **Web application.** Under **Authorized JavaScript origins** add
-   `https://mrlessegers.github.io` (and any custom domain you use later). Create, and copy the **Client ID**
-   (it ends in `.apps.googleusercontent.com`).
+In <https://console.cloud.google.com/> create a project (e.g. `UPFI Catalog`), then open **Google Auth Platform**:
+
+1. **Branding:** app name `UPFI Catalog`, your support e-mail, and
+   - Application home page: `https://mrlessegers.github.io/upfi-consolidated-catalog/`
+   - Privacy policy and Terms of service: `https://mrlessegers.github.io/upfi-consolidated-catalog/privacy.html`
+   - Authorized domains: `mrlessegers.github.io`
+   - Developer contact: your e-mail. **Save.**
+2. **Audience:** User type **External**, then **Publish app** (no verification is needed: the site only asks
+   for name and e-mail). Or stay in *Testing* and add each cataloger under **Test users** (up to 100).
+3. **Clients → Create client → Web application.** Authorized JavaScript origins: `https://mrlessegers.github.io`.
+   No redirect URIs. Create, and copy the **Client ID** (ends in `.apps.googleusercontent.com`).
 
 ## 4. Script properties and deploy
 
