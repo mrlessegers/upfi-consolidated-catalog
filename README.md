@@ -14,7 +14,7 @@ Site (once Pages is on): https://mrlessegers.github.io/upfi-consolidated-catalog
 | Format pages | `/formats/digital.html`, `umatic`, `vhs`, `betamax`, `poster`, `still`, `script`, `prmaterial`, `object`, `document` | One HTML page per format, each with the browse sorter |
 | Browse sorter | every format page and `/browse.html` | Search box, facet filters (collection, genre, form, object type, decade, etc.), “has media” switch, sort (title, date, accession no., recently catalogued), grid/list view, shareable URLs |
 | Item pages | `/item.html?id=…` | CollectionBuilder item view, plus “Request access to this item” |
-| Request access | `/request-access.html` | Public form for viewing, reproductions, permissions and cataloger accounts |
+| Request access | `/request-access.html` | Public form for research viewing requests |
 | Catalogers | `/cataloger/` | Sign-in and dashboard, then the add forms: **Add AV Material** (Digital, U-Matic, VHS, Betamax), **Add Posters**, **Add Stills**, **Add Script**, **Add PR Materials**, **Add Objects**, **Add Documents** |
 
 All 809 existing records were imported (see *Sources* below). VHS, Betamax, Stills, Scripts and Objects start empty.

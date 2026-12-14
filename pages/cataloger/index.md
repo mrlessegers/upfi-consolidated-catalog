@@ -30,7 +30,7 @@ sitemap: false
     <div class="upfi-panel upfi-panel-muted">
       <h2 class="h5">First time? Get a token (2 minutes)</h2>
       <ol class="small mb-3">
-        <li>Ask the catalog administrator to add your GitHub account as a collaborator, or <a href="{{ '/request-access.html' | relative_url }}?type=cataloger">request cataloger access</a>.</li>
+        <li>Ask the catalog administrator to add your GitHub account as a collaborator.</li>
         <li>Accept the invitation e-mail from GitHub.</li>
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
         <li>Name it “UPFI catalog”, set an expiry (90 days is sensible).</li>

@@ -7,7 +7,7 @@ permalink: /request-access.html
 <div class="row g-4">
 <div class="col-lg-8">
 <h1 class="upfi-title">Request access</h1>
-<p class="lead">Most holdings of the UPFI Film Archives and Library are available for research viewing on site, by appointment. Use this form to request viewing, a reproduction, permission to use material, or a cataloger account.</p>
+<p class="lead">Most holdings of the UPFI Film Archives and Library are available for research viewing on site, by appointment. Use this form to request a research viewing appointment.</p>
 
 <form id="accessForm" class="upfi-form" novalidate>
   <fieldset class="upfi-fieldset">
@@ -23,14 +23,7 @@ permalink: /request-access.html
   <fieldset class="upfi-fieldset">
     <legend>Your request</legend>
     <div class="row g-3">
-      <div class="col-md-6"><label class="form-label" for="a_type">Type of request *</label>
-        <select class="form-select" id="a_type" name="request_type" required>
-          <option value="viewing">Research viewing on site</option>
-          <option value="reproduction">Reproduction / digital copy</option>
-          <option value="use">Use in a publication, exhibition or production</option>
-          <option value="cataloger">Cataloger account (UPFI staff and volunteers)</option>
-        </select></div>
-      <div class="col-md-6" id="ghRow"><label class="form-label" for="a_gh">GitHub username</label><input class="form-control" id="a_gh" name="github" placeholder="Needed for cataloger accounts"></div>
+      <input type="hidden" id="a_type" name="request_type" value="viewing">
       <div class="col-12" id="itemsRow">
         <label class="form-label" for="a_items">Items requested</label>
         <div id="itemChips" class="mb-2"></div>
@@ -41,7 +34,7 @@ permalink: /request-access.html
       <div class="col-12"><label class="form-label" for="a_purpose">Purpose of request *</label><textarea class="form-control" id="a_purpose" name="purpose" rows="4" required></textarea></div>
       <div class="col-12"><div class="form-check">
         <input class="form-check-input" type="checkbox" id="a_agree" name="agree" value="yes" required>
-        <label class="form-check-label" for="a_agree">I agree to follow the archive's access and reproduction policies and to credit the UPFI Film Archives and Library. *</label>
+        <label class="form-check-label" for="a_agree">I agree to follow the archive's access policies and to credit the UPFI Film Archives and Library. *</label>
       </div></div>
     </div>
   </fieldset>
@@ -88,15 +81,6 @@ var upfiTitles = {
     ids.splice(ids.indexOf(e.target.dataset.id), 1);
     sessionStorage.setItem("upfiRequestItems", JSON.stringify(ids)); drawChips();
   });
-
-  var typeSel = document.getElementById("a_type");
-  if (p.get("type")) { typeSel.value = p.get("type"); }
-  function syncType() {
-    var cat = typeSel.value === "cataloger";
-    document.getElementById("ghRow").classList.toggle("d-none", !cat);
-    document.getElementById("itemsRow").classList.toggle("d-none", cat);
-  }
-  typeSel.addEventListener("change", syncType); syncType();
 
   function payload() {
     var d = {};
