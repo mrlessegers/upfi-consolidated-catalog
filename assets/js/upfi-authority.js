@@ -124,6 +124,7 @@
   function prune() {
     var used = {};
     document.querySelectorAll("[data-authority]").forEach(function (f) { split(f.value).forEach(function (t) { used[t] = 1; }); });
+    document.querySelectorAll('[name="credits"]').forEach(function (f) { split(f.value).forEach(function (t) { used[t.split("|")[0].trim()] = 1; }); });
     var m = readLinks(), ch = false;
     Object.keys(m).forEach(function (k) { if (!used[k]) { delete m[k]; ch = true; } });
     if (ch) { writeLinks(m); }
@@ -457,10 +458,10 @@
     store = $("f_lc_authorities");
     document.querySelectorAll("[data-authority]").forEach(function (f) {
       var k = f.getAttribute("data-authority");
-      if (k === "lcsh") { lcshBuilder(f); } else if (k === "wikidata") { wikidata(f); } else { picker(f); }
+      if (k === "lcsh") { lcshBuilder(f); } else if (k === "wikidata") { wikidata(f); } else if (NAME_TITLES[k] || k === "local") { picker(f); }
     });
   }
-  function refresh() { document.querySelectorAll("[data-authority]").forEach(function (f) { if (f.upfiRefresh) { f.upfiRefresh(); } }); }
+  function refresh() { document.querySelectorAll("[data-authority]").forEach(function (f) { var k = f.getAttribute("data-authority"); if (f.upfiRefresh && (NAME_TITLES[k] || k === "local" || k === "lcsh" || k === "wikidata")) { f.upfiRefresh(); } }); }
 
   window.UPFIAuthority = { init: init, refresh: refresh, lookupNames: lookupNames, lookupLcsh: lookupLcsh, lookupFilms: lookupFilms };
 })();

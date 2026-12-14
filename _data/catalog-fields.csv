@@ -5,6 +5,7 @@ alternative,Alternative / Other Titles,text,,"Other titles, translated titles or
 source,Collection,text,,"Collection the item belongs to, e.g. U-matic Core Collection, UPFI Student Thesis AV Collection.",
 object_type,Object Type,select,,FIAF object type for this category.,
 object_subtype,Object Sub-type,text,,"Narrower type, e.g. Cameras 35 mm, letters.",
+object_type_aat,Object Type (Getty AAT),text,,"The matching Getty Art & Architecture Thesaurus term, e.g. posters, brochures, lobby cards. Shared with museums and archives worldwide.",aat
 analog_digital,Form,select,Analog;Digital;Analog and digital,"Whether the item held is analog, digital, or both.",
 release_type,Release Type,select,Theatrical;Television;Home video;Festival;Re-release;Not applicable,,
 creator,Creator / Main Agent,text,,"Main creator(s), inverted, e.g. Moreno, Virginia R., 1925-2021. Separate with semicolons. Search names already in the catalog, or the Library of Congress name authorities.",name
@@ -17,17 +18,18 @@ adviser,Thesis Adviser,text,,"Search names already in the catalog, or the Librar
 photographer,Photographer,text,,"Search names already in the catalog, or the Library of Congress personal names.",person
 constituents,Constituents,text,,People depicted on the object or names printed on it. Separate with semicolons.,
 manufacturer,Manufacturer / Maker,text,,"Search organisations already in the catalog, or the Library of Congress corporate names.",corporate
-date,Date,text,,"YYYY-MM-DD, YYYY-MM, YYYY or a decade such as 1980s.",
-pub_place,Place of Production / Country of Origin,text,,"e.g. Quezon City, Philippines",
+date,Date,text,,"EDTF, the Library of Congress date format: 1985, 1985-04-12, 1985~ (about), 1985? (uncertain), 198X (the 1980s), 1982-01/1982-03 (range).",
+pub_place,Place of Production,text,,"City or town of production. Search places already in the catalog, then GeoNames. Put the country in Country of Production.",geonames
+country,Country of Production,iso3166,,"ISO 3166 country list, the same list FIAFcore uses for countries. Philippines is listed first.",
 publisher,Production Company / Publisher / Broadcaster,text,,"Search organisations already in the catalog, or the Library of Congress corporate names.",corporate
-language,Language(s),text,,e.g. English; Filipino. Use No dialogue for films without speech.,
+language,Language(s),text,,Pick from ISO 639-2 (Philippine languages listed first). Use No dialogue (zxx) for films without speech.,iso639
 description,Description / Summary,textarea,,Free-text description of content.,
 contents,Contents / Scope,textarea,,"Segments with time codes, headings, or what the file contains.",
 subject,Subjects (local terms),text,,"Local subject terms used across the UPFI catalog. Search the terms already in use, or add a new one.",local
 lcsh_subject,LC Subject Headings,text,,"Library of Congress Subject Headings, built heading -- subdivision -- subdivision and stored as LC writes them.",lcsh
-genre,Genre,text,,e.g. Narrative; Documentary; Animation; Experimental,
-form,Form,text,,e.g. Short films; Event coverage; Unedited footage,
-location,Location(s) Depicted,text,,"Places shown, e.g. Manila (Philippines). Separate with semicolons.",
+genre,Genre,text,,"Library of Congress Genre/Form Terms, e.g. Documentary films; Animated films; Experimental films. Search the terms already used, then LCGFT. Local terms such as Narrative stay allowed.",lcgft
+form,Form,text,,"Form of the work, e.g. Short films; Television programs; Interviews. FIAF forms (Short Film, Feature Film, Home Movie, Trailer) map to these LCGFT terms.",lcgft
+location,Location(s) Depicted,text,,"Places shown. Search places already in the catalog, then GeoNames; the GeoNames link is stored.",geonames
 related_work,Related Film / Cinematographic Work,text,,Film(s) this item relates to. Separate with semicolons.,
 wikidata,Wikidata (film),text,,"Search Wikidata by film title. Results show country, director and year; the Q-number is stored.",wikidata
 related_person,Related Person(s),text,,"Search names already in the catalog, or the Library of Congress personal names.",person
@@ -43,6 +45,7 @@ sound,Sound,select,Sound;Silent;Mute;Unknown,,
 sound_channels,Sound Channels,select,Mono;Stereo;Multi-channel;Unknown,,
 aspect_ratio,Aspect Ratio,text,,"e.g. 4:3, 16:9, 1.85:1",
 generation,Generation,select,Original;Master;Submaster;Copy;Access copy;Unknown,,
+item_status,Item Status,select,Preservation;Access,"FIAFcore item status: is this copy kept for preservation, or used for access and viewing?",
 sequence,Part / Sequence,text,,"e.g. 1 of 3, Reel 2, version 4",
 digital_file,Digital File Name,text,,File name or path of the preservation or access file.,
 file_specs,Digital Specifications,text,,"Container, codec, resolution, frame rate, bit depth, file size.",

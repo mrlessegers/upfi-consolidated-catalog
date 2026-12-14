@@ -50,6 +50,8 @@ catalog-objects-path: objects
 # and the Google OAuth client ID here. Who may sign in is the "Catalogers" tab of
 # the admin Google Sheet; put that sheet's URL in catalog-admin-sheet.
 catalog-backend: https://script.google.com/macros/s/AKfycbxbcLV3LVVJvh_T7osicmvvbQFPgXDEZifl_51rRsTszla-plUeMWvbt7EdJzMt2Wr8iw/exec
+# Free GeoNames account name for the place pickers (https://www.geonames.org/login, then enable web services)
+geonames-username:
 google-client-id: 949901394050-rpssvvdqiffc94si4b7msp0nvnki9eds.apps.googleusercontent.com
 catalog-admin-sheet: 
 # Access requests go to the same web app unless another URL is given here.

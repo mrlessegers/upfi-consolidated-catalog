@@ -599,3 +599,34 @@ html[data-theme="dark"] {
 .upfi-cr-row .cr-tag { font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--upfi-muted); text-align: center; }
 .upfi-cr-row .cr-tag.is-fiaf { background: #2f5d50; color: #fff; padding: .1rem .2rem; border-radius: 2px; }
 .upfi-cr-row .cr-del { color: var(--upfi-muted); text-decoration: none; }
+
+/* ---------- controlled vocabularies (preview): one colour per source ---------- */
+$v-aat: #7a5a2b; $v-geo: #5a4f86; $v-wd: #006699; $v-fiaf: #2f5d50; $v-grey: #5d5d63; $v-pbcore: #8a4b2a;
+.upfi-auth-badge {
+  &.v-aat { color: $v-aat; border-color: rgba($v-aat, .4); }
+  &.v-geonames { color: $v-geo; border-color: rgba($v-geo, .4); }
+  &.v-fiaf { color: $v-fiaf; border-color: rgba($v-fiaf, .45); }
+  &.v-edtf, &.v-iso3166 { color: $v-grey; border-color: rgba($v-grey, .4); }
+  &.v-pbcore { color: $v-pbcore; border-color: rgba($v-pbcore, .4); }
+}
+.upfi-chip.v { border-color: rgba($lc-blue, .45); background: var(--upfi-tint); }
+.upfi-chip.v-aat a { background: $v-aat; }
+.upfi-chip.v-geonames a { background: $v-geo; }
+.upfi-pk .upfi-pk-row { display: block; }
+.upfi-edtf { font-size: .8rem; margin-top: .3rem; min-height: 1.2rem;
+  .muted { color: var(--upfi-muted); } .ok { color: $v-fiaf; font-weight: 600; } .warn { color: var(--upfi-accent); font-weight: 600; } }
+.upfi-cr-row { grid-template-columns: 1.4fr 1fr 3.2rem 4.6rem 2rem; }
+.upfi-cr-row .cr-wd { font-size: .62rem; font-weight: 700; letter-spacing: .04em; color: $v-wd; border: 1px solid rgba($v-wd, .4); background: var(--upfi-surface); padding: .2rem .25rem; }
+.upfi-cr-row .cr-wd.is-linked { background: $v-wd; color: #fff; font-family: SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; }
+.upfi-credits-edit > .upfi-ext { margin-top: .4rem; }
+/* item page tags */
+.upfi-pill-lc.upfi-v-aat { background: $v-aat; }
+.upfi-pill-lc.upfi-v-geonames { background: $v-geo; }
+.upfi-pill-lc.upfi-v-wikidata { background: $v-wd; }
+.upfi-pill-lc.upfi-v-iso, .upfi-pill-lc.upfi-v-edtf { background: $v-grey; }
+.upfi-pill-lc.upfi-v-pbcore { background: $v-pbcore; }
+.upfi-pill-plain { pointer-events: none; }
+.upfi-cr-linked { white-space: nowrap; }
+.upfi-cr-linked .upfi-pill-lc, .upfi-edtf-raw .upfi-pill-lc, dd > .upfi-pill-lc.upfi-v-pbcore {
+  border-radius: 2px; margin: 0 0 0 .35rem; padding: .05rem .3rem; font-size: .54rem; vertical-align: .12em; display: inline-block; }
+.upfi-edtf-raw { color: var(--upfi-muted); font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; margin-left: .4rem; }

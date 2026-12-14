@@ -102,13 +102,59 @@ function displayItem(record, prev_id, next_id, compound_object) {
         order.sort(function (a, b) { return (a == "Crew") - (b == "Crew") || (a == "Advisor") - (b == "Advisor"); });
         return '<dl class="upfi-credits">' + order.map(function (r) {
             return '<div><dt>' + r + (UPFI_ACT[r] ? fiafBadge(UPFI_ACT[r]) : '') + '</dt><dd>' + by[r].map(function (n) {
-                return '<a href="{{ '/browse.html' | relative_url }}?q=' + encodeURIComponent(n) + '">' + n + '</a>';
+                var a = '<a href="{{ '/browse.html' | relative_url }}?q=' + encodeURIComponent(n) + '">' + n + '</a>', u = upfiCreditLinks[n];
+                return u ? '<span class="upfi-cr-linked">' + a + upfiTag(u) + '</span>' : a;
             }).join('<span class="upfi-credit-sep"> · </span>') + '</dd></div>';
         }).join("") + '</dl>';
     }
+    /* vocabulary source tags (preview): which scheme a stored URI belongs to */
+    var upfiCreditLinks = {};
+    function upfiScheme(uri) {
+        if (uri.indexOf("/subjects/") > -1) { return "LCSH"; }
+        if (uri.indexOf("/genreForms/") > -1) { return "LCGFT"; }
+        if (uri.indexOf("/iso639-2/") > -1) { return "ISO 639"; }
+        if (uri.indexOf("vocab.getty.edu/aat") > -1) { return "AAT"; }
+        if (uri.indexOf("geonames.org") > -1) { return "GeoNames"; }
+        if (uri.indexOf("wikidata.org") > -1) { return "Wikidata"; }
+        if (uri.indexOf("fiafcore.org") > -1) { return "FIAF"; }
+        return "LCNAF";
+    }
+    function upfiTag(uri, label) {
+        var sc = label || upfiScheme(uri), cls = sc == "FIAF" ? "upfi-pill-fiaf" : "upfi-pill-lc upfi-v-" + sc.toLowerCase().replace(/\W+/g, "");
+        return uri ? '<a class="' + cls + '" href="' + uri + '" target="_blank" rel="noopener" title="' + sc + ': ' + uri + '">' + sc + '</a>' : '<span class="' + cls + '" title="' + sc + '">' + sc + '</span>';
+    }
+    var UPFI_ISO3166 = { {%- for r in site.data.vocab-iso3166 -%}{{ r.label | jsonify }}: {{ r.code | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+    var UPFI_FIAF_TERMS = { "Preservation": "https://dev.fiafcore.org/Preservation", "Access": "https://dev.fiafcore.org/Access", "NTSC": "https://dev.fiafcore.org/NTSC", "PAL": "https://dev.fiafcore.org/PAL", "SECAM": "https://dev.fiafcore.org/SECAM" };
+    var UPFI_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    function upfiEdtf(v) {
+        v = String(v || "").trim();
+        if (v.indexOf("/") > -1) { var a = v.split("/"), x = upfiEdtf(a[0]), y = upfiEdtf(a[1]); return (a[0] && a[0] != ".." ? (x || a[0]) : "open start") + " to " + (a[1] && a[1] != ".." ? (y || a[1]) : "open end"); }
+        if (/^\d{3}X$/.test(v)) { return "the " + v.slice(0, 3) + "0s"; }
+        if (/^\d{2}XX$/.test(v)) { return (+v.slice(0, 2) + 1) + "th century"; }
+        var m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?([?~%])?$/.exec(v);
+        if (!m) { return ""; }
+        return (m[4] == "~" ? "about " : m[4] == "?" ? "possibly " : m[4] == "%" ? "possibly about " : "") + (m[3] ? +m[3] + " " : "") + (m[2] ? UPFI_MONTHS[+m[2] - 1] + " " : "") + m[1];
+    }
     function upfiVal(item, field, browse, external) {
         var v = item[field];
-        if (field == "credits") { return upfiCredits(v); }
+        if (field == "credits") { upfiCreditLinks = upfiLcLinks(item); return upfiCredits(v); }
+        if (field == "date") {
+            var h = upfiEdtf(v);
+            return h && h != v ? h + ' <span class="upfi-edtf-raw" title="Stored as an EDTF date (Library of Congress Extended Date/Time Format)">' + v + upfiTag("", "EDTF") + '</span>' : v;
+        }
+        if (field == "country") {
+            return v.split(';').map(function (c) { c = c.trim(); var code = UPFI_ISO3166[c];
+                return '<span class="upfi-pill-group"><a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?q=' + encodeURIComponent(c) + '">' + c + '</a>' + (code ? '<span class="upfi-pill-lc upfi-v-iso" title="ISO 3166 country code ' + code + ' (the list FIAFcore uses)">' + code + '</span>' : '') + '</span>';
+            }).join(' ');
+        }
+        if (UPFI_FIAF_TERMS[v] && (field == "item_status" || field == "broadcast_standard")) { return v + ' ' + upfiTag(UPFI_FIAF_TERMS[v]); }
+        if (field == "carrier") { return v + ' <span class="upfi-pill-lc upfi-v-pbcore" title="Carrier term matched to the PBCore instantiationPhysical list">PBCore</span>'; }
+        if (!browse && !external && (field == "language" || field == "pub_place" || field == "object_type_aat")) {
+            var ll = upfiLcLinks(item);
+            return v.split(';').filter(function (t) { return t.trim() != ""; }).map(function (t) { t = t.trim();
+                return ll[t] ? '<span class="upfi-pill-group"><span class="upfi-pill upfi-pill-plain">' + t + '</span>' + upfiTag(ll[t]) + '</span>' : t;
+            }).join(ll && Object.keys(ll).length ? ' ' : '; ');
+        }
         if (field == "wikidata") {
             return v.split(';').map(function (q) { return q.trim(); }).filter(function (q) { return /^Q\d+$/.test(q); }).map(function (q) {
                 return '<a class="upfi-ext-id" href="https://www.wikidata.org/wiki/' + q + '" target="_blank" rel="noopener"><span>Wikidata</span>' + q + '</a>';
@@ -121,8 +167,7 @@ function displayItem(record, prev_id, next_id, compound_object) {
                 var shown = field == "lcsh_subject" ? t.split(/\s*--\s*/).join(" -- ") : t;
                 var pill = '<a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?' + (["subject","lcsh_subject","genre","form","source","object_type"].indexOf(field) > -1 ? field : "q") + '=' + encodeURIComponent(t) + '">' + shown + '</a>';
                 if (lc[t]) {
-                    var scheme = lc[t].indexOf("/subjects/") > -1 ? "LCSH" : "LCNAF";
-                    pill = '<span class="upfi-pill-group">' + pill + '<a class="upfi-pill-lc" href="' + lc[t] + '" target="_blank" rel="noopener" title="' + scheme + ' authority record: ' + lc[t] + '">' + scheme + '</a></span>';
+                    pill = '<span class="upfi-pill-group">' + pill + upfiTag(lc[t]) + '</span>';
                 }
                 return pill;
             }).join(' ');
