@@ -13,11 +13,11 @@ $maroon: #7b1113;
 $maroon-2: #9b1c1f;
 $gold: #c9a227;
 $green: #1f5a38;
-$serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+$serif: "Space Grotesk", "Inter", system-ui, sans-serif;
 $sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
 body { background: $paper; color: $ink; font-family: $sans; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, .h1, .h2, .h3, .upfi-title { font-family: $serif; font-weight: 400; letter-spacing: -0.015em; }
+h1, h2, h3, .h1, .h2, .h3, .upfi-title { font-family: $serif; font-weight: 500; letter-spacing: -0.03em; }
 a { color: $maroon; text-underline-offset: 0.18em; }
 a:hover { color: $maroon-2; }
 .btn { border-radius: 2px; font-weight: 500; letter-spacing: 0.01em; }
@@ -37,7 +37,7 @@ a:hover { color: $maroon-2; }
 .upfi-brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .upfi-brand-name { font-family: $serif; font-size: 1.3rem; color: #fff; }
 .upfi-brand-sub { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.22em; color: $gold; margin-top: 0.3rem; }
-.upfi-amp { font-style: italic; color: $gold; }
+.upfi-amp { color: $gold; }
 .upfi-header .nav-link { color: rgba(255,255,255,.78); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 500; padding: 0.5rem 0.6rem !important; white-space: nowrap; }
 .upfi-header .nav-link:hover, .upfi-header .nav-link.active, .upfi-header .show > .nav-link { color: #fff; }
 .upfi-header .nav-link.active { box-shadow: inset 0 -2px 0 $gold; }
@@ -74,7 +74,7 @@ a:hover { color: $maroon-2; }
 .upfi-hero-stats span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(255,255,255,.6); margin-top: 0.3rem; }
 
 .upfi-home-section { padding-top: 4.5rem; padding-bottom: 1rem; }
-.upfi-home-intro { font-family: $serif; font-size: 1.32rem; line-height: 1.6; }
+.upfi-home-intro { font-family: $sans; font-size: 1.2rem; line-height: 1.65; font-weight: 400; }
 .upfi-home-intro p { margin-bottom: 1rem; }
 .upfi-kicker-dark { font-family: $sans; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: $maroon; font-weight: 600; margin-bottom: 0.9rem; }
 .upfi-callout { background: #fff; border-top: 3px solid $maroon; padding: 1.8rem; box-shadow: 0 1px 0 $rule; }
@@ -192,7 +192,7 @@ a:hover { color: $maroon-2; }
 .upfi-empty .h5 { font-family: $serif; font-size: 1.5rem; }
 
 /* ---------- collections list ---------- */
-.upfi-intro .lead { font-family: $serif; font-size: 1.3rem; max-width: 50rem; }
+.upfi-intro .lead { font-size: 1.2rem; max-width: 50rem; }
 .upfi-colllist { border-top: 1px solid $ink; }
 .upfi-colllist li { padding: 1.2rem 0; border-bottom: 1px solid $rule; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.3rem 2rem; }
 .upfi-colllist a { font-family: $serif; color: $ink; font-size: 1.45rem; text-decoration: none; }
@@ -288,7 +288,13 @@ body {
 .upfi-summary { margin-top: 0.5rem; }
 .upfi-summary .upfi-mf + .upfi-mf { margin-top: 1.2rem; }
 .upfi-summary dt { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: $maroon; font-weight: 600; margin-bottom: 0.4rem; }
-.upfi-summary dd { font-family: $serif; font-size: 1.08rem; line-height: 1.65; margin: 0; }
+.upfi-summary dd { font-family: $sans; font-size: 1rem; line-height: 1.7; margin: 0; color: #2b2823; }
 .upfi-summary dd p { margin-bottom: 0.6rem; }
 @media (max-width: 576px) { .upfi-mgroup dl { grid-template-columns: 1fr; } }
 #browse-buttons { margin-top: 2.5rem; }
+
+/* modern headings */
+.upfi-hero-title { font-weight: 600; letter-spacing: -0.045em; line-height: 0.92; }
+.upfi-page-head .upfi-title, #item-title { font-weight: 600; letter-spacing: -0.04em; }
+.upfi-brand-name { font-weight: 600; letter-spacing: -0.02em; }
+.upfi-card-title, .upfi-strip-title, .upfi-tile-overlay h3, .upfi-mgroup h2, .upfi-mgroup summary, .upfi-colllist a { font-weight: 500; letter-spacing: -0.02em; }
