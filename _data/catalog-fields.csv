@@ -10,6 +10,7 @@ release_type,Release Type,select,Theatrical;Television;Home video;Festival;Re-re
 creator,Creator / Main Agent,text,,"Main creator(s), inverted, e.g. Moreno, Virginia R., 1925-2021. Separate with semicolons. Search names already in the catalog, or the Library of Congress name authorities.",name
 contributor,Contributors (Index),text,,"Other names to index, inverted. Separate with semicolons. Search names already in the catalog, or the Library of Congress name authorities.",name
 cast,Cast,textarea,,Name (role); Name (role),
+credits,Credits (Name and FIAF Activity),credits,,"One row per person or body and role. Roles come from the FIAFcore Activity list (Director, Writer, Cinematographer, Film Editor, Cast Member…); use Crew when the role is not known. Advisors entered here also fill the Thesis Adviser index.",
 crew,Credits / Crew,textarea,,Name (function); Name (function),
 participants,Participants / Performers,textarea,,Name (role); Name (role),
 adviser,Thesis Adviser,text,,"Search names already in the catalog, or the Library of Congress personal names.",person

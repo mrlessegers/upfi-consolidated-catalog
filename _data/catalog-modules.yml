@@ -21,10 +21,7 @@ av_fields: &av_fields
   - source
   - creator
   - contributor
-  - cast
-  - crew
-  - participants
-  - adviser
+  - credits
   - date
   - pub_place
   - publisher

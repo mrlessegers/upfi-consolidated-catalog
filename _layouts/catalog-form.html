@@ -50,7 +50,13 @@ layout: default
         {%- assign wide = false -%}{%- if d.type == 'textarea' or fname == 'title' or d.authority == 'lcsh' -%}{%- assign wide = true -%}{%- endif -%}
         <div class="{% if wide %}col-12{% else %}col-md-6{% endif %}" data-field="{{ fname }}">
           <label for="f_{{ fname }}" class="form-label">{{ d.label }}{% if req %} <span class="text-danger" title="required">*</span>{% endif %}</label>
-          {%- if d.type == 'textarea' -%}
+          {%- if d.type == 'credits' -%}
+          <input type="hidden" id="f_{{ fname }}" name="{{ fname }}">
+          <div class="upfi-credits-edit" data-for="f_{{ fname }}">
+            <div class="upfi-cr-rows"></div>
+            <button type="button" class="btn btn-sm btn-outline-dark upfi-cr-add">+ Add a credit</button>
+          </div>
+          {%- elsif d.type == 'textarea' -%}
           <textarea class="form-control" id="f_{{ fname }}" name="{{ fname }}" rows="3"{% if req %} required{% endif %}></textarea>
           {%- elsif d.type == 'select' -%}
           <select class="form-select" id="f_{{ fname }}" name="{{ fname }}"{% if req %} required{% endif %}>
@@ -127,6 +133,48 @@ window.UPFI_LISTS = (function () {
 })();
 </script>
 <script src="{{ '/assets/js/upfi-authority.js' | relative_url }}"></script>
+<datalist id="dl_fiaf_activities">{% for r in site.data.fiafcore-activities %}<option value="{{ r.label | escape }}">{% endfor %}</datalist>
+<script>
+/* Credits editor: rows of Name + FIAFcore Activity, saved as "Name | Activity; ..." */
+(function () {
+  var FIAF = { {%- assign fa = site.data.fiafcore-activities | where_exp: 'r', 'r.uri' -%}{%- for r in fa -%}{{ r.label | jsonify }}: 1{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+  document.querySelectorAll(".upfi-credits-edit").forEach(function (box) {
+    var hidden = document.getElementById(box.dataset.for), rows = box.querySelector(".upfi-cr-rows");
+    function sync() {
+      hidden.value = Array.prototype.map.call(rows.children, function (r) {
+        var n = r.querySelector(".cr-name").value.trim(), ro = r.querySelector(".cr-role").value.trim();
+        return n ? n + " | " + (ro || "Crew") : "";
+      }).filter(Boolean).join("; ");
+      hidden.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    function mark(r) {
+      var ro = r.querySelector(".cr-role").value.trim(), tag = r.querySelector(".cr-tag");
+      tag.textContent = !ro ? "" : FIAF[ro] ? "FIAF" : "local";
+      tag.className = "cr-tag" + (FIAF[ro] ? " is-fiaf" : "");
+    }
+    function row(name, role) {
+      var r = document.createElement("div"); r.className = "upfi-cr-row";
+      r.innerHTML = '<input class="form-control cr-name" placeholder="Name, e.g. Reyes, Alice" autocomplete="off">' +
+        '<input class="form-control cr-role" list="dl_fiaf_activities" placeholder="Role, e.g. Director" autocomplete="off">' +
+        '<span class="cr-tag"></span><button type="button" class="btn btn-sm btn-link cr-del" aria-label="Remove credit">✕</button>';
+      r.querySelector(".cr-name").value = name || ""; r.querySelector(".cr-role").value = role || "";
+      r.addEventListener("input", function (e) { e.stopPropagation(); mark(r); sync(); });
+      r.querySelector(".cr-del").addEventListener("click", function () { r.remove(); sync(); });
+      rows.appendChild(r); mark(r); return r;
+    }
+    function load() {
+      rows.innerHTML = "";
+      (hidden.value || "").split(";").forEach(function (c) { var p = c.split("|"); if ((p[0] || "").trim()) { row(p[0].trim(), (p[1] || "").trim()); } });
+      if (!rows.children.length) { row(); row(); }
+    }
+    hidden.form.addEventListener("reset", function () { setTimeout(function () { hidden.value = ""; load(); }); });
+    box.querySelector(".upfi-cr-add").addEventListener("click", function () { row().querySelector(".cr-name").focus(); });
+    var orig = UPFIAuthority.refresh;
+    UPFIAuthority.refresh = function () { orig.apply(this, arguments); load(); };
+    load();
+  });
+})();
+</script>
 <script>
 (function () {
   var form = document.getElementById("catalogForm");
@@ -184,6 +232,12 @@ window.UPFI_LISTS = (function () {
       if (el.name.indexOf("__") === 0) { return; }
       v[el.name] = el.value.trim().replace(/\s*;\s*$/, "");
     });
+    /* Advisors in the role-coded credits also fill the Thesis Adviser index used for browsing */
+    if (v.credits !== undefined && !form.querySelector('[name="adviser"]')) {
+      v.adviser = v.credits.split(";").map(function (c) { return c.split("|"); })
+        .filter(function (p) { return (p[1] || "").trim() == "Advisor" && (p[0] || "").trim(); })
+        .map(function (p) { return p[0].trim(); }).join("; ");
+    }
     return v;
   }
   function show(kind, html) { msg.innerHTML = '<div class="alert alert-' + kind + '">' + html + "</div>"; }

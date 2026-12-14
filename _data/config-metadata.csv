@@ -13,6 +13,7 @@ level,Level of Description,,,Identification,
 series,Series,true,,Identification,
 subseries,Sub-series,true,,Identification,
 creator,Creator,true,,Creation & Credits,
+credits,Credits,,,Creation & Credits,true
 date,Date,,,Creation & Credits,
 pub_place,Place of Production / Origin,,,Creation & Credits,
 publisher,Production Company / Publisher,true,,Creation & Credits,
@@ -76,3 +77,4 @@ notes,Notes,,,Notes,true
 record_history,Record History,,,Notes,true
 title,Title,,,,
 lc_authorities,LC Authority Links,,,,
+module,Module,,,,

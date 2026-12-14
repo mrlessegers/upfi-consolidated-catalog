@@ -86,8 +86,29 @@ function displayItem(record, prev_id, next_id, compound_object) {
         while ((m = re.exec(item.lc_authorities || ""))) { out[m[1]] = m[2]; }
         return out;
     }
+    /* Role-coded credits "Name | Activity; ..." with FIAFcore Activity terms (_data/fiafcore-activities.csv) */
+    var UPFI_ACT = { {%- assign fa = site.data.fiafcore-activities | where_exp: 'r', 'r.uri' -%}{%- for r in fa -%}{{ r.label | jsonify }}: {{ r.uri | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+    function fiafBadge(uri) {
+        return '<a class="upfi-pill-fiaf" href="' + uri + '" target="_blank" rel="noopener" title="FIAFcore activity: ' + uri + '">FIAF</a>';
+    }
+    function upfiCredits(v) {
+        var order = [], by = {};
+        v.split(";").forEach(function (c) {
+            var p = c.split("|"), name = (p[0] || "").trim(), role = (p[1] || "Crew").trim();
+            if (!name) { return; }
+            if (!by[role]) { by[role] = []; order.push(role); }
+            by[role].push(name);
+        });
+        order.sort(function (a, b) { return (a == "Crew") - (b == "Crew") || (a == "Advisor") - (b == "Advisor"); });
+        return '<dl class="upfi-credits">' + order.map(function (r) {
+            return '<div><dt>' + r + (UPFI_ACT[r] ? fiafBadge(UPFI_ACT[r]) : '') + '</dt><dd>' + by[r].map(function (n) {
+                return '<a href="{{ '/browse.html' | relative_url }}?q=' + encodeURIComponent(n) + '">' + n + '</a>';
+            }).join('<span class="upfi-credit-sep"> · </span>') + '</dd></div>';
+        }).join("") + '</dl>';
+    }
     function upfiVal(item, field, browse, external) {
         var v = item[field];
+        if (field == "credits") { return upfiCredits(v); }
         if (field == "wikidata") {
             return v.split(';').map(function (q) { return q.trim(); }).filter(function (q) { return /^Q\d+$/.test(q); }).map(function (q) {
                 return '<a class="upfi-ext-id" href="https://www.wikidata.org/wiki/' + q + '" target="_blank" rel="noopener"><span>Wikidata</span>' + q + '</a>';
@@ -111,12 +132,14 @@ function displayItem(record, prev_id, next_id, compound_object) {
     }
     function generateMetadata(item, part) {
         var out = "", sec;
+        /* role-coded credits replace the older free-text credit fields */
+        var SKIP = item.credits ? { "crew": 1, "cast": 1, "participants": 1, "adviser": 1 } : {};
         {%- assign mgroups = "Summary;Identification;Creation & Credits;Subjects & Relations;Physical & Technical;Custody & Access;Notes" | split: ';' -%}
         {%- for g in mgroups %}
         {%- assign gfields = fields | where: 'group', g %}
         sec = "";
         {%- for f in gfields %}
-        if (item[{{ f.field | jsonify }}]) { sec += '<div class="upfi-mf{% if f.wide == "true" or g == "Summary" %} upfi-mf-wide{% endif %}"><dt>{{ f.display_name }}</dt><dd>' + upfiVal(item, {{ f.field | jsonify }}, {% if f.browse_link == "true" %}true{% else %}false{% endif %}, {% if f.external_link == "true" %}true{% else %}false{% endif %}) + '</dd></div>'; }
+        if (item[{{ f.field | jsonify }}] && !SKIP[{{ f.field | jsonify }}]) { sec += '<div class="upfi-mf{% if f.wide == "true" or g == "Summary" %} upfi-mf-wide{% endif %}"><dt>{{ f.display_name }}</dt><dd>' + upfiVal(item, {{ f.field | jsonify }}, {% if f.browse_link == "true" %}true{% else %}false{% endif %}, {% if f.external_link == "true" %}true{% else %}false{% endif %}) + '</dd></div>'; }
         {%- endfor %}
         {%- if g == "Summary" %}
         if (part == "summary") { return sec ? '<dl class="upfi-summary">' + sec + '</dl>' : ""; }
