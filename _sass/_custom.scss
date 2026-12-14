@@ -3,12 +3,12 @@
     Editorial film-archive look: ink header and footer, warm paper pages,
     serif display type (Libre Caslon), maroon and gold accents from the UPFI identity.
 */
-$ink: #161513;
-$ink-2: #24221f;
-$paper: #f6f3ec;
-$paper-2: #ede8dd;
-$rule: #ddd5c6;
-$muted: #6d675c;
+$ink: #111111;
+$ink-2: #1e1e1e;
+$paper: #ffffff;
+$paper-2: #f4f4f4;
+$rule: #e6e6e6;
+$muted: #6b6b6b;
 $maroon: #7b1113;
 $maroon-2: #9b1c1f;
 $gold: #c9a227;
@@ -77,8 +77,8 @@ a:hover { color: $maroon-2; }
 .upfi-home-intro { font-family: $sans; font-size: 1.2rem; line-height: 1.65; font-weight: 400; }
 .upfi-home-intro p { margin-bottom: 1rem; }
 .upfi-kicker-dark { font-family: $sans; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: $maroon; font-weight: 600; margin-bottom: 0.9rem; }
-.upfi-callout { background: #fff; border-top: 3px solid $maroon; padding: 1.8rem; box-shadow: 0 1px 0 $rule; }
-.upfi-callout p { color: #3c3832; }
+.upfi-callout { background: #fff; border-top: 3px solid $maroon; padding: 1.8rem; }
+.upfi-callout p { color: #333; }
 .upfi-arrow-link { font-family: $sans; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; text-decoration: none; }
 .upfi-arrow-link::after { content: " \2192"; transition: margin .15s; }
 .upfi-arrow-link:hover::after { margin-left: 0.3rem; }
@@ -98,7 +98,7 @@ a:hover { color: $maroon-2; }
 .upfi-tile:hover { color: #fff; }
 .upfi-tile:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .upfi-tile-empty .upfi-tile-meta { color: rgba(255,255,255,.5); }
-.upfi-tile-blurb { font-size: 0.9rem; color: #4a453d; margin: 0.7rem 0 0; }
+.upfi-tile-blurb { font-size: 0.9rem; color: #555; margin: 0.7rem 0 0; }
 
 /* placeholder for records without images: film-strip frame */
 .upfi-ph { width: 100%; height: 100%; min-height: 6rem; display: flex; align-items: center; justify-content: center;
@@ -151,7 +151,7 @@ a:hover { color: $maroon-2; }
 .upfi-facet label { cursor: pointer; flex: 1; }
 .upfi-facet .form-check-input { border-radius: 2px; margin-top: 0.2rem; }
 .upfi-facet .btn-link { color: $maroon; font-size: 0.8rem; }
-.upfi-n { color: #9a9488; font-size: 0.76rem; float: right; font-variant-numeric: tabular-nums; }
+.upfi-n { color: #999; font-size: 0.76rem; float: right; font-variant-numeric: tabular-nums; }
 .upfi-chip { background: #fff; border: 1px solid $rule; border-radius: 2rem; margin-bottom: 0.3rem; font-size: 0.82rem; }
 .upfi-chip:hover { border-color: $maroon; }
 .upfi-chip .btn-close { font-size: 0.6rem; }
@@ -162,7 +162,7 @@ a:hover { color: $maroon-2; }
 #upfiMore { border-radius: 2rem; padding: 0.55rem 1.6rem; }
 
 /* cards (grid) */
-.upfi-card { display: block; height: 100%; background: #fff; color: $ink; text-decoration: none; box-shadow: 0 1px 0 $rule; transition: box-shadow .2s, transform .2s; }
+.upfi-card { display: block; height: 100%; background: #fff; color: $ink; text-decoration: none; border: 1px solid $rule; transition: box-shadow .2s, transform .2s; }
 .upfi-card:hover { box-shadow: 0 14px 30px rgba(22,21,19,.14); transform: translateY(-3px); color: $ink; }
 .upfi-card-img { aspect-ratio: 4 / 3; background: $ink-2; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .upfi-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
@@ -172,7 +172,7 @@ a:hover { color: $maroon-2; }
 .upfi-card:hover .upfi-card-title { color: $maroon; }
 .upfi-meta { font-size: 0.8rem; color: $muted; font-variant-numeric: tabular-nums; }
 .upfi-acc { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; letter-spacing: 0.02em; }
-.upfi-creator { font-size: 0.84rem; margin-top: 0.25rem; color: #3c3832; }
+.upfi-creator { font-size: 0.84rem; margin-top: 0.25rem; color: #333; }
 .upfi-badge { display: inline-block; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; color: $maroon; }
 .upfi-badge-frm { color: $green; }
 
@@ -184,7 +184,7 @@ a:hover { color: $maroon-2; }
 .upfi-row-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .upfi-row-body { flex: 1; min-width: 0; }
 .upfi-row .upfi-card-title { font-size: 1.3rem; }
-.upfi-desc { font-size: 0.9rem; margin: 0.45rem 0 0.3rem; color: #3d3a34; max-width: 52rem; }
+.upfi-desc { font-size: 0.9rem; margin: 0.45rem 0 0.3rem; color: #3a3a3a; max-width: 52rem; }
 .upfi-coll { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: $green; }
 .upfi-view-list { --bs-gutter-y: 0; }
 @media (max-width: 576px) { .upfi-row-thumb { flex-basis: 96px; } }
@@ -216,15 +216,15 @@ a:hover { color: $maroon-2; }
 .upfi-item-actions .btn { border-radius: 2rem; padding: 0.6rem 1.5rem; }
 
 /* ---------- panels and forms ---------- */
-.upfi-panel { background: #fff; padding: 1.8rem; box-shadow: 0 1px 0 $rule; }
+.upfi-panel { background: #fff; padding: 1.8rem; border: 1px solid $rule; }
 .upfi-panel-muted { background: $paper-2; box-shadow: none; }
-.upfi-fieldset { background: #fff; padding: 1.5rem 1.7rem 1.7rem; margin-bottom: 1.4rem; box-shadow: 0 1px 0 $rule; border-top: 3px solid $ink; }
+.upfi-fieldset { background: #fff; padding: 1.5rem 1.7rem 1.7rem; margin-bottom: 1.4rem; border: 1px solid $rule; border-top: 3px solid $ink; }
 .upfi-fieldset legend { float: none; width: auto; font-family: $serif; font-size: 1.5rem; padding: 0; margin-bottom: 0.8rem; }
 .upfi-form .form-label { font-weight: 600; font-size: 0.82rem; margin-bottom: 0.3rem; }
 .upfi-form .form-text { font-size: 0.76rem; color: $muted; }
 .upfi-form .btn-check:checked + .btn-outline-dark { background: $ink; color: #fff; }
 .upfi-form .btn-outline-dark { border-radius: 2rem; padding: 0.45rem 1.2rem; }
-.upfi-addcard { display: flex; flex-direction: column; gap: 0.25rem; height: 100%; padding: 1.3rem 1.3rem; background: #fff; color: $ink; text-decoration: none; box-shadow: 0 1px 0 $rule; border-top: 3px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.upfi-addcard { display: flex; flex-direction: column; gap: 0.25rem; height: 100%; padding: 1.3rem 1.3rem; background: #fff; color: $ink; text-decoration: none; border: 1px solid $rule; border-top: 3px solid transparent; transition: border-color .2s, box-shadow .2s; }
 .upfi-addcard:hover { border-top-color: $maroon; color: $ink; box-shadow: 0 12px 26px rgba(22,21,19,.12); }
 .upfi-addcard .fw-semibold { font-family: $serif; font-weight: 400 !important; font-size: 1.2rem; }
 .upfi-addcard-plus { font-size: 1.6rem; line-height: 1; color: $maroon; }
@@ -243,15 +243,8 @@ a:hover { color: $maroon-2; }
 .upfi-footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; border-top: 1px solid rgba(255,255,255,.12); margin-top: 3rem; padding-top: 1.3rem; font-size: 0.76rem; color: rgba(255,255,255,.45); }
 #scroll-to-top { background: $ink !important; }
 
-/* ---------- warmer backgrounds ---------- */
-body {
-  background-color: #f3ecdf;
-  background-image:
-    radial-gradient(ellipse at 15% 0%, rgba(201,162,39,.10), transparent 55%),
-    radial-gradient(ellipse at 90% 30%, rgba(123,17,19,.06), transparent 50%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-attachment: fixed;
-}
+/* ---------- neutral minimal backgrounds ---------- */
+body { background: #ffffff; }
 .upfi-about-band { position: relative; color: #fbf6ec; padding: 4.5rem 0; overflow: hidden;
   background: linear-gradient(120deg, #4a0b0c 0%, $maroon 55%, #8f2a1c 100%); }
 .upfi-about-band::before { content: ""; position: absolute; inset: 0; opacity: .5;
@@ -264,13 +257,13 @@ body {
 .upfi-about-band .upfi-arrow-link { color: $gold; } .upfi-about-band .upfi-arrow-link:hover { color: #fff; }
 .upfi-about-band .upfi-callout { border-top-color: $gold; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
 .upfi-about-band .upfi-callout .upfi-kicker-dark { color: $maroon; }
-.upfi-card, .upfi-panel, .upfi-fieldset, .upfi-addcard, .upfi-empty { background: #fffdf8; }
+.upfi-card, .upfi-panel, .upfi-fieldset, .upfi-addcard, .upfi-empty { background: #fff; }
 
 /* ---------- grouped item metadata ---------- */
 .upfi-item-meta dl, .upfi-summary { border-top: 0; margin: 0; }
 .upfi-item-meta dt, .upfi-summary dt { padding-top: 0; }
 .upfi-item-meta dd, .upfi-summary dd { border-bottom: 0; padding-bottom: 0; }
-.upfi-mgroup { background: #fffdf8; box-shadow: 0 1px 0 $rule; border-top: 3px solid $ink; padding: 1rem 1.25rem 1.1rem; margin-bottom: 1rem; }
+.upfi-mgroup { background: #fff; border: 1px solid $rule; border-top: 3px solid $ink; padding: 1rem 1.25rem 1.1rem; margin-bottom: 1rem; }
 .upfi-mgroup h2, .upfi-mgroup summary { font-family: $serif; font-size: 1.15rem; margin: 0 0 0.75rem; }
 .upfi-mgroup summary { cursor: pointer; margin: 0; list-style: none; display: flex; justify-content: space-between; }
 .upfi-mgroup summary::-webkit-details-marker { display: none; }
@@ -288,7 +281,7 @@ body {
 .upfi-summary { margin-top: 0.5rem; }
 .upfi-summary .upfi-mf + .upfi-mf { margin-top: 1.2rem; }
 .upfi-summary dt { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: $maroon; font-weight: 600; margin-bottom: 0.4rem; }
-.upfi-summary dd { font-family: $sans; font-size: 1rem; line-height: 1.7; margin: 0; color: #2b2823; }
+.upfi-summary dd { font-family: $sans; font-size: 1rem; line-height: 1.7; margin: 0; color: #222; }
 .upfi-summary dd p { margin-bottom: 0.6rem; }
 @media (max-width: 576px) { .upfi-mgroup dl { grid-template-columns: 1fr; } }
 #browse-buttons { margin-top: 2.5rem; }
