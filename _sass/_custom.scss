@@ -13,7 +13,7 @@ $maroon: #7b1113;
 $maroon-2: #9b1c1f;
 $gold: #c9a227;
 $green: #1f5a38;
-$serif: "Space Grotesk", "Inter", system-ui, sans-serif;
+$serif: "Zen Kaku Gothic New", "Osaka", "Inter", system-ui, sans-serif;
 $sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
 body { background: $paper; color: $ink; font-family: $sans; -webkit-font-smoothing: antialiased; }
@@ -293,8 +293,10 @@ body {
 @media (max-width: 576px) { .upfi-mgroup dl { grid-template-columns: 1fr; } }
 #browse-buttons { margin-top: 2.5rem; }
 
-/* modern headings */
-.upfi-hero-title { font-weight: 600; letter-spacing: -0.045em; line-height: 0.92; }
-.upfi-page-head .upfi-title, #item-title { font-weight: 600; letter-spacing: -0.04em; }
-.upfi-brand-name { font-weight: 600; letter-spacing: -0.02em; }
-.upfi-card-title, .upfi-strip-title, .upfi-tile-overlay h3, .upfi-mgroup h2, .upfi-mgroup summary, .upfi-colllist a { font-weight: 500; letter-spacing: -0.02em; }
+/* minimalist heavy headings (Zen Kaku Gothic New; Osaka on Macs that lack the web font) */
+h1, h2, h3, .h1, .h2, .h3, .upfi-title { font-weight: 900 !important; letter-spacing: -0.02em; }
+.upfi-hero-title { font-weight: 900; letter-spacing: -0.035em; line-height: 1; }
+.upfi-page-head .upfi-title, #item-title { font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+.upfi-brand-name { font-weight: 900; letter-spacing: -0.01em; }
+.upfi-card-title, .upfi-strip-title, .upfi-tile-overlay h3, .upfi-mgroup h2, .upfi-mgroup summary, .upfi-colllist a, .upfi-addcard .fw-semibold { font-weight: 700 !important; letter-spacing: -0.01em; }
+.upfi-hero-stats strong { font-weight: 700; }
