@@ -242,3 +242,26 @@ a:hover { color: $maroon-2; }
 .upfi-btn-outline-light:hover { background: #fff; color: $ink !important; text-decoration: none !important; }
 .upfi-footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; border-top: 1px solid rgba(255,255,255,.12); margin-top: 3rem; padding-top: 1.3rem; font-size: 0.76rem; color: rgba(255,255,255,.45); }
 #scroll-to-top { background: $ink !important; }
+
+/* ---------- warmer backgrounds ---------- */
+body {
+  background-color: #f3ecdf;
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(201,162,39,.10), transparent 55%),
+    radial-gradient(ellipse at 90% 30%, rgba(123,17,19,.06), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+.upfi-about-band { position: relative; color: #fbf6ec; padding: 4.5rem 0; overflow: hidden;
+  background: linear-gradient(120deg, #4a0b0c 0%, $maroon 55%, #8f2a1c 100%); }
+.upfi-about-band::before { content: ""; position: absolute; inset: 0; opacity: .5;
+  background: radial-gradient(circle at 85% 20%, rgba(201,162,39,.35), transparent 40%),
+              repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,.03) 22px 24px); }
+.upfi-about-band > .container-xl { position: relative; }
+.upfi-about-band .upfi-home-intro { color: #fbf6ec; }
+.upfi-about-band .upfi-home-intro strong { color: #fff; }
+.upfi-about-band .upfi-kicker-dark { color: $gold; }
+.upfi-about-band .upfi-arrow-link { color: $gold; } .upfi-about-band .upfi-arrow-link:hover { color: #fff; }
+.upfi-about-band .upfi-callout { border-top-color: $gold; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+.upfi-about-band .upfi-callout .upfi-kicker-dark { color: $maroon; }
+.upfi-card, .upfi-panel, .upfi-fieldset, .upfi-addcard, .upfi-empty { background: #fffdf8; }
