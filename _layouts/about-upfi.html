@@ -1,0 +1,101 @@
+---
+# UPFI About page
+layout: default
+---
+{%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
+{%- assign real = all | where_exp: 'i', "i.source != 'Sample records (sandbox)'" -%}
+{%- assign mods = site.data.catalog-modules.modules -%}
+{%- assign dates = real | map: 'date' -%}
+{%- assign sources = real | map: 'source' | compact | uniq -%}
+{%- assign withimg = real | where_exp: 'i', "i.format contains 'image'" -%}
+<div class="upfi-page-head upfi-page-head-img" style="--upfi-head-img: url('{{ site.data.theme.featured-image | relative_url }}');">
+  <div class="container-xl py-5">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2">
+      <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">About</li>
+    </ol></nav>
+    <div class="upfi-kicker">About the catalog</div>
+    <h1 class="upfi-title mb-2">One catalog for<br>the UPFI archive</h1>
+    <p class="lead mb-0 upfi-blurb">{{ page.lead }}</p>
+  </div>
+</div>
+
+<section class="upfi-statband">
+  <div class="container-xl">
+    <div class="upfi-stats">
+      <div><strong>{{ real.size }}</strong><span>catalogued records</span></div>
+      <div><strong>{{ withimg.size }}</strong><span>with images</span></div>
+      <div><strong>{{ mods.size }}</strong><span>formats</span></div>
+      <div><strong>{{ sources.size }}</strong><span>collections</span></div>
+      <div><strong>{% include upfi/date-range.html dates=dates %}</strong><span>span of holdings</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container-xl upfi-about">
+  <section class="row g-5 upfi-about-sec">
+    <div class="col-lg-7 upfi-prose">
+      <div class="upfi-kicker-dark">The archive</div>
+      {{ content }}
+    </div>
+    <aside class="col-lg-5">
+      <div class="upfi-factcard">
+        <div class="upfi-factrow"><span>Institution</span><strong>University of the Philippines Film Institute</strong></div>
+        <div class="upfi-factrow"><span>Unit</span><strong>Film Archives and Library</strong></div>
+        <div class="upfi-factrow"><span>Location</span><strong>U.P. Diliman, Quezon City</strong></div>
+        <div class="upfi-factrow"><span>Access</span><strong>Research viewing on site, by appointment</strong></div>
+        <a class="btn btn-primary w-100 mt-3" href="{{ '/request-access.html' | relative_url }}">Request access</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="upfi-about-sec">
+    <div class="upfi-section-head"><h2 class="upfi-section-title">What's in the catalog</h2><p>Ten format modules, each with its own page</p></div>
+    <div class="row g-4">
+      {%- assign groups = "av|Audiovisual materials~frm|Film-related materials" | split: '~' -%}
+      {%- for g in groups -%}{%- assign gp = g | split: '|' -%}
+      <div class="col-lg-6">
+        <h3 class="upfi-subhead">{{ gp[1] }}</h3>
+        <ul class="upfi-modlist">
+          {%- assign gm = mods | where: 'group', gp[0] -%}
+          {%- for m in gm -%}{%- assign n = real | where: 'module', m.key -%}
+          <li><a href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}"><span class="upfi-modlist-name">{{ m.label }}</span><span class="upfi-modlist-n">{% if n.size > 0 %}{{ n.size }}{% else %}&mdash;{% endif %}</span></a><p>{{ m.blurb }}</p></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="upfi-about-sec">
+    <div class="upfi-section-head"><h2 class="upfi-section-title">How records are described</h2><p>International standards, applied to Philippine collections</p></div>
+    <div class="row g-3">
+      <div class="col-md-4"><div class="upfi-stdcard"><div class="upfi-stdcard-tag">Moving images</div><h3>FIAF Moving Image Cataloguing Manual</h3><p>Digital, U-Matic, VHS and Betamax records follow the 2016 manual of the International Federation of Film Archives: titles, credits, production and release, duration, colour, sound, broadcast standard, generation and carrier.</p><a href="https://www.fiafnet.org/pages/E-Resources/Cataloguing-Manual.html" target="_blank" rel="noopener">fiafnet.org</a></div></div>
+      <div class="col-md-4"><div class="upfi-stdcard"><div class="upfi-stdcard-tag">Film-related materials</div><h3>FIAF best practices for film-related materials</h3><p>Posters, stills, scripts, PR materials, objects and documents use the FIAF Cataloguing and Documentation Commission schemes, at the “Good” level with selected “Best practice” elements.</p><a href="https://github.com/FIAF/film-related-materials" target="_blank" rel="noopener">FIAF schemes</a></div></div>
+      <div class="col-md-4"><div class="upfi-stdcard"><div class="upfi-stdcard-tag">Subjects &amp; rights</div><h3>Controlled terms and rights statements</h3><p>U-Matic records use Library of Congress subject and genre headings; other collections currently use local subject terms. Rights are expressed with RightsStatements.org statements where they have been evaluated.</p><a href="https://rightsstatements.org/" target="_blank" rel="noopener">rightsstatements.org</a></div></div>
+    </div>
+  </section>
+
+  <section class="upfi-about-sec">
+    <div class="upfi-section-head"><h2 class="upfi-section-title">Where the records come from</h2><p>Earlier UPFI databases, now consolidated</p></div>
+    <div class="upfi-srctable">
+      <div class="upfi-srcrow upfi-srchead"><span>Source database</span><span>Records</span><span>Now catalogued under</span></div>
+      {%- assign um = real | where: 'module', 'umatic' -%}{%- assign th = real | where: 'source', 'UPFI Student Thesis AV Collection' -%}{%- assign ar = real | where: 'source', 'UPFI Archival Collections' -%}
+      <div class="upfi-srcrow"><a href="https://github.com/upfifilmarchives/UMaticDatabase" target="_blank" rel="noopener">U-Matic Database</a><span>{{ um.size }}</span><span>U-Matic</span></div>
+      <div class="upfi-srcrow"><a href="https://github.com/upfifilmarchives/AVcollection" target="_blank" rel="noopener">Student Thesis AV Collection</a><span>{{ th.size }}</span><span>Digital</span></div>
+      <div class="upfi-srcrow"><a href="https://github.com/upfifilmarchives/archivalcollections" target="_blank" rel="noopener">Archival Collections</a><span>{{ ar.size }}</span><span>PR Materials, Posters, Documents</span></div>
+    </div>
+    <p class="small text-muted mt-2">New VHS, Betamax and digital holdings, stills, scripts and museum objects are catalogued directly in this catalog.</p>
+  </section>
+
+  <section class="upfi-about-sec">
+    <div class="upfi-section-head"><h2 class="upfi-section-title">Using the collections</h2><p>From search to screening room</p></div>
+    <div class="row g-3 upfi-steps">
+      <div class="col-md-4"><div class="upfi-step"><span>01</span><h3>Find</h3><p>Search the catalog, browse by <a href="{{ '/collections.html' | relative_url }}">collection</a> or <a href="{{ '/subjects.html' | relative_url }}">subject</a>, and open an item to read its full record.</p></div></div>
+      <div class="col-md-4"><div class="upfi-step"><span>02</span><h3>Request</h3><p>Use <em>Request access to this item</em> on any record, or the <a href="{{ '/request-access.html' | relative_url }}">request form</a>, for viewing, reproductions or permissions.</p></div></div>
+      <div class="col-md-4"><div class="upfi-step"><span>03</span><h3>Visit</h3><p>Archive staff confirm by e-mail and arrange a viewing appointment. Please credit the UPFI Film Archives and Library in any use.</p></div></div>
+    </div>
+  </section>
+
+  <p class="upfi-techcredit">This catalog is built with <a href="https://collectionbuilder.github.io/">CollectionBuilder</a>, an open-source framework for digital collections, and published with GitHub Pages. <a href="{{ '/data.html' | relative_url }}">Download the catalog data</a>.</p>
+</div>

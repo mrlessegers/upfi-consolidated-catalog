@@ -323,3 +323,43 @@ h1, h2, h3, .h1, .h2, .h3, .upfi-title { font-weight: 900 !important; letter-spa
 .upfi-azgroup li a { color: $ink; text-decoration: none; }
 .upfi-azgroup li a:hover { color: $maroon; text-decoration: underline; }
 .upfi-azgroup .upfi-n { float: none; }
+
+/* ---------- about page ---------- */
+.upfi-statband { background: $ink; color: #fff; border-top: 1px solid rgba(255,255,255,.1); }
+.upfi-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.upfi-stats div { padding: 1.6rem 1.2rem; border-left: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; }
+.upfi-stats div:first-child { border-left: 0; padding-left: 0; }
+.upfi-stats strong { font-family: $serif; font-weight: 900; font-size: 2rem; line-height: 1.1; }
+.upfi-stats span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: $gold; margin-top: 0.35rem; }
+.upfi-about-sec { padding: 3.5rem 0 0.5rem; }
+.upfi-prose { font-size: 1.08rem; line-height: 1.75; color: #222; }
+.upfi-prose p { margin-bottom: 1.1rem; }
+.upfi-factcard { border: 1px solid $rule; border-top: 3px solid $maroon; padding: 1.4rem 1.5rem; }
+.upfi-factrow { display: flex; flex-direction: column; padding: 0.65rem 0; border-bottom: 1px solid $rule; }
+.upfi-factrow span { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.15em; color: $muted; font-weight: 600; }
+.upfi-factrow strong { font-weight: 600; margin-top: 0.15rem; }
+.upfi-subhead { font-family: $serif; font-weight: 900; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.8rem; }
+.upfi-modlist { list-style: none; padding: 0; margin: 0; border-top: 2px solid $ink; }
+.upfi-modlist li { border-bottom: 1px solid $rule; padding: 0.8rem 0; }
+.upfi-modlist a { display: flex; justify-content: space-between; align-items: baseline; text-decoration: none; color: $ink; }
+.upfi-modlist a:hover .upfi-modlist-name { color: $maroon; text-decoration: underline; }
+.upfi-modlist-name { font-family: $serif; font-weight: 700; font-size: 1.15rem; }
+.upfi-modlist-n { font-family: $serif; font-weight: 700; color: $maroon; font-variant-numeric: tabular-nums; }
+.upfi-modlist p { margin: 0.2rem 0 0; font-size: 0.86rem; color: $muted; max-width: 34rem; }
+.upfi-stdcard { height: 100%; border: 1px solid $rule; padding: 1.4rem 1.5rem; display: flex; flex-direction: column; }
+.upfi-stdcard-tag { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.15em; color: $maroon; font-weight: 600; margin-bottom: 0.6rem; }
+.upfi-stdcard h3 { font-weight: 900; font-size: 1.2rem; line-height: 1.25; }
+.upfi-stdcard p { font-size: 0.9rem; color: #333; flex: 1; }
+.upfi-stdcard a { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; text-decoration: none; }
+.upfi-stdcard a::after { content: " \2197"; }
+.upfi-srctable { border-top: 2px solid $ink; }
+.upfi-srcrow { display: grid; grid-template-columns: 2fr 0.7fr 2fr; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid $rule; align-items: baseline; }
+.upfi-srcrow a { font-weight: 600; color: $ink; }
+.upfi-srcrow span:nth-child(2) { font-family: $serif; font-weight: 700; font-variant-numeric: tabular-nums; }
+.upfi-srchead span { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.15em; color: $muted; font-weight: 600; font-family: $sans !important; }
+.upfi-step { height: 100%; background: $ink; color: #fff; padding: 1.6rem 1.5rem; }
+.upfi-step span { font-family: $serif; font-weight: 900; color: $gold; font-size: 0.9rem; }
+.upfi-step h3 { color: #fff; font-weight: 900; font-size: 1.5rem; margin: 0.4rem 0 0.6rem; }
+.upfi-step p { color: rgba(255,255,255,.78); font-size: 0.92rem; margin: 0; }
+.upfi-step a { color: $gold; }
+.upfi-techcredit { margin: 3.5rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid $rule; font-size: 0.82rem; color: $muted; }
