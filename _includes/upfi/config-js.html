@@ -6,7 +6,10 @@ window.UPFI_CONFIG = {
   dataPath: {{ site.catalog-data-path | default: '_data/upfi-catalog.csv' | jsonify }},
   objectsPath: {{ site.catalog-objects-path | default: 'objects' | jsonify }},
   baseurl: {{ site.baseurl | default: '' | jsonify }},
-  accessEndpoint: {{ site.access-request-endpoint | default: '' | jsonify }},
+  backend: {{ site.catalog-backend | default: '' | strip | jsonify }},
+  googleClientId: {{ site.google-client-id | default: '' | strip | jsonify }},
+  adminSheet: {{ site.catalog-admin-sheet | default: '' | strip | jsonify }},
+  accessEndpoint: {{ site.access-request-endpoint | default: site.catalog-backend | default: '' | strip | jsonify }},
   accessEmail: {{ site.access-request-email | default: '' | jsonify }},
   accessSheet: {{ site.access-request-sheet | default: '' | jsonify }},
   modules: {

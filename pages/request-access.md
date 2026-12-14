@@ -99,7 +99,7 @@ var upfiTitles = {
     d.reference = ref;
     var done = function (how) {
       sessionStorage.removeItem("upfiRequestItems");
-      form.reset(); ids = []; drawChips(); syncType();
+      form.reset(); ids = []; drawChips();
       msg.innerHTML = '<div class="alert alert-success"><strong>Thank you.</strong> ' + how + " Your reference is <strong>" + ref + "</strong>.</div>";
     };
     if (cfg.accessEndpoint) {

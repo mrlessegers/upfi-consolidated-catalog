@@ -19,8 +19,9 @@ layout: default
 </div>
 
 <div class="container-xl my-4">
-  <div id="signedOut" class="alert alert-warning d-none">
-    <strong>Sign in required.</strong> Only catalogers can add records. <a href="{{ '/cataloger/' | relative_url }}?next={{ page.url | relative_url | url_encode }}">Sign in on the Catalogers page</a>, then come back to this form.
+  <div id="signedOut" class="alert alert-warning d-none upfi-signin-alert">
+    <div><strong>Sign in to save.</strong> Only catalogers on the e-mail list can add records. Your draft is kept while you sign in.</div>
+    <div id="formGsi"></div>
   </div>
 
   <form id="catalogForm" class="upfi-form" novalidate>
@@ -134,10 +135,21 @@ window.UPFI_LISTS = (function () {
   var itemBase = {{ '/item.html?id=' | relative_url | jsonify }};
   var browseBase = {{ '/formats/' | relative_url | jsonify }};
 
-  if (!UPFI.getToken()) {
-    document.getElementById("signedOut").classList.remove("d-none");
+  var signedOut = document.getElementById("signedOut"), gsiDrawn = false;
+  function needSignIn() {
+    signedOut.classList.remove("d-none");
     saveBtn.disabled = true;
+    if (gsiDrawn) { return; }
+    gsiDrawn = true;
+    if (!UPFI.configured()) {
+      document.getElementById("formGsi").innerHTML = '<span class="small">Cataloger sign-in is not switched on yet; use “Download as CSV row” for now.</span>';
+      return;
+    }
+    UPFI.renderSignIn(document.getElementById("formGsi"), function () {
+      signedOut.classList.add("d-none"); saveBtn.disabled = false; msg.innerHTML = "";
+    }, function (e) { show("danger", esc(e.message)); });
   }
+  if (!UPFI.isSignedIn()) { needSignIn(); }
 
   function moduleKey() {
     var r = form.querySelector('[name="__module"]:checked') || form.querySelector('[name="__module"]');
@@ -216,12 +228,13 @@ window.UPFI_LISTS = (function () {
       if (e.duplicate) {
         show("warning", esc(e.message) + ' <button type="button" class="btn btn-sm btn-warning ms-2" id="saveAnyway">Save anyway</button>');
         document.getElementById("saveAnyway").addEventListener("click", function () { save(true); });
-      } else if (e.status === 401) {
-        show("danger", 'Your sign-in has expired. <a href="{{ '/cataloger/' | relative_url }}">Sign in again</a>; your draft is kept.');
+      } else if (e.status === 401 || e.status === 403) {
+        show("danger", esc(e.message) + " Your draft is kept.");
+        UPFI.logout(); needSignIn();
       } else {
         show("danger", "Could not save: " + esc(e.message));
       }
-    }).finally(function () { saveBtn.disabled = !UPFI.getToken(); });
+    }).finally(function () { saveBtn.disabled = !UPFI.isSignedIn(); });
   }
   form.addEventListener("submit", function (ev) { ev.preventDefault(); save(false); });
 })();

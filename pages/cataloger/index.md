@@ -12,43 +12,27 @@ sitemap: false
   <div class="col-lg-6">
     <div class="upfi-panel">
       <h2 class="h4">Sign in</h2>
-      <p>Catalogers sign in with a GitHub access token. Your GitHub account must be a collaborator on the catalog repository.</p>
-      <form id="loginForm">
-        <label for="token" class="form-label">GitHub access token</label>
-        <input id="token" type="password" class="form-control" autocomplete="off" placeholder="github_pat_…" required>
-        <div class="form-check my-2">
-          <input class="form-check-input" type="checkbox" id="remember">
-          <label class="form-check-label" for="remember">Keep me signed in on this computer</label>
-        </div>
-        <button class="btn btn-primary" type="submit" id="loginBtn">Sign in</button>
-        <div id="loginMsg" class="mt-3" role="status" aria-live="polite"></div>
-      </form>
-      <p class="small text-muted mb-0">The token is stored only in this browser and is sent only to GitHub. Do not use “keep me signed in” on shared computers.</p>
+      <p>Catalogers sign in with their Google account. Only e-mail addresses on the catalogers list can add records.</p>
+      <div id="gsiButton" class="my-3"></div>
+      <div id="loginMsg" role="status" aria-live="polite"></div>
+      <p class="small text-muted mb-0">Sign-in lasts about an hour, then Google asks again. Your Google password is never seen by this site.</p>
     </div>
   </div>
   <div class="col-lg-6">
     <div class="upfi-panel upfi-panel-muted">
-      <h2 class="h5">First time? Get a token (2 minutes)</h2>
-      <ol class="small mb-3">
-        <li>Ask the catalog administrator to add your GitHub account as a collaborator.</li>
-        <li>Accept the invitation e-mail from GitHub.</li>
-        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
-        <li>Name it “UPFI catalog”, set an expiry (90 days is sensible).</li>
-        <li>Resource owner: <strong>{{ site.catalog-repo | split: '/' | first }}</strong>. Repository access: <strong>Only select repositories → {{ site.catalog-repo | split: '/' | last }}</strong>.</li>
-        <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong>. Leave everything else as is.</li>
-        <li>Generate, copy the token and paste it here.</li>
-      </ol>
-      <p class="small mb-0">Lost or leaked token? Delete it in GitHub settings and create a new one.</p>
+      <h2 class="h5">Need access?</h2>
+      <p class="small">Ask the catalog administrator to add your e-mail address (Gmail or UP Mail) to the catalogers list. You can sign in as soon as it is added; no GitHub account is needed.</p>
+      <p class="small mb-0">Wrong account? Use the Google button to choose another, or sign out of Google in this browser.</p>
     </div>
   </div>
 </div>
 
 <div id="dashboard" class="d-none">
   <div class="d-flex align-items-center gap-3 mb-4 upfi-panel">
-    <img id="avatar" src="" alt="" width="56" height="56" class="rounded-circle">
+    <img id="avatar" src="" alt="" width="56" height="56" class="rounded-circle" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
     <div class="me-auto">
       <div class="h5 mb-0">Signed in as <span id="who"></span></div>
-      <div class="text-muted small"><span id="role"></span> · {{ site.catalog-repo }}</div>
+      <div class="text-muted small"><span id="role"></span> · <span id="email"></span></div>
     </div>
     <button id="logoutBtn" class="btn btn-outline-secondary btn-sm">Sign out</button>
   </div>
@@ -70,7 +54,6 @@ sitemap: false
   <div class="row g-4">
     <div class="col-lg-7">
       <h2 class="upfi-section-title">Latest catalog changes</h2>
-      <div id="pagesStatus" class="small mb-2"></div>
       <ul id="commits" class="list-group list-group-flush small"><li class="list-group-item">Loading…</li></ul>
     </div>
     <div class="col-lg-5">
@@ -86,7 +69,7 @@ sitemap: false
       <h2 class="upfi-section-title">Tools</h2>
       <ul class="small">
         <li><a href="{{ repo_url }}/blob/{{ site.catalog-branch }}/{{ site.catalog-data-path }}" target="_blank" rel="noopener">Catalog data file on GitHub</a> (to edit or delete existing records)</li>
-        <li><a href="{{ repo_url }}/settings/access" target="_blank" rel="noopener">Manage catalogers (collaborators)</a> — administrators only</li>
+        <li class="upfi-admin-only d-none"><a href="{{ site.catalog-admin-sheet }}" target="_blank" rel="noopener">Manage catalogers (e-mail list)</a> — administrators only</li>
         {% if site.access-request-sheet and site.access-request-sheet != "" %}<li><a href="{{ site.access-request-sheet }}" target="_blank" rel="noopener">Access requests sheet</a></li>{% endif %}
         <li><a href="{{ '/data.html' | relative_url }}">Download the catalog data</a></li>
       </ul>
@@ -97,39 +80,38 @@ sitemap: false
 {% include upfi/config-js.html %}
 <script>
 (function () {
-  var login = document.getElementById("loginPanel"), dash = document.getElementById("dashboard");
+  var login = document.getElementById("loginPanel"), dash = document.getElementById("dashboard"), msg = document.getElementById("loginMsg");
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function showDash() {
     var u = UPFI.getUser();
     login.classList.add("d-none"); dash.classList.remove("d-none");
-    document.getElementById("who").textContent = u.name + " (" + u.login + ")";
+    document.getElementById("who").textContent = u.name;
+    document.getElementById("email").textContent = u.email;
     document.getElementById("role").textContent = u.role || "Cataloger";
-    document.getElementById("avatar").src = u.avatar || "";
+    document.getElementById("avatar").src = u.picture || "";
+    document.querySelectorAll(".upfi-admin-only").forEach(function (el) { el.classList.toggle("d-none", u.role !== "Administrator" || !UPFI.config.adminSheet); });
     UPFI.decorate();
     UPFI.recentCommits(10).then(function (list) {
       document.getElementById("commits").innerHTML = list.map(function (c) {
-        return '<li class="list-group-item"><a href="' + c.html_url + '" target="_blank" rel="noopener">' + esc(c.commit.message.split("\n")[0]) + '</a><br><span class="text-muted">' +
-          esc(c.author ? c.author.login : c.commit.author.name) + " · " + new Date(c.commit.author.date).toLocaleString() + "</span></li>";
+        var m = c.commit.message.split("\n")[0], by = (m.match(/ by (\S+@\S+)$/) || [])[1];
+        return '<li class="list-group-item"><a href="' + c.html_url + '" target="_blank" rel="noopener">' + esc(m.replace(/ by \S+@\S+$/, "")) + '</a><br><span class="text-muted">' +
+          esc(by || c.commit.author.name) + " · " + new Date(c.commit.author.date).toLocaleString() + "</span></li>";
       }).join("") || '<li class="list-group-item">No changes yet.</li>';
-    }).catch(function (e) { document.getElementById("commits").innerHTML = '<li class="list-group-item text-danger">' + esc(e.message) + "</li>"; });
-    UPFI.pagesStatus().then(function (b) {
-      var s = b.status === "built" ? "Public site is up to date" : b.status === "building" ? "Public site is rebuilding now…" : "Last site build: " + b.status;
-      document.getElementById("pagesStatus").textContent = s + " (" + new Date(b.updated_at).toLocaleString() + ").";
-    }).catch(function () {});
+    }).catch(function (e) { document.getElementById("commits").innerHTML = '<li class="list-group-item text-muted">Could not load recent changes (' + esc(e.message) + ").</li>"; });
   }
-  if (UPFI.getToken() && UPFI.getUser()) { showDash(); }
-  document.getElementById("loginForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var btn = document.getElementById("loginBtn"), m = document.getElementById("loginMsg");
-    btn.disabled = true; m.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Checking with GitHub…';
-    UPFI.login(document.getElementById("token").value, document.getElementById("remember").checked).then(function () {
-      var next = new URLSearchParams(location.search).get("next");
-      if (next && next.charAt(0) === "/" && next.charAt(1) !== "/") { location.href = next; return; }
-      m.innerHTML = ""; showDash();
-    }).catch(function (err) {
-      m.innerHTML = '<div class="alert alert-danger mb-0">' + esc(err.message) + "</div>";
-    }).finally(function () { btn.disabled = false; document.getElementById("token").value = ""; });
-  });
+  function signedIn() {
+    var next = new URLSearchParams(location.search).get("next");
+    if (next && next.charAt(0) === "/" && next.charAt(1) !== "/") { location.href = next; return; }
+    msg.innerHTML = ""; showDash();
+  }
+  if (UPFI.isSignedIn()) { showDash(); }
+  if (!UPFI.configured()) {
+    msg.innerHTML = '<div class="alert alert-warning mb-0">Cataloger sign-in is not switched on yet. The administrator needs to finish the one-time setup (docs/catalog-backend.md in the repository).</div>';
+  } else {
+    UPFI.renderSignIn(document.getElementById("gsiButton"), signedIn, function (e) {
+      msg.innerHTML = '<div class="alert alert-danger mb-0">' + esc(e.message) + "</div>";
+    }).catch(function (e) { msg.innerHTML = '<div class="alert alert-danger mb-0">' + esc(e.message) + "</div>"; });
+  }
   document.getElementById("logoutBtn").addEventListener("click", function () {
     UPFI.logout(); dash.classList.add("d-none"); login.classList.remove("d-none"); UPFI.decorate();
   });

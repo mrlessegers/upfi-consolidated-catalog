@@ -471,3 +471,6 @@ $lc-blue: #24485f;
 .upfi-act:hover .upfi-act-arrow { transform: translateX(3px); }
 .upfi-act-primary { color: $maroon !important; }
 .upfi-act-primary:hover { color: darken($maroon, 10%) !important; }
+
+/* cataloger sign-in prompt on forms */
+.upfi-signin-alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }

@@ -23,32 +23,30 @@ All 809 existing records were imported (see *Sources* below). VHS, Betamax, Stil
 
 CollectionBuilder sites are static: GitHub Pages serves files and nothing runs on a server. So:
 
-- **Cataloger log-in = GitHub.** Each cataloger is a GitHub collaborator on this repository and signs in on
-  `/cataloger/` with a fine-grained personal access token (Contents: read and write, this repository only).
-  The site checks with GitHub that the account can write to the repository. The token stays in the browser.
+- **Cataloger log-in = Google + an e-mail list.** Catalogers sign in on `/cataloger/` with Google. A Google Apps
+  Script web app (`apps-script/Code.gs`) checks the sign-in against the **Catalogers** tab of an admin Google
+  Sheet and saves with the archive's own GitHub token, which never reaches a browser. Setup:
+  [docs/catalog-backend.md](docs/catalog-backend.md).
 - **Add forms commit to the repository.** Saving a record appends one row to `_data/upfi-catalog.csv`
-  (and uploads an image to `objects/` if one is attached) through the GitHub API. Every save is a commit,
-  so there is a full history of who catalogued what, and any change can be reverted. GitHub Pages rebuilds
+  (and uploads an image to `objects/` if one is attached) through the GitHub API (via the web app). Every save is a commit
+  naming the cataloger's e-mail, so there is a full history of who catalogued what, and any change can be reverted. GitHub Pages rebuilds
   the site in 1–3 minutes and the record appears.
   The form checks required fields and duplicate accession numbers, keeps drafts in the browser,
   numbers records per format (`um00064`, `vh00001`, …) and retries automatically if two catalogers save at once.
-- **Access requests go to a Google Sheet** through a Google Apps Script web app (see
-  [docs/access-requests.md](docs/access-requests.md)), with an e-mail fallback.
+- **Access requests go to the same Google Sheet** (Requests tab) through the same web app, with an e-mail fallback.
 
-Trade-offs: catalogers need a GitHub account and must renew their token when it expires; editing or deleting
-existing records is done in the CSV on GitHub (linked from the dashboard), not through a form. If a
-“Sign in with GitHub” button is preferred later, add a small OAuth proxy (e.g. a free Cloudflare Worker) and swap
-the token box for it; nothing else changes.
+Trade-offs: Google sign-in lasts about an hour before Google asks again; editing or deleting existing records
+is done in the CSV on GitHub (linked from the dashboard), not through a form.
 
 ## Admin setup
 
 1. **Make the repository public, or use a paid plan.** GitHub Pages on a free account only works for public
    repositories. Settings → General → Danger Zone → Change visibility. (The catalog data is meant to be public anyway;
-   cataloger tokens are never stored in the repository.)
+   the backend's GitHub token lives only in the Apps Script properties.)
 2. **Turn on Pages:** Settings → Pages → Build and deployment → Source: *Deploy from a branch* → `main` / `(root)`.
-3. **Add catalogers:** Settings → Collaborators → Add people (Write role). They then follow the steps on `/cataloger/`.
-4. **Access requests:** follow [docs/access-requests.md](docs/access-requests.md), then set
-   `access-request-endpoint` (and optionally `access-request-email`, `access-request-sheet`) in `_config.yml`.
+3. **Cataloger sign-in and access requests:** follow [docs/catalog-backend.md](docs/catalog-backend.md), then set
+   `catalog-backend`, `google-client-id` and `catalog-admin-sheet` in `_config.yml`.
+4. **Add catalogers:** add their e-mail addresses to the Catalogers tab of the admin sheet.
 
 ## Customizing
 

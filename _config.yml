@@ -45,8 +45,15 @@ catalog-repo: mrlessegers/upfi-consolidated-catalog
 catalog-branch: main
 catalog-data-path: _data/upfi-catalog.csv
 catalog-objects-path: objects
-# Access requests: paste the URL of a deployed Google Apps Script web app
-# (see docs/access-requests.md). Leave blank to fall back to e-mail.
+# Cataloger sign-in and saving go through the catalog's Google Apps Script web
+# app (apps-script/Code.gs; setup in docs/catalog-backend.md). Paste its /exec URL
+# and the Google OAuth client ID here. Who may sign in is the "Catalogers" tab of
+# the admin Google Sheet; put that sheet's URL in catalog-admin-sheet.
+catalog-backend: 
+google-client-id: 
+catalog-admin-sheet: 
+# Access requests go to the same web app unless another URL is given here.
+# Leave both blank to fall back to e-mail.
 access-request-endpoint: 
 # E-mail fallback for access requests (used only when the endpoint is blank).
 access-request-email: 
@@ -76,7 +83,7 @@ organization-logo-nav: https://archive.org/download/upfi-highres-logo/UPFI_HIGHR
 # (this is done automatically by gh-pages build)
 #
 # ignore stuff
-exclude: [docs/, scripts/, Rakefile, README.md, LICENSE, CITATION.cff, CODE_OF_CONDUCT.md, CONTRIBUTING.md]
+exclude: [docs/, scripts/, apps-script/, Rakefile, README.md, LICENSE, CITATION.cff, CODE_OF_CONDUCT.md, CONTRIBUTING.md]
 # compress CSS output
 sass:
   style: compressed
