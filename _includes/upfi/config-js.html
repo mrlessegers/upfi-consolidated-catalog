@@ -12,6 +12,13 @@ window.UPFI_CONFIG = {
   accessEndpoint: {{ site.access-request-endpoint | default: site.catalog-backend | default: '' | strip | jsonify }},
   accessEmail: {{ site.access-request-email | default: '' | jsonify }},
   accessSheet: {{ site.access-request-sheet | default: '' | jsonify }},
+  forms: {
+    {%- assign upfi_forms = site.pages | where: 'layout', 'catalog-form' -%}
+    {%- for fp in upfi_forms -%}{%- for k in fp.modules -%}
+    {{ k | jsonify }}: {{ fp.url | relative_url | jsonify }},
+    {%- endfor -%}{%- endfor %}
+    "_": ""
+  },
   modules: {
     {%- for m in site.data.catalog-modules.modules %}
     {{ m.key | jsonify }}: { "label": {{ m.label | jsonify }}, "group": {{ m.group | jsonify }}, "prefix": {{ m.prefix | jsonify }}, "carrier": {{ m.carrier | default: '' | jsonify }}, "analog_digital": {{ m.analog_digital | default: '' | jsonify }}, "required": {{ m.required | jsonify }} }{% unless forloop.last %},{% endunless %}

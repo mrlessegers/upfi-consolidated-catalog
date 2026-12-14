@@ -73,6 +73,14 @@ history and commit message carry the cataloger's name and e-mail.
 them, and work through access requests (status, staff notes, filter and search). It reads and writes the
 same Sheet tabs. An administrator cannot demote, deactivate or remove their own row.
 
+## Editing records
+
+Signed-in catalogers and administrators see **Edit record** on every item page (and an *Edit a record* box
+on the dashboard). It opens the record's form filled in with the live data from GitHub. Saving commits only
+the changed fields, adds "Record edited - name, e-mail" to the record history, and refuses to overwrite a
+record someone else saved after it was opened. The record number and carrier cannot be changed. Deleting a
+record is still done in the data file on GitHub.
+
 ## Notes
 
 - After editing `Code.gs`, use **Deploy → Manage deployments → Edit → New version**; the URL stays the same.

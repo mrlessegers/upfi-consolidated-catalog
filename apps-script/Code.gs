@@ -50,6 +50,10 @@ function doPost(e) {
       out = { ok: true, user: user };
     } else if (body.action === 'save') {
       out = saveRecord_(user, body);
+    } else if (body.action === 'getRecord') {
+      out = getRecord_(String(body.objectid || ''));
+    } else if (body.action === 'update') {
+      out = updateRecord_(user, body);
     } else if (ADMIN_ACTIONS[body.action]) {
       if (user.role !== 'Administrator') throw httpError_(403, 'Only administrators can do this.');
       out = ADMIN_ACTIONS[body.action](user, body);
@@ -240,6 +244,99 @@ function saveOnce_(user, body, prefix, moduleKey, values, file) {
     sha: cat.sha, branch: BRANCH
   });
   return { ok: true, objectid: objectid, filename: rec.filename || '', commitUrl: res && res.commit ? res.commit.html_url : '' };
+}
+
+/* ---------------- editing a record ---------------- */
+
+/* Fields the website may not overwrite: the server keeps them. */
+var LOCKED_FIELDS = ['objectid', 'module', 'record_history'];
+
+/* A short fingerprint of a CSV row, so an edit can tell if someone else saved the record meanwhile. */
+function rowRev_(row) {
+  var s = row.join('\u0001'), h = 5381;
+  for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36) + '-' + s.length.toString(36);
+}
+function findRow_(cat, objectid) {
+  var oi = cat.rows[0].indexOf('objectid');
+  for (var r = 1; r < cat.rows.length; r++) if (cat.rows[r][oi] === objectid) return r;
+  return -1;
+}
+function getRecord_(objectid) {
+  if (!/^[a-z]{2}\d+$/.test(objectid)) throw httpError_(400, 'That is not a record number.');
+  var cat = loadCatalog_(), r = findRow_(cat, objectid);
+  if (r < 0) throw httpError_(404, 'Record ' + objectid + ' is not in the catalog.');
+  var rec = {}, header = cat.rows[0];
+  header.forEach(function (h, j) { rec[h] = cat.rows[r][j] || ''; });
+  return { ok: true, record: rec, rev: rowRev_(cat.rows[r]) };
+}
+
+function updateRecord_(user, body) {
+  var objectid = String(body.objectid || '');
+  if (!/^[a-z]{2}\d+$/.test(objectid)) throw httpError_(400, 'That is not a record number.');
+  if (!body.record || !body.record.title) throw httpError_(400, 'A title is required.');
+  var file = body.file;
+  if (file && file.b64 && file.b64.length * 0.75 > MAX_FILE_BYTES) throw httpError_(400, 'That file is larger than 20 MB.');
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) throw httpError_(503, 'Another record is being saved. Try again in a moment.');
+  try {
+    for (var attempt = 1; ; attempt++) {
+      try { return updateOnce_(user, body, objectid, file); }
+      catch (err) { if ((err.status === 409 || err.status === 422) && !err.duplicate && !err.conflict && attempt < 3) continue; throw err; }
+    }
+  } finally { lock.releaseLock(); }
+}
+
+function updateOnce_(user, body, objectid, file) {
+  var cat = loadCatalog_(), header = cat.rows[0], r = findRow_(cat, objectid);
+  if (r < 0) throw httpError_(404, 'Record ' + objectid + ' is not in the catalog.');
+  var row = cat.rows[r];
+  while (row.length < header.length) row.push('');
+  if (body.rev && body.rev !== rowRev_(cat.rows[r])) {
+    var c = httpError_(409, 'Someone saved this record after you opened it. Reload the page to see their changes, then edit again.');
+    c.conflict = true; throw c;
+  }
+  var values = body.record, ii = header.indexOf('identifier'), oi = header.indexOf('objectid'), ti = header.indexOf('title');
+  if (values.identifier && !body.allowDuplicate) {
+    var want = String(values.identifier).trim().toLowerCase();
+    for (var k = 1; k < cat.rows.length; k++) {
+      if (k !== r && String(cat.rows[k][ii] || '').trim().toLowerCase() === want) {
+        var e = httpError_(409, 'Accession number ' + values.identifier + ' is already used by ' + cat.rows[k][oi] + ' (' + cat.rows[k][ti] + ').');
+        e.duplicate = { objectid: cat.rows[k][oi], title: cat.rows[k][ti] };
+        throw e;
+      }
+    }
+  }
+  var changed = [];
+  Object.keys(values).forEach(function (f) {
+    var j = header.indexOf(f);
+    if (j < 0 || LOCKED_FIELDS.indexOf(f) > -1) return;
+    var v = String(values[f] == null ? '' : values[f]).slice(0, 20000);
+    if (row[j] !== v) { row[j] = v; changed.push(f); }
+  });
+
+  if (file && file.b64) {
+    var ext = String(file.name || 'bin').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+    var fname = objectid + '.' + ext, path = OBJECTS_PATH + '/' + fname, put = { message: 'Catalog: replace media for ' + objectid + ' (' + user.email + ')', content: file.b64, branch: BRANCH };
+    try { put.sha = gh_('get', contentsPath_(path) + '?ref=' + BRANCH).sha; } catch (x) { if (x.status !== 404) throw x; }
+    gh_('put', contentsPath_(path), put);
+    row[header.indexOf('filename')] = fname;
+    row[header.indexOf('format')] = file.type || 'application/octet-stream';
+    changed.push('media');
+  }
+  if (!changed.length) return { ok: true, objectid: objectid, unchanged: true, commitUrl: '' };
+
+  var hi = header.indexOf('record_history');
+  var hist = Utilities.formatDate(new Date(), 'Asia/Manila', 'yyyy-MM-dd') + ' (Record edited - ' + user.name + ', ' + user.email + ')';
+  if (hi > -1) row[hi] = row[hi] ? row[hi] + '; ' + hist : hist;
+
+  var text = cat.rows.map(function (rw) { return rw.map(csvField_).join(','); }).join('\n') + '\n';
+  var res = gh_('put', contentsPath_(DATA_PATH), {
+    message: 'Catalog: edit ' + objectid + ' ' + String(row[ti]).slice(0, 60) + ' (' + changed.slice(0, 8).join(', ') + (changed.length > 8 ? ', …' : '') + ') by ' + user.email,
+    content: Utilities.base64Encode(text, Utilities.Charset.UTF_8),
+    sha: cat.sha, branch: BRANCH
+  });
+  return { ok: true, objectid: objectid, changed: changed, commitUrl: res && res.commit ? res.commit.html_url : '' };
 }
 
 /* ---------------- admin: catalogers and access requests ---------------- */

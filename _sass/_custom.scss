@@ -498,3 +498,8 @@ $lc-blue: #24485f;
 .upfi-req-status.st-new { border-color: $maroon; color: $maroon; }
 .upfi-req-status.st-done, .upfi-req-status.st-declined { color: $muted; }
 .upfi-req-items { font-size: .85rem; background: $paper-2; padding: .4rem .6rem; margin-bottom: .5rem; }
+
+/* edit record */
+.upfi-act-edit { margin-left: auto; }
+.upfi-form-loading { opacity: .45; pointer-events: none; }
+.upfi-edit-box { display: flex; gap: .5rem; max-width: 26rem; }

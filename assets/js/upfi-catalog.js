@@ -155,6 +155,35 @@
     });
   }
 
+  /* Editing: fetch the live row from the catalog, then save only what changed. */
+  function getRecord(objectid) {
+    if (!session()) { var e = new Error("Your sign-in has expired."); e.status = 401; return Promise.reject(e); }
+    return call("getRecord", { objectid: objectid });
+  }
+  /* The form page used to edit a record of this module (e.g. umatic -> /cataloger/add-av.html?edit=um00012). */
+  function editUrl(objectid, moduleKey) {
+    var forms = cfg.forms || {};
+    if (!moduleKey) {
+      var p = String(objectid).replace(/\d+$/, "");
+      Object.keys(cfg.modules || {}).forEach(function (k) { if (cfg.modules[k].prefix === p) { moduleKey = k; } });
+    }
+    return forms[moduleKey] ? forms[moduleKey] + "?edit=" + encodeURIComponent(objectid) : "";
+  }
+  function updateRecord(objectid, rev, values, file, opts) {
+    opts = opts || {};
+    if (!session()) { var e = new Error("Your sign-in has expired."); e.status = 401; return Promise.reject(e); }
+    var rec = Object.assign({}, values);
+    if (opts.mediaChanged && !file) {
+      rec.format = rec.filename ? (mimeFromName(rec.filename.split("?")[0]) || "record") : (rec.youtubeid || rec.vimeoid ? "video/embed" : "record");
+    }
+    var withFile = file ? fileToBase64(file).then(function (b64) {
+      return { name: file.name, type: file.type || mimeFromName(file.name) || "application/octet-stream", b64: b64 };
+    }) : Promise.resolve(null);
+    return withFile.then(function (f) {
+      return call("update", { objectid: objectid, rev: rev, record: rec, file: f, allowDuplicate: !!opts.allowDuplicate });
+    });
+  }
+
   /* Latest commits to the catalog data (public repository: no sign-in needed). */
   function recentCommits(n) {
     return fetch("https://api.github.com/repos/" + cfg.repo + "/commits?path=" + encodeURIComponent(cfg.dataPath) + "&per_page=" + (n || 10) + "&sha=" + encodeURIComponent(cfg.branch))
@@ -174,6 +203,6 @@
     config: cfg, parseCSV: parseCSV, csvRow: csvRow, configured: configured,
     isSignedIn: isSignedIn, getToken: function () { var s = session(); return s ? s.idToken : ""; }, getUser: getUser,
     renderSignIn: renderSignIn, loginWithGoogle: loginWithGoogle, logout: logout, call: call,
-    saveRecord: saveRecord, recentCommits: recentCommits, decorate: decorate
+    saveRecord: saveRecord, getRecord: getRecord, updateRecord: updateRecord, editUrl: editUrl, recentCommits: recentCommits, decorate: decorate
   };
 })();

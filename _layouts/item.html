@@ -25,6 +25,9 @@ gallery: true
         <a id="requestBtn" class="upfi-act upfi-act-primary" href="{{ '/request-access.html' | relative_url }}" title="Request a research viewing of this item">
             <span class="upfi-act-label">Request access</span><span class="upfi-act-arrow" aria-hidden="true">&rarr;</span>
         </a>
+        <a id="editBtn" class="upfi-act upfi-act-edit upfi-cataloger-only d-none" href="#" title="Edit this record (catalogers only)">
+            <span class="upfi-act-label">Edit record</span><span class="upfi-act-arrow" aria-hidden="true">&#9998;</span>
+        </a>
         <a id="formatBtn" class="upfi-act upfi-act-secondary d-none" href="#">
             <span class="upfi-act-label"></span><span class="upfi-act-arrow" aria-hidden="true">&rarr;</span>
         </a>
@@ -37,6 +40,7 @@ gallery: true
         </div>
     </div>
 
+    {% include upfi/config-js.html %}
     <script>
     (function () {
         var id = new URLSearchParams(location.search).get("id") || "";
@@ -44,6 +48,8 @@ gallery: true
         document.getElementById("requestBtn").href += "?items=" + encodeURIComponent(id);
         var mods = { {% for m in site.data.catalog-modules.modules %}{{ m.prefix | jsonify }}: [{{ m.key | jsonify }}, {{ m.label | jsonify }}]{% unless forloop.last %}, {% endunless %}{% endfor %} };
         var m = mods[id.replace(/\d+$/, "")];
+        var eu = id && window.UPFI ? UPFI.editUrl(id, m && m[0]) : "";
+        if (eu) { document.getElementById("editBtn").href = eu; } else { document.getElementById("editBtn").remove(); }
         if (m) {
             window.upfiModuleLabel = m[1].toUpperCase();
             var b = document.getElementById("formatBtn");

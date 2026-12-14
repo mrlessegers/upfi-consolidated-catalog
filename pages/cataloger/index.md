@@ -52,6 +52,16 @@ sitemap: false
     {%- endfor -%}
   </div>
 
+  <h2 class="upfi-section-title">Edit a record</h2>
+  <form id="editForm" class="mb-4">
+    <div class="upfi-edit-box">
+      <input class="form-control" id="editId" placeholder="Record number, e.g. um00012" autocomplete="off" aria-label="Record number">
+      <button class="btn btn-outline-dark" type="submit">Edit</button>
+    </div>
+    <div class="form-text">Or open any item page and use <em>Edit record</em> under the image.</div>
+    <div id="editMsg" class="small text-danger mt-1"></div>
+  </form>
+
   <div class="row g-4">
     <div class="col-lg-7">
       <h2 class="upfi-section-title">Latest catalog changes</h2>
@@ -69,7 +79,7 @@ sitemap: false
       </table>
       <h2 class="upfi-section-title">Tools</h2>
       <ul class="small">
-        <li><a href="{{ repo_url }}/blob/{{ site.catalog-branch }}/{{ site.catalog-data-path }}" target="_blank" rel="noopener">Catalog data file on GitHub</a> (to edit or delete existing records)</li>
+        <li><a href="{{ repo_url }}/blob/{{ site.catalog-branch }}/{{ site.catalog-data-path }}" target="_blank" rel="noopener">Catalog data file on GitHub</a> (to delete records)</li>
         <li class="upfi-admin-only d-none"><a href="{{ '/cataloger/admin.html' | relative_url }}">Admin: catalogers and access requests</a></li>
         {% if site.access-request-sheet and site.access-request-sheet != "" %}<li><a href="{{ site.access-request-sheet }}" target="_blank" rel="noopener">Access requests sheet</a></li>{% endif %}
         <li><a href="{{ '/data.html' | relative_url }}">Download the catalog data</a></li>
@@ -92,6 +102,12 @@ sitemap: false
     document.getElementById("avatar").src = u.picture || "";
     document.querySelectorAll(".upfi-admin-only").forEach(function (el) { el.classList.toggle("d-none", u.role !== "Administrator"); });
     UPFI.decorate();
+    document.getElementById("editForm").onsubmit = function (ev) {
+      ev.preventDefault();
+      var id = document.getElementById("editId").value.trim().toLowerCase().replace(/^.*[?&]id=/, "").replace(/[#&].*$/, "");
+      var url = /^[a-z]{2}\d+$/.test(id) ? UPFI.editUrl(id) : "";
+      if (url) { location.href = url; } else { document.getElementById("editMsg").textContent = "Enter a record number such as um00012 (shown at the end of an item page's address)."; }
+    };
     UPFI.recentCommits(10).then(function (list) {
       document.getElementById("commits").innerHTML = list.map(function (c) {
         var m = c.commit.message.split("\n")[0], by = (m.match(/ by (\S+@\S+)$/) || [])[1];
