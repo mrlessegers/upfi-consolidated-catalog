@@ -5,7 +5,7 @@ custom-foot: js/item-js.html;js/modal-hash-js.html
 gallery: true
 ---
 
-<div class="container py-3">
+<div class="container-xl py-4 upfi-item">
     <ul class="breadcrumb h6">
         <li class="breadcrumb-item"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></li>
         <li class="breadcrumb-item"><a class="text-dark" href="{{ '/browse.html' | relative_url }}">Browse</a></li>
@@ -18,21 +18,20 @@ gallery: true
         <div class="spinner-border text-secondary" role="status"><span class="visually-hidden">Loading...</span></div>
     </div>
 
-    <div class="row justify-content-center">
-
-        <div class="col-12 col-md-10">
-            <div id="item-content"></div>
-        </div>
-        <div class="col-12 col-md-10">
-            <div id="item-metadata">
-            </div>
-        </div> 
-    </div>
-
-    <div class="upfi-item-actions text-center my-4">
+    <div class="row g-5">
+        <div class="col-12 col-lg-7">
+            <div class="upfi-item-media-wrap"><div class="upfi-item-media" id="item-content"></div>
+    <div class="upfi-item-actions my-4 d-flex flex-wrap gap-2">
         <a id="requestBtn" class="btn btn-primary" href="{{ '/request-access.html' | relative_url }}">Request access to this item</a>
         <a id="formatBtn" class="btn btn-outline-dark d-none" href="#"></a>
     </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-5">
+            <div class="upfi-item-meta" id="item-metadata"></div>
+        </div>
+    </div>
+
     <script>
     (function () {
         var id = new URLSearchParams(location.search).get("id") || "";

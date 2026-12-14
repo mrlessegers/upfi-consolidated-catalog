@@ -5,8 +5,12 @@ layout: default
 {%- assign mod = site.data.catalog-modules.modules | where: 'key', page.module | first -%}
 {%- if mod -%}{%- assign facets = mod.facets -%}{%- else -%}{%- assign facets = "module,source,genre,object_type,language" | split: ',' -%}{%- endif -%}
 {%- assign field_defs = site.data.catalog-fields -%}
-<div class="upfi-page-head">
-  <div class="container py-4">
+{%- assign recs = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
+{%- if mod -%}{%- assign recs = recs | where: 'module', mod.key -%}{%- endif -%}
+{%- assign heroimg = recs | where_exp: 'r', "r.format contains 'image'" | first -%}
+{%- assign recdates = recs | map: 'date' -%}
+<div class="upfi-page-head{% if heroimg %} upfi-page-head-img{% endif %}"{% if heroimg %} style="--upfi-head-img: url('{% if heroimg.filename contains '/' %}{{ heroimg.filename }}{% else %}{{ heroimg.filename | prepend: '/objects/' | relative_url }}{% endif %}');"{% endif %}>
+  <div class="container-xl py-5">
     <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2">
       <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">Home</a></li>
       <li class="breadcrumb-item"><a href="{{ '/collections.html' | relative_url }}">Collections</a></li>
@@ -17,6 +21,7 @@ layout: default
         {% if mod %}<div class="upfi-kicker">{% if mod.group == 'av' %}Audiovisual material{% else %}Film-related material{% endif %}</div>{% endif %}
         <h1 class="upfi-title mb-1">{{ page.title }}</h1>
         <p class="lead mb-0 upfi-blurb">{% if mod %}{{ mod.blurb }}{% else %}{{ page.blurb }}{% endif %}</p>
+        <div class="upfi-head-stats">{{ recs.size }} record{% unless recs.size == 1 %}s{% endunless %}{% capture rng %}{% include upfi/date-range.html dates=recdates %}{% endcapture %}{% if rng != "" %} <span>·</span> {{ rng }}{% endif %}</div>
       </div>
       {% if mod %}{% if mod.group == 'av' %}{% assign form_slug = 'av' %}{% else %}{% assign form_slug = mod.key %}{% endif %}
       <a class="btn btn-outline-light btn-sm upfi-cataloger-only d-none" href="{{ '/cataloger/add-' | append: form_slug | append: '.html' | relative_url }}{% if mod.group == 'av' %}?carrier={{ mod.key }}{% endif %}">+ Add {{ mod.label }} record</a>
@@ -25,7 +30,7 @@ layout: default
   </div>
 </div>
 
-<div class="container my-4">
+<div class="container-xl my-4">
   {{ content }}
   <div class="row g-4">
     <aside class="col-lg-3" aria-label="Filters">

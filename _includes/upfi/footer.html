@@ -1,0 +1,36 @@
+{%- assign mods = site.data.catalog-modules.modules -%}
+<footer class="upfi-footer mt-auto">
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="upfi-footer-name">UPFI Film Archives <span class="upfi-amp">&amp;</span> Library</div>
+        <p class="upfi-footer-text">University of the Philippines Film Institute<br>Media Center, U.P. Diliman, Quezon City</p>
+        <p class="upfi-footer-text">Preserving the moving images and film-related materials of the U.P. Film Center and Film Institute.</p>
+        <a class="btn btn-sm upfi-btn-outline-light" href="{{ '/request-access.html' | relative_url }}">Request access</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="upfi-footer-head">Audiovisual</div>
+        <ul class="list-unstyled">{% for m in mods %}{% if m.group == 'av' %}<li><a href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a></li>{% endif %}{% endfor %}</ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="upfi-footer-head">Film-related</div>
+        <ul class="list-unstyled">{% for m in mods %}{% if m.group == 'frm' %}<li><a href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a></li>{% endif %}{% endfor %}</ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="upfi-footer-head">Catalog</div>
+        <ul class="list-unstyled">
+          <li><a href="{{ '/collections.html' | relative_url }}">Collections</a></li>
+          <li><a href="{{ '/browse.html' | relative_url }}">Browse all records</a></li>
+          <li><a href="{{ '/subjects.html' | relative_url }}">Subjects</a></li>
+          <li><a href="{{ '/data.html' | relative_url }}">Download data</a></li>
+          <li><a href="{{ '/about.html' | relative_url }}">About the catalog</a></li>
+          <li><a href="{{ '/cataloger/' | relative_url }}">Cataloger sign-in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="upfi-footer-base">
+      <span>&copy; {{ site.time | date: '%Y' }} UPFI Film Archives and Library</span>
+      <span>Built with <a href="https://collectionbuilder.github.io/">CollectionBuilder</a></span>
+    </div>
+  </div>
+</footer>

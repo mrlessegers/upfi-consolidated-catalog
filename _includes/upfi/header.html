@@ -1,0 +1,49 @@
+{%- assign mods = site.data.catalog-modules.modules -%}
+<header class="upfi-header{% if page.layout == 'home-upfi' %} upfi-header-overlay{% endif %}">
+  <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Main">
+    <div class="container-xl">
+      <a class="navbar-brand upfi-brand" href="{{ '/' | relative_url }}">
+        {% if site.organization-logo-nav %}<img src="{{ site.organization-logo-nav }}" alt="" class="upfi-brand-logo" onerror="this.remove()">{% endif %}
+        <span class="upfi-brand-text">
+          <span class="upfi-brand-name">UPFI Film Archives <span class="upfi-amp">&amp;</span> Library</span>
+          <span class="upfi-brand-sub">Consolidated Catalog</span>
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#upfiNav" aria-controls="upfiNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="upfiNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link{% if page.url == '/collections.html' %} active{% endif %}" href="{{ '/collections.html' | relative_url }}">Collections</a></li>
+          <li class="nav-item dropdown upfi-mega">
+            <a class="nav-link dropdown-toggle{% if page.url contains '/formats/' %} active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Formats</a>
+            <div class="dropdown-menu dropdown-menu-end upfi-mega-menu">
+              <div class="row g-0">
+                <div class="col-sm-5">
+                  <div class="upfi-mega-head">Audiovisual</div>
+                  {% for m in mods %}{% if m.group == 'av' %}<a class="dropdown-item" href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a>{% endif %}{% endfor %}
+                </div>
+                <div class="col-sm-7">
+                  <div class="upfi-mega-head">Film-related materials</div>
+                  {% for m in mods %}{% if m.group == 'frm' %}<a class="dropdown-item" href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a>{% endif %}{% endfor %}
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link{% if page.url == '/browse.html' %} active{% endif %}" href="{{ '/browse.html' | relative_url }}">Browse</a></li>
+          <li class="nav-item"><a class="nav-link{% if page.url == '/subjects.html' %} active{% endif %}" href="{{ '/subjects.html' | relative_url }}">Subjects</a></li>
+          <li class="nav-item"><a class="nav-link{% if page.url == '/about.html' %} active{% endif %}" href="{{ '/about.html' | relative_url }}">About</a></li>
+          <li class="nav-item"><a class="nav-link{% if page.url == '/request-access.html' %} active{% endif %}" href="{{ '/request-access.html' | relative_url }}">Request Access</a></li>
+          <li class="nav-item ms-lg-2">
+            <form class="upfi-navsearch" action="{{ '/browse.html' | relative_url }}" method="get" role="search">
+              <label for="navQ" class="visually-hidden">Search the catalog</label>
+              <input id="navQ" name="q" type="search" placeholder="Search the catalog" autocomplete="off">
+              <button type="submit" aria-label="Search"><svg viewBox="0 0 1024 974" height="14" width="16" aria-hidden="true"><path fill="currentColor" d="M960 832L710.875 582.875C746.438 524.812 768 457.156 768 384 768 171.969 596 0 384 0 171.969 0 0 171.969 0 384c0 212 171.969 384 384 384 73.156 0 140.812-21.562 198.875-57L832 960c17.5 17.5 46.5 17.375 64 0l64-64C977.5 878.5 977.5 849.5 960 832zM384 640c-141.375 0-256-114.625-256-256s114.625-256 256-256 256 114.625 256 256S525.375 640 384 640z"/></svg></button>
+            </form>
+          </li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-sm upfi-btn-cataloger" href="{{ '/cataloger/' | relative_url }}">Catalogers</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

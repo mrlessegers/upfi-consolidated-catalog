@@ -1,38 +1,69 @@
 ---
-# UPFI home page: banner + intro + format tiles + recent records
+# UPFI home page
 layout: default
 ---
 {%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
-<div class="container my-4">
-  <div class="row g-4 align-items-start mb-2">
-    <div class="col-lg-8 upfi-home-intro">{{ content }}</div>
-    <div class="col-lg-4">
-      <form class="upfi-home-search" action="{{ '/browse.html' | relative_url }}" method="get" role="search">
-        <label for="homeQ" class="form-label upfi-facet-title">Search the catalog</label>
-        <div class="input-group">
-          <input id="homeQ" name="q" type="search" class="form-control" placeholder="Title, name, subject…">
-          <button class="btn btn-primary" type="submit">Search</button>
-        </div>
-      </form>
-      <div class="d-flex gap-2 mt-3 flex-wrap">
-        <a class="btn btn-outline-dark btn-sm" href="{{ '/collections.html' | relative_url }}">All collections</a>
-        <a class="btn btn-outline-dark btn-sm" href="{{ '/request-access.html' | relative_url }}">Request access</a>
+{%- assign mods = site.data.catalog-modules.modules -%}
+{%- assign dates = all | map: 'date' -%}
+{%- assign sources = all | map: 'source' | compact | uniq -%}
+<section class="upfi-hero" style="background-image: url('{{ site.data.theme.featured-image | relative_url }}');">
+  <div class="upfi-hero-inner container-xl">
+    <div class="upfi-hero-kicker">University of the Philippines Film Institute</div>
+    <h1 class="upfi-hero-title">Film Archives<br>&amp; Library</h1>
+    <p class="upfi-hero-lead">{{ page.lead }}</p>
+    <form class="upfi-hero-search" action="{{ '/browse.html' | relative_url }}" method="get" role="search">
+      <label for="heroQ" class="visually-hidden">Search the catalog</label>
+      <input id="heroQ" name="q" type="search" placeholder="Search films, people, subjects, accession numbers…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div class="upfi-hero-stats">
+      <div><strong>{{ all.size }}</strong><span>records</span></div>
+      <div><strong>{{ mods.size }}</strong><span>formats</span></div>
+      <div><strong>{{ sources.size }}</strong><span>collections</span></div>
+      <div><strong>{% include upfi/date-range.html dates=dates %}</strong><span>span of holdings</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="container-xl upfi-home-section">
+  <div class="row g-5 align-items-start">
+    <div class="col-lg-7 upfi-home-intro">
+      <div class="upfi-kicker-dark">About the archive</div>
+      {{ content }}
+      <a class="upfi-arrow-link" href="{{ '/about.html' | relative_url }}">More about the catalog</a>
+    </div>
+    <div class="col-lg-5">
+      <div class="upfi-callout">
+        <div class="upfi-kicker-dark">Visit &amp; research</div>
+        <p>Holdings are available for research viewing on site, by appointment. Find an item, then use <em>Request access</em> on its page.</p>
+        <a class="btn btn-primary" href="{{ '/request-access.html' | relative_url }}">Request access</a>
+        <a class="btn btn-outline-dark ms-1" href="{{ '/collections.html' | relative_url }}">All collections</a>
       </div>
     </div>
   </div>
+</section>
 
+<section class="container-xl upfi-home-section pt-0">
   {% include upfi/format-tiles.html %}
+</section>
 
-  <h2 class="upfi-section-title">Recently catalogued</h2>
-  <div class="row g-3 mb-4">
-    {%- assign recent = all | reverse -%}
-    {%- for i in recent limit: 8 -%}
-    <div class="col-6 col-md-3">
-      <a class="upfi-card" href="{{ '/item.html?id=' | append: i.objectid | relative_url }}">
-        <div class="upfi-card-img">{% if i.format contains 'image' %}<img loading="lazy" src="{% if i.filename contains '/' %}{{ i.filename }}{% else %}{{ i.filename | prepend: '/objects/' | relative_url }}{% endif %}" alt="">{% else %}<div class="upfi-ph"><span>{{ i.module }}</span></div>{% endif %}</div>
-        <div class="upfi-card-body"><h3 class="upfi-card-title">{{ i.title }}</h3><div class="upfi-meta">{{ i.date }}</div></div>
-      </a>
+<section class="upfi-band">
+  <div class="container-xl">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="upfi-band-title mb-0">Recently catalogued</h2>
+      <a class="upfi-arrow-link upfi-arrow-light" href="{{ '/browse.html?sort=added-desc' | relative_url }}">See all</a>
     </div>
-    {%- endfor -%}
+    <div class="upfi-strip">
+      {%- assign recent = all | reverse -%}
+      {%- for i in recent limit: 10 -%}
+      {%- assign m = mods | where: 'key', i.module | first -%}
+      <a class="upfi-strip-item" href="{{ '/item.html?id=' | append: i.objectid | relative_url }}">
+        <div class="upfi-strip-img">{% if i.format contains 'image' %}<img loading="lazy" src="{% if i.filename contains '/' %}{{ i.filename }}{% else %}{{ i.filename | prepend: '/objects/' | relative_url }}{% endif %}" alt="">{% else %}<div class="upfi-ph"><span>{{ m.label }}</span></div>{% endif %}</div>
+        <div class="upfi-strip-label">{{ m.label }}</div>
+        <div class="upfi-strip-title">{{ i.title | truncate: 70 }}</div>
+        <div class="upfi-strip-date">{{ i.date }}</div>
+      </a>
+      {%- endfor -%}
+    </div>
   </div>
-</div>
+</section>

@@ -8,7 +8,7 @@ layout: default
 {%- assign defs = site.data.catalog-fields -%}
 {%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
 <div class="upfi-page-head">
-  <div class="container py-4">
+  <div class="container-xl py-5">
     <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2">
       <li class="breadcrumb-item"><a href="{{ '/cataloger/' | relative_url }}">Catalogers</a></li>
       <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
@@ -18,7 +18,7 @@ layout: default
   </div>
 </div>
 
-<div class="container my-4">
+<div class="container-xl my-4">
   <div id="signedOut" class="alert alert-warning d-none">
     <strong>Sign in required.</strong> Only catalogers can add records. <a href="{{ '/cataloger/' | relative_url }}?next={{ page.url | relative_url | url_encode }}">Sign in on the Catalogers page</a>, then come back to this form.
   </div>
