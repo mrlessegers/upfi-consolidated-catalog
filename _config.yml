@@ -1,0 +1,82 @@
+##########
+# collectionbuilder-gh
+# Jekyll Digital Collection Generator, designed for GitHub Pages
+# https://github.com/CollectionBuilder/collectionbuilder-gh
+##########
+
+##########
+# URL VARIABLES [optional if using GitHub Pages!]
+#
+# url is site domain, full URL to the production location of your collection
+# on GitHub Pages follows the pattern username.github.io
+#url: https://collectionbuilder.github.io 
+# baseurl is path to location on the domain if necessary e.g. /digital/hjccc
+# on GitHub Pages it is your github repository's name prefixed with a /
+baseurl: /upfi-consolidated-catalog
+# location of code, the full url to your github repository
+source-code: https://github.com/mrlessegers/upfi-consolidated-catalog
+
+##########
+# SITE SETTINGS
+#
+# title of site appears in banner
+title: UPFI Film Archives and Library
+# tagline, a short phrase that will appear throughout the site in the top banner
+tagline: Consolidated Catalog of the University of the Philippines Film Institute
+# description appears in meta tags and other locations
+# this description might appear in search result lists, keep around 160 characters max
+description: "Consolidated catalog of the UPFI Film Archives and Library: U-matic, VHS, Betamax and digital moving images, student theses, posters, stills, scripts, PR materials, objects and institutional records."
+# creator of the digital collection, to appear in meta tags; we typically use our GitHub usernames but feel free to just use your name
+author: UPFI Film Archives and Library
+
+##########
+# COLLECTION SETTINGS
+#
+# Set the metadata for your collection (the name of the csv file in your _data directory that describes the objects in your collection) 
+# Use the filename of your CSV **without** the ".csv" extension! E.g. _data/demo-metadata.csv --> "demo-metadata"
+metadata: upfi-catalog
+
+##########
+# CATALOGER + ACCESS REQUEST SETTINGS (UPFI additions)
+#
+# GitHub repository that holds the catalog data. Cataloger forms commit new
+# records to <catalog-data-path> on <catalog-branch> through the GitHub API.
+catalog-repo: mrlessegers/upfi-consolidated-catalog
+catalog-branch: main
+catalog-data-path: _data/upfi-catalog.csv
+catalog-objects-path: objects
+# Access requests: paste the URL of a deployed Google Apps Script web app
+# (see docs/access-requests.md). Leave blank to fall back to e-mail.
+access-request-endpoint: 
+# E-mail fallback for access requests (used only when the endpoint is blank).
+access-request-email: 
+# Optional link shown to catalogers, e.g. the Google Sheet that collects requests.
+access-request-sheet: 
+
+##########
+# Site/Organization Branding 
+#   Uncomment these and enter information for your organization (replacing the CDIL links and name below) if you'd like to brand your site with a logo
+#
+organization-name: "UPFI Film Archives and Library"
+organization-link: https://upfilminstitute.com/
+organization-logo-banner: https://archive.org/download/highresblacktext-sq-cropped-1_202609/HIGHRESblacktext%20-%20sq%20-%20cropped%20%281%29.png
+organization-logo-nav: https://archive.org/download/upfi-highres-logo/UPFI_HIGHRES_logo.png
+
+##########
+# ROBOTS EXCLUDE
+#
+# set noindex to true if you do NOT want Google to index your site
+# noindex: true 
+
+##########
+# BUILD SETTINGS 
+#
+# Note: use environment variable on build command to include analytics
+# JEKYLL_ENV=production jekyll build
+# (this is done automatically by gh-pages build)
+#
+# ignore stuff
+exclude: [docs/, scripts/, Rakefile, README.md, LICENSE, CITATION.cff, CODE_OF_CONDUCT.md, CONTRIBUTING.md]
+# compress CSS output
+sass:
+  style: compressed

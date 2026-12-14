@@ -1,0 +1,89 @@
+---
+# UPFI browse sorter: one page per format module (page.module), or all modules when blank.
+layout: default
+---
+{%- assign mod = site.data.catalog-modules.modules | where: 'key', page.module | first -%}
+{%- if mod -%}{%- assign facets = mod.facets -%}{%- else -%}{%- assign facets = "module,source,genre,object_type,language" | split: ',' -%}{%- endif -%}
+{%- assign field_defs = site.data.catalog-fields -%}
+<div class="upfi-page-head">
+  <div class="container py-4">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2">
+      <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{{ '/collections.html' | relative_url }}">Collections</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+    </ol></nav>
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        {% if mod %}<div class="upfi-kicker">{% if mod.group == 'av' %}Audiovisual material{% else %}Film-related material{% endif %}</div>{% endif %}
+        <h1 class="upfi-title mb-1">{{ page.title }}</h1>
+        <p class="lead mb-0 upfi-blurb">{% if mod %}{{ mod.blurb }}{% else %}{{ page.blurb }}{% endif %}</p>
+      </div>
+      {% if mod %}{% if mod.group == 'av' %}{% assign form_slug = 'av' %}{% else %}{% assign form_slug = mod.key %}{% endif %}
+      <a class="btn btn-outline-light btn-sm upfi-cataloger-only d-none" href="{{ '/cataloger/add-' | append: form_slug | append: '.html' | relative_url }}{% if mod.group == 'av' %}?carrier={{ mod.key }}{% endif %}">+ Add {{ mod.label }} record</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="container my-4">
+  {{ content }}
+  <div class="row g-4">
+    <aside class="col-lg-3" aria-label="Filters">
+      <form id="upfiSearch" class="mb-3" role="search" onsubmit="return false;">
+        <label for="upfiQ" class="form-label upfi-facet-title">Search {{ page.title }}</label>
+        <div class="input-group">
+          <input id="upfiQ" type="search" class="form-control" placeholder="Title, name, subject, accession no." autocomplete="off">
+          <button class="btn btn-primary" type="submit">Go</button>
+        </div>
+      </form>
+      <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" role="switch" id="upfiMedia">
+        <label class="form-check-label" for="upfiMedia">Has viewable image or media</label>
+      </div>
+      <div id="upfiFacets"></div>
+      <button id="upfiReset" class="btn btn-sm btn-outline-secondary mt-2" type="button">Clear all filters</button>
+    </aside>
+
+    <section class="col-lg-9" aria-live="polite">
+      <div class="upfi-toolbar d-flex flex-wrap align-items-center gap-2 mb-3">
+        <div id="upfiCount" class="me-auto fw-semibold"></div>
+        <label for="upfiSort" class="small text-muted mb-0">Sort by</label>
+        <select id="upfiSort" class="form-select form-select-sm w-auto">
+          <option value="title">Title (A–Z)</option>
+          <option value="title-desc">Title (Z–A)</option>
+          <option value="date">Date (oldest first)</option>
+          <option value="date-desc">Date (newest first)</option>
+          <option value="identifier">Accession number</option>
+          <option value="added-desc">Recently catalogued</option>
+          {% unless mod %}<option value="module">Format</option>{% endunless %}
+        </select>
+        <div class="btn-group btn-group-sm" role="group" aria-label="View">
+          <button type="button" class="btn btn-outline-dark" data-view="grid" title="Grid view">Grid</button>
+          <button type="button" class="btn btn-outline-dark" data-view="list" title="List view">List</button>
+        </div>
+      </div>
+      <div id="upfiActive" class="mb-2"></div>
+      <div id="upfiResults" class="row g-3"></div>
+      <div class="text-center my-4"><button id="upfiMore" class="btn btn-outline-dark d-none" type="button">Show more</button></div>
+      <div id="upfiEmpty" class="upfi-empty d-none">
+        <p class="h5">No records yet.</p>
+        <p class="mb-0">{% if mod %}Nothing has been catalogued as {{ mod.label }} so far, or nothing matches these filters. Catalogers can <a href="{{ '/cataloger/' | relative_url }}">sign in</a> to add the first record.{% else %}Nothing matches these filters.{% endif %}</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+{% include upfi/items-json.html module=page.module facets=facets %}
+<script>
+var upfiFacetDefs = [
+  {%- for f in facets -%}
+  {%- assign def = field_defs | where: 'name', f | first -%}
+  { "field": {{ f | jsonify }}, "label": {% if f == 'module' %}"Format"{% elsif def %}{{ def.label | jsonify }}{% else %}{{ f | capitalize | jsonify }}{% endif %} },
+  {%- endfor -%}
+  { "field": "decade", "label": "Decade" }
+];
+var upfiItemBase = {{ '/item.html?id=' | relative_url | jsonify }};
+var upfiModuleFixed = {{ page.module | default: '' | jsonify }};
+</script>
+{% include upfi/config-js.html %}
+<script src="{{ '/assets/js/upfi-browse.js' | relative_url }}"></script>

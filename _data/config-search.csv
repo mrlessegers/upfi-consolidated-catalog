@@ -1,0 +1,12 @@
+field,index,display
+title,true,true
+identifier,true,true
+date,true,true
+creator,true,true
+source,true,false
+description,true,true
+subject,true,false
+genre,true,false
+contributor,true,false
+crew,true,false
+object_type,true,false

@@ -1,0 +1,19 @@
+{%- comment -%} Shared settings and module list for UPFI scripts {%- endcomment -%}
+<script>
+window.UPFI_CONFIG = {
+  repo: {{ site.catalog-repo | jsonify }},
+  branch: {{ site.catalog-branch | default: 'main' | jsonify }},
+  dataPath: {{ site.catalog-data-path | default: '_data/upfi-catalog.csv' | jsonify }},
+  objectsPath: {{ site.catalog-objects-path | default: 'objects' | jsonify }},
+  baseurl: {{ site.baseurl | default: '' | jsonify }},
+  accessEndpoint: {{ site.access-request-endpoint | default: '' | jsonify }},
+  accessEmail: {{ site.access-request-email | default: '' | jsonify }},
+  accessSheet: {{ site.access-request-sheet | default: '' | jsonify }},
+  modules: {
+    {%- for m in site.data.catalog-modules.modules %}
+    {{ m.key | jsonify }}: { "label": {{ m.label | jsonify }}, "group": {{ m.group | jsonify }}, "prefix": {{ m.prefix | jsonify }}, "carrier": {{ m.carrier | default: '' | jsonify }}, "analog_digital": {{ m.analog_digital | default: '' | jsonify }}, "required": {{ m.required | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  }
+};
+</script>
+<script src="{{ '/assets/js/upfi-catalog.js' | relative_url }}"></script>

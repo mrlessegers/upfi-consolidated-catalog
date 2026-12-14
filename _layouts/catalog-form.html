@@ -1,0 +1,204 @@
+---
+# UPFI cataloger "Add record" form. Front matter: modules (list of module keys).
+# Fields, order, required fields: _data/catalog-modules.yml; labels/types/value lists: _data/catalog-fields.csv
+layout: default
+---
+{%- assign first_key = page.modules | first -%}
+{%- assign mod = site.data.catalog-modules.modules | where: 'key', first_key | first -%}
+{%- assign defs = site.data.catalog-fields -%}
+{%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
+<div class="upfi-page-head">
+  <div class="container py-4">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2">
+      <li class="breadcrumb-item"><a href="{{ '/cataloger/' | relative_url }}">Catalogers</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+    </ol></nav>
+    <h1 class="upfi-title mb-1">{{ page.title }}</h1>
+    <p class="lead mb-0 upfi-blurb">{{ page.blurb | default: mod.blurb }}</p>
+  </div>
+</div>
+
+<div class="container my-4">
+  <div id="signedOut" class="alert alert-warning d-none">
+    <strong>Sign in required.</strong> Only catalogers can add records. <a href="{{ '/cataloger/' | relative_url }}?next={{ page.url | relative_url | url_encode }}">Sign in on the Catalogers page</a>, then come back to this form.
+  </div>
+
+  <form id="catalogForm" class="upfi-form" novalidate>
+    {% if page.modules.size > 1 %}
+    <fieldset class="upfi-fieldset">
+      <legend>Carrier</legend>
+      <div class="d-flex flex-wrap gap-2" role="radiogroup">
+        {% for k in page.modules %}{% assign m = site.data.catalog-modules.modules | where: 'key', k | first %}
+        <input type="radio" class="btn-check" name="__module" id="mod_{{ k }}" value="{{ k }}" {% if forloop.first %}checked{% endif %}>
+        <label class="btn btn-outline-dark" for="mod_{{ k }}">{{ m.label }}</label>
+        {% endfor %}
+      </div>
+      <div class="form-text">New records are numbered by carrier, e.g. U-Matic records get um00064, um00065…</div>
+    </fieldset>
+    {% else %}
+    <input type="hidden" name="__module" value="{{ first_key }}">
+    {% endif %}
+
+    <fieldset class="upfi-fieldset">
+      <legend>Description</legend>
+      <div class="row g-3">
+      {%- for fname in mod.fields -%}
+        {%- assign d = defs | where: 'name', fname | first -%}
+        {%- assign req = false -%}{%- if mod.required contains fname -%}{%- assign req = true -%}{%- endif -%}
+        {%- if d.type == 'select' -%}{%- if fname == 'object_type' -%}{%- assign opts = mod.object_types | split: ';' -%}{%- else -%}{%- assign opts = d.options | split: ';' -%}{%- endif -%}{%- endif -%}
+        {%- assign wide = false -%}{%- if d.type == 'textarea' or fname == 'title' -%}{%- assign wide = true -%}{%- endif -%}
+        <div class="{% if wide %}col-12{% else %}col-md-6{% endif %}" data-field="{{ fname }}">
+          <label for="f_{{ fname }}" class="form-label">{{ d.label }}{% if req %} <span class="text-danger" title="required">*</span>{% endif %}</label>
+          {%- if d.type == 'textarea' -%}
+          <textarea class="form-control" id="f_{{ fname }}" name="{{ fname }}" rows="3"{% if req %} required{% endif %}></textarea>
+          {%- elsif d.type == 'select' -%}
+          <select class="form-select" id="f_{{ fname }}" name="{{ fname }}"{% if req %} required{% endif %}>
+            <option value="">—</option>
+            {% for o in opts %}<option>{{ o | strip }}</option>{% endfor %}
+          </select>
+          {%- else -%}
+          {%- assign suggest = "source,series,subseries,publisher,adviser,pub_place,language,printing_house,manufacturer" | split: ',' -%}
+          <input class="form-control" type="{% if d.type == 'url' %}url{% else %}text{% endif %}" id="f_{{ fname }}" name="{{ fname }}"{% if req %} required{% endif %}{% if suggest contains fname %} list="dl_{{ fname }}"{% endif %} autocomplete="off">
+          {%- if suggest contains fname -%}
+          <datalist id="dl_{{ fname }}">{% assign vals = all | map: fname | compact | uniq | sort %}{% for v in vals %}{% if v != "" and v != nil %}<option value="{{ v | escape }}">{% endif %}{% endfor %}</datalist>
+          {%- endif -%}
+          {%- endif -%}
+          {% if d.help %}<div class="form-text">{{ d.help }}</div>{% endif %}
+        </div>
+      {%- endfor -%}
+      </div>
+    </fieldset>
+
+    <fieldset class="upfi-fieldset">
+      <legend>Image or media</legend>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="f__file" class="form-label">Upload an image or PDF</label>
+          <input class="form-control" type="file" id="f__file" accept="image/jpeg,image/png,image/webp,application/pdf">
+          <div class="form-text">Saved to the repository as objects/&lt;objectid&gt;. Keep files under 20 MB; use access-size JPEGs (about 2000 px).</div>
+        </div>
+        <div class="col-md-6">
+          <label for="f_filename" class="form-label">…or link to an existing image/file URL</label>
+          <input class="form-control" type="url" id="f_filename" name="filename" placeholder="https://…">
+        </div>
+        <div class="col-md-6">
+          <label for="f_youtubeid" class="form-label">YouTube video ID</label>
+          <input class="form-control" type="text" id="f_youtubeid" name="youtubeid" placeholder="e.g. dQw4w9WgXcQ">
+        </div>
+        <div class="col-md-6">
+          <label for="f_vimeoid" class="form-label">Vimeo video ID</label>
+          <input class="form-control" type="text" id="f_vimeoid" name="vimeoid">
+        </div>
+      </div>
+    </fieldset>
+
+    <div id="formMsg" class="mb-3" role="status" aria-live="polite"></div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="submit" class="btn btn-primary btn-lg" id="saveBtn">Save to catalog</button>
+      <button type="button" class="btn btn-outline-secondary" id="csvBtn" title="Download this record as a CSV row without saving">Download as CSV row</button>
+      <button type="button" class="btn btn-outline-danger ms-auto" id="clearBtn">Clear form</button>
+    </div>
+    <p class="small text-muted mt-2">Drafts are kept in this browser until you save or clear the form.</p>
+  </form>
+</div>
+
+{% include upfi/config-js.html %}
+<script>
+(function () {
+  var form = document.getElementById("catalogForm");
+  var msg = document.getElementById("formMsg");
+  var saveBtn = document.getElementById("saveBtn");
+  var draftKey = "upfiDraft:" + {{ page.url | jsonify }};
+  var itemBase = {{ '/item.html?id=' | relative_url | jsonify }};
+  var browseBase = {{ '/formats/' | relative_url | jsonify }};
+
+  if (!UPFI.getToken()) {
+    document.getElementById("signedOut").classList.remove("d-none");
+    saveBtn.disabled = true;
+  }
+
+  function moduleKey() {
+    var r = form.querySelector('[name="__module"]:checked') || form.querySelector('[name="__module"]');
+    return r.value;
+  }
+  function values() {
+    var v = {};
+    form.querySelectorAll("[name]").forEach(function (el) {
+      if (el.name.indexOf("__") === 0) { return; }
+      v[el.name] = el.value.trim();
+    });
+    return v;
+  }
+  function show(kind, html) { msg.innerHTML = '<div class="alert alert-' + kind + '">' + html + "</div>"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* preselect carrier from ?carrier= */
+  var pre = new URLSearchParams(location.search).get("carrier");
+  if (pre && document.getElementById("mod_" + pre)) { document.getElementById("mod_" + pre).checked = true; }
+
+  /* drafts */
+  try {
+    var draft = JSON.parse(localStorage.getItem(draftKey) || "null");
+    if (draft) {
+      Object.keys(draft).forEach(function (k) {
+        if (k === "__module") { var r = document.getElementById("mod_" + draft[k]); if (r) { r.checked = true; } return; }
+        var el = form.querySelector('[name="' + k + '"]'); if (el) { el.value = draft[k]; }
+      });
+      show("info", "Restored your unsaved draft.");
+    }
+  } catch (e) {}
+  form.addEventListener("input", function () {
+    var v = values(); v.__module = moduleKey();
+    localStorage.setItem(draftKey, JSON.stringify(v));
+  });
+  document.getElementById("clearBtn").addEventListener("click", function () {
+    form.reset(); localStorage.removeItem(draftKey); msg.innerHTML = "";
+  });
+
+  function missingRequired() {
+    var req = UPFI.config.modules[moduleKey()].required || [];
+    var v = values();
+    form.querySelectorAll(".is-invalid").forEach(function (el) { el.classList.remove("is-invalid"); });
+    var miss = req.filter(function (f) { return !v[f]; });
+    miss.forEach(function (f) { var el = document.getElementById("f_" + f); if (el) { el.classList.add("is-invalid"); } });
+    return miss;
+  }
+
+  document.getElementById("csvBtn").addEventListener("click", function () {
+    var v = values(); v.module = moduleKey();
+    var header = Object.keys(v).filter(function (k) { return v[k] !== ""; });
+    var text = header.join(",") + "\n" + UPFI.csvRow(header, v) + "\n";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+    a.download = (v.identifier || "upfi-record") + ".csv";
+    a.click();
+  });
+
+  function save(allowDuplicate) {
+    var miss = missingRequired();
+    if (miss.length) { show("danger", "Please fill in the required fields: " + miss.join(", ") + "."); return; }
+    var file = document.getElementById("f__file").files[0];
+    if (file && file.size > 20 * 1024 * 1024) { show("danger", "That file is larger than 20 MB. Please upload a smaller access copy."); return; }
+    saveBtn.disabled = true;
+    show("secondary", '<span class="spinner-border spinner-border-sm"></span> Saving to the catalog…');
+    var mk = moduleKey();
+    UPFI.saveRecord(mk, values(), file, { allowDuplicate: allowDuplicate }).then(function (r) {
+      localStorage.removeItem(draftKey);
+      form.reset();
+      show("success", "<strong>Saved as " + esc(r.objectid) + ".</strong> The public site rebuilds in about 1–3 minutes, then the record appears at " +
+        '<a href="' + itemBase + encodeURIComponent(r.objectid) + '">its item page</a> and on the <a href="' + browseBase + mk + '.html?sort=added-desc">' + esc(UPFI.config.modules[mk].label) + " page</a>." +
+        (r.commitUrl ? ' <a href="' + r.commitUrl + '" target="_blank" rel="noopener">View the commit on GitHub</a>.' : ""));
+    }).catch(function (e) {
+      if (e.duplicate) {
+        show("warning", esc(e.message) + ' <button type="button" class="btn btn-sm btn-warning ms-2" id="saveAnyway">Save anyway</button>');
+        document.getElementById("saveAnyway").addEventListener("click", function () { save(true); });
+      } else if (e.status === 401) {
+        show("danger", 'Your sign-in has expired. <a href="{{ '/cataloger/' | relative_url }}">Sign in again</a>; your draft is kept.');
+      } else {
+        show("danger", "Could not save: " + esc(e.message));
+      }
+    }).finally(function () { saveBtn.disabled = !UPFI.getToken(); });
+  }
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); save(false); });
+})();
+</script>

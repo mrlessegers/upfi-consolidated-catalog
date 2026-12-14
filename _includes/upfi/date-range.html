@@ -1,0 +1,4 @@
+{%- comment -%} include.dates: array of date strings -> "1978 – 2023" {%- endcomment -%}
+{%- assign lo = 9999 -%}{%- assign hi = 0 -%}
+{%- for d in include.dates -%}{%- assign y = d | slice: 0, 4 | plus: 0 -%}{%- if y > 1800 -%}{%- if y < lo -%}{%- assign lo = y -%}{%- endif -%}{%- if y > hi -%}{%- assign hi = y -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if hi > 0 -%}{%- if lo == hi -%}{{ lo }}{%- else -%}{{ lo }} – {{ hi }}{%- endif -%}{%- endif -%}

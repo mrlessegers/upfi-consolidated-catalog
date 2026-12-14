@@ -1,0 +1,20 @@
+display_name,stub,dropdown_parent
+Home,/
+Collections,/collections.html
+Formats,,
+Digital,/formats/digital.html,Formats
+U-Matic,/formats/umatic.html,Formats
+VHS,/formats/vhs.html,Formats
+Betamax,/formats/betamax.html,Formats
+Posters,/formats/poster.html,Formats
+Stills,/formats/still.html,Formats
+Scripts,/formats/script.html,Formats
+PR Materials,/formats/prmaterial.html,Formats
+Objects,/formats/object.html,Formats
+Documents,/formats/document.html,Formats
+Browse All,/browse.html
+Subjects,/subjects.html
+Data,/data.html
+About,/about.html
+Request Access,/request-access.html
+Catalogers,/cataloger/

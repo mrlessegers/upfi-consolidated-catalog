@@ -1,0 +1,57 @@
+---
+# JS based item page for CB-GH
+layout: default
+custom-foot: js/item-js.html;js/modal-hash-js.html
+gallery: true
+---
+
+<div class="container py-3">
+    <ul class="breadcrumb h6">
+        <li class="breadcrumb-item"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></li>
+        <li class="breadcrumb-item"><a class="text-dark" href="{{ '/browse.html' | relative_url }}">Browse</a></li>
+        <li id="bc-title" class="breadcrumb-item active text-dark" aria-current="page"></li>
+    </ul>
+    <div class="my-0 h5 small" id="item-format"></div>
+    <h2 id="item-title" class="mb-3"></h2>
+
+    <div id="loading" class="text-center">
+        <div class="spinner-border text-secondary" role="status"><span class="visually-hidden">Loading...</span></div>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-10">
+            <div id="item-content"></div>
+        </div>
+        <div class="col-12 col-md-10">
+            <div id="item-metadata">
+            </div>
+        </div> 
+    </div>
+
+    <div class="upfi-item-actions text-center my-4">
+        <a id="requestBtn" class="btn btn-primary" href="{{ '/request-access.html' | relative_url }}">Request access to this item</a>
+        <a id="formatBtn" class="btn btn-outline-dark d-none" href="#"></a>
+    </div>
+    <script>
+    (function () {
+        var id = new URLSearchParams(location.search).get("id") || "";
+        id = id.split("#")[0];
+        document.getElementById("requestBtn").href += "?items=" + encodeURIComponent(id);
+        var mods = { {% for m in site.data.catalog-modules.modules %}{{ m.prefix | jsonify }}: [{{ m.key | jsonify }}, {{ m.label | jsonify }}]{% unless forloop.last %}, {% endunless %}{% endfor %} };
+        var m = mods[id.replace(/\d+$/, "")];
+        if (m) {
+            window.upfiModuleLabel = m[1].toUpperCase();
+            var b = document.getElementById("formatBtn");
+            b.href = {{ '/formats/' | relative_url | jsonify }} + m[0] + ".html";
+            b.textContent = "More " + m[1];
+            b.classList.remove("d-none");
+        }
+    })();
+    </script>
+    <div id="browse-buttons" class="text-center">
+        <a class="btn btn-secondary" href="{{ '/browse.html' | relative_url }}">&laquo; Back to Collection Browse</a>
+    </div>
+    <div id="item-nav"></div>
+ 
+</div>

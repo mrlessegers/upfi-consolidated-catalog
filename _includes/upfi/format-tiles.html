@@ -1,0 +1,22 @@
+{%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
+{%- assign groups = "av|Audiovisual materials,frm|Film-related materials" | split: ',' -%}
+{%- for g in groups -%}{%- assign gp = g | split: '|' -%}
+<h2 class="upfi-section-title">{{ gp[1] }}</h2>
+<div class="row g-3 mb-4">
+  {%- assign mods = site.data.catalog-modules.modules | where: 'group', gp[0] -%}
+  {%- for m in mods -%}
+  {%- assign recs = all | where: 'module', m.key -%}
+  {%- assign withimg = recs | where_exp: 'r', "r.format contains 'image'" | first -%}
+  <div class="col-sm-6 col-lg-{% if gp[0] == 'av' %}3{% else %}4{% endif %}">
+    <a class="upfi-tile" href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">
+      <div class="upfi-tile-img">{% if withimg %}<img loading="lazy" src="{% if withimg.filename contains '/' %}{{ withimg.filename }}{% else %}{{ withimg.filename | prepend: '/objects/' | relative_url }}{% endif %}" alt="">{% else %}<div class="upfi-ph"><span>{{ m.label }}</span></div>{% endif %}</div>
+      <div class="upfi-tile-body">
+        <h3>{{ m.label }}</h3>
+        <div class="upfi-meta">{{ recs.size }} record{% unless recs.size == 1 %}s{% endunless %}{% assign dates = recs | map: 'date' %}{% capture rng %}{% include upfi/date-range.html dates=dates %}{% endcapture %}{% if rng != "" %} · {{ rng }}{% endif %}</div>
+        {% if include.blurbs %}<p class="small mb-0 mt-2">{{ m.blurb }}</p>{% endif %}
+      </div>
+    </a>
+  </div>
+  {%- endfor -%}
+</div>
+{%- endfor -%}
