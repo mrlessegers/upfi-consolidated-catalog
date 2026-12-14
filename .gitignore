@@ -14,3 +14,4 @@ vendor/
 
 # temporarily ignore gemfile.lock
 Gemfile.lock
+__pycache__/
