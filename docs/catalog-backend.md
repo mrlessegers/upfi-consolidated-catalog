@@ -68,6 +68,11 @@ Add a row to the **Catalogers** tab: `email`, `name`, `role` (*Cataloger* or *Ad
 Untick **active** or delete the row to remove someone. Changes apply within a minute. Each saved record's
 history and commit message carry the cataloger's name and e-mail.
 
+**Or use the website:** Administrators get an **Admin** button on the cataloger dashboard
+(`/cataloger/admin.html`). There they can add catalogers, rename them, change role, deactivate or remove
+them, and work through access requests (status, staff notes, filter and search). It reads and writes the
+same Sheet tabs. An administrator cannot demote, deactivate or remove their own row.
+
 ## Notes
 
 - After editing `Code.gs`, use **Deploy → Manage deployments → Edit → New version**; the URL stays the same.

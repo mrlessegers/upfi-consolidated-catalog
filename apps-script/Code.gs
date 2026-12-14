@@ -50,6 +50,9 @@ function doPost(e) {
       out = { ok: true, user: user };
     } else if (body.action === 'save') {
       out = saveRecord_(user, body);
+    } else if (ADMIN_ACTIONS[body.action]) {
+      if (user.role !== 'Administrator') throw httpError_(403, 'Only administrators can do this.');
+      out = ADMIN_ACTIONS[body.action](user, body);
     } else {
       throw httpError_(400, 'Unknown action.');
     }
@@ -237,6 +240,85 @@ function saveOnce_(user, body, prefix, moduleKey, values, file) {
     sha: cat.sha, branch: BRANCH
   });
   return { ok: true, objectid: objectid, filename: rec.filename || '', commitUrl: res && res.commit ? res.commit.html_url : '' };
+}
+
+/* ---------------- admin: catalogers and access requests ---------------- */
+
+var ADMIN_ACTIONS = {
+  listCatalogers: function () { return { ok: true, catalogers: catalogerRows_() }; },
+  saveCataloger: function (user, b) { return saveCataloger_(user, b.cataloger || {}); },
+  removeCataloger: function (user, b) { return removeCataloger_(user, String(b.email || '').toLowerCase()); },
+  listRequests: function () { return { ok: true, requests: requestRows_() }; },
+  updateRequest: function (user, b) { return updateRequest_(user, b); }
+};
+var REQUEST_STATUSES = ['new', 'in review', 'approved', 'scheduled', 'declined', 'done'];
+
+function catalogersSheet_() {
+  var sh = ss_().getSheetByName(CATALOGERS_TAB);
+  if (!sh) { setup(); sh = ss_().getSheetByName(CATALOGERS_TAB); }
+  return sh;
+}
+function catalogerRows_() {
+  var sh = catalogersSheet_(), n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, 5).getValues().map(function (v, i) {
+    return { row: i + 2, email: String(v[0]).trim().toLowerCase(), name: String(v[1] || ''), role: /admin/i.test(v[2]) ? 'Administrator' : 'Cataloger',
+      active: !(v[3] === false || String(v[3]).toLowerCase() === 'false'), notes: String(v[4] || '') };
+  }).filter(function (c) { return c.email; });
+}
+function saveCataloger_(user, c) {
+  var email = String(c.email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw httpError_(400, 'Enter a valid e-mail address.');
+  var role = c.role === 'Administrator' ? 'Administrator' : 'Cataloger', active = c.active !== false;
+  if (email === user.email && (role !== 'Administrator' || !active)) throw httpError_(400, 'You cannot remove your own administrator access.');
+  var clean = function (v) { return String(v || '').replace(/^([=+\-@])/, "'$1").slice(0, 200); };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = catalogersSheet_(), hit = catalogerRows_().filter(function (r) { return r.email === email; })[0];
+    var values = [[email, clean(c.name), role, active, clean(c.notes)]];
+    if (hit) sh.getRange(hit.row, 1, 1, 5).setValues(values);
+    else { sh.appendRow(values[0]); sh.getRange(sh.getLastRow(), 4).insertCheckboxes().setValue(active); }
+  } finally { lock.releaseLock(); }
+  CacheService.getScriptCache().remove('catalogers');
+  return { ok: true, catalogers: catalogerRows_() };
+}
+function removeCataloger_(user, email) {
+  if (email === user.email) throw httpError_(400, 'You cannot remove yourself.');
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var hit = catalogerRows_().filter(function (r) { return r.email === email; })[0];
+    if (!hit) throw httpError_(404, email + ' is not on the list.');
+    catalogersSheet_().deleteRow(hit.row);
+  } finally { lock.releaseLock(); }
+  CacheService.getScriptCache().remove('catalogers');
+  return { ok: true, catalogers: catalogerRows_() };
+}
+function requestsSheet_() {
+  var ss = ss_(), sh = ss.getSheetByName(REQUESTS_TAB);
+  if (!sh) { setup(); sh = ss.getSheetByName(REQUESTS_TAB); }
+  return sh;
+}
+function requestRows_() {
+  var sh = requestsSheet_(), n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  var start = Math.max(2, sh.getLastRow() - 299);   // the latest 300
+  return sh.getRange(start, 1, sh.getLastRow() - start + 1, head.length).getDisplayValues().map(function (v, i) {
+    var o = { row: start + i }; head.forEach(function (h, j) { o[h] = v[j]; }); return o;
+  }).reverse();
+}
+function updateRequest_(user, b) {
+  var sh = requestsSheet_(), row = Number(b.row);
+  if (!(row >= 2 && row <= sh.getLastRow())) throw httpError_(400, 'Unknown request.');
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  if (String(sh.getRange(row, head.indexOf('reference') + 1).getValue()) !== String(b.reference || '')) throw httpError_(409, 'The sheet changed. Reload and try again.');
+  var si = head.indexOf('status'), ni = head.indexOf('staff notes');
+  if (b.status != null && si > -1) {
+    if (REQUEST_STATUSES.indexOf(b.status) === -1) throw httpError_(400, 'Unknown status.');
+    sh.getRange(row, si + 1).setValue(b.status);
+  }
+  if (b.notes != null && ni > -1) sh.getRange(row, ni + 1).setValue(String(b.notes).replace(/^([=+\-@])/, "'$1").slice(0, 5000));
+  return { ok: true };
 }
 
 /* ---------------- access requests (public form) ---------------- */

@@ -34,6 +34,7 @@ sitemap: false
       <div class="h5 mb-0">Signed in as <span id="who"></span></div>
       <div class="text-muted small"><span id="role"></span> · <span id="email"></span></div>
     </div>
+    <a class="btn btn-dark btn-sm upfi-admin-only d-none" href="{{ '/cataloger/admin.html' | relative_url }}">Admin</a>
     <button id="logoutBtn" class="btn btn-outline-secondary btn-sm">Sign out</button>
   </div>
 
@@ -69,7 +70,7 @@ sitemap: false
       <h2 class="upfi-section-title">Tools</h2>
       <ul class="small">
         <li><a href="{{ repo_url }}/blob/{{ site.catalog-branch }}/{{ site.catalog-data-path }}" target="_blank" rel="noopener">Catalog data file on GitHub</a> (to edit or delete existing records)</li>
-        <li class="upfi-admin-only d-none"><a href="{{ site.catalog-admin-sheet }}" target="_blank" rel="noopener">Manage catalogers (e-mail list)</a> — administrators only</li>
+        <li class="upfi-admin-only d-none"><a href="{{ '/cataloger/admin.html' | relative_url }}">Admin: catalogers and access requests</a></li>
         {% if site.access-request-sheet and site.access-request-sheet != "" %}<li><a href="{{ site.access-request-sheet }}" target="_blank" rel="noopener">Access requests sheet</a></li>{% endif %}
         <li><a href="{{ '/data.html' | relative_url }}">Download the catalog data</a></li>
       </ul>
@@ -89,7 +90,7 @@ sitemap: false
     document.getElementById("email").textContent = u.email;
     document.getElementById("role").textContent = u.role || "Cataloger";
     document.getElementById("avatar").src = u.picture || "";
-    document.querySelectorAll(".upfi-admin-only").forEach(function (el) { el.classList.toggle("d-none", u.role !== "Administrator" || !UPFI.config.adminSheet); });
+    document.querySelectorAll(".upfi-admin-only").forEach(function (el) { el.classList.toggle("d-none", u.role !== "Administrator"); });
     UPFI.decorate();
     UPFI.recentCommits(10).then(function (list) {
       document.getElementById("commits").innerHTML = list.map(function (c) {

@@ -474,3 +474,27 @@ $lc-blue: #24485f;
 
 /* cataloger sign-in prompt on forms */
 .upfi-signin-alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+
+/* ---------- admin page ---------- */
+.upfi-admin-crumbs { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; }
+.upfi-admin-crumbs a { color: $muted; text-decoration: none; }
+.upfi-admin-tabs { border-bottom: 1px solid $ink; gap: .25rem; }
+.upfi-admin-tabs .nav-link { border: 0; background: none; color: $muted; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: .7rem 1rem; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.upfi-admin-tabs .nav-link.active { color: $ink; border-bottom-color: $maroon; }
+.upfi-admin-tabs .upfi-n { margin-left: .3rem; color: $maroon; }
+.upfi-admin-add { display: grid; grid-template-columns: 2fr 1.4fr 1fr auto; gap: .5rem; margin-bottom: 1rem; }
+@media (max-width: 768px) { .upfi-admin-add { grid-template-columns: 1fr; } }
+.upfi-admin-table th { font-size: .66rem; text-transform: uppercase; letter-spacing: .14em; color: $muted; font-weight: 600; border-bottom: 1px solid $ink; }
+.upfi-admin-table td { font-size: .9rem; }
+.upfi-admin-table tr.upfi-inactive td { color: $muted; }
+.upfi-admin-table tr.upfi-inactive input[data-k=name] { color: $muted; }
+.upfi-you { font-size: .62rem; text-transform: uppercase; letter-spacing: .1em; background: $paper-2; border: 1px solid $rule; padding: 0 .35rem; border-radius: 2px; color: $muted; }
+.upfi-admin-filter { display: flex; gap: .5rem; }
+.upfi-admin-filter .form-select { flex: 0 0 300px; }
+.upfi-req { border: 1px solid $rule; border-top: 2px solid $ink; padding: 1rem 1.1rem; margin-bottom: .75rem; background: #fff; }
+.upfi-req header { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-bottom: .5rem; }
+.upfi-req header a { color: $maroon; }
+.upfi-req-status { flex: 0 0 140px; font-weight: 600; }
+.upfi-req-status.st-new { border-color: $maroon; color: $maroon; }
+.upfi-req-status.st-done, .upfi-req-status.st-declined { color: $muted; }
+.upfi-req-items { font-size: .85rem; background: $paper-2; padding: .4rem .6rem; margin-bottom: .5rem; }
