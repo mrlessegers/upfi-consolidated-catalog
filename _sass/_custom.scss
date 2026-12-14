@@ -519,6 +519,7 @@ $lc-blue: #24485f;
 /* ---------- light / dark switch ---------- */
 .upfi-theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
   border: 1px solid rgba(255,255,255,.25); background: transparent; color: rgba(255,255,255,.85); padding: 0; transition: background .15s, color .15s; }
+.upfi-theme-toggle { flex: 0 0 auto; min-width: 2.1rem; -webkit-appearance: none; appearance: none; line-height: 0; }
 .upfi-theme-toggle:hover { background: rgba(255,255,255,.12); color: #fff; }
 .upfi-theme-toggle svg { width: 1rem; height: 1rem; }
 .upfi-theme-toggle .i-sun { display: none; }
@@ -569,4 +570,17 @@ html[data-theme="dark"] {
   .alert-warning { background: #36321f; color: #ddd0a2; border-color: #4d4628; }
   .alert-danger { background: #382526; color: #e0bcbc; border-color: #533536; }
   ::selection { background: rgba(201,162,39,.4); }
+}
+
+/* keep the header on one line at laptop widths */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .upfi-header .nav-link { letter-spacing: .06em; font-size: .72rem; padding: .5rem .4rem !important; }
+  .upfi-navsearch input { width: 7rem; }
+  .upfi-brand-name { font-size: 1.1rem; }
+  .upfi-btn-cataloger { padding: .35rem .7rem; letter-spacing: .08em; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .upfi-navsearch input { width: 0; padding: 0; }
+  .upfi-navsearch:focus-within input { width: 8rem; }
+  .upfi-brand-sub { letter-spacing: .14em; }
 }

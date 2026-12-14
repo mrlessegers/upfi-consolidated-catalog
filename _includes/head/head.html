@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="{{ '/assets/lib/leaflet/MarkerCluster.Default.css' | relative_url }}">{% endif %}{% endif %}
 
 <!-- load custom css last to allow overrides -->
-<link rel="stylesheet" href="{{ '/assets/css/cb.css' | relative_url }}" type="text/css">
+<link rel="stylesheet" href="{{ '/assets/css/cb.css' | relative_url }}?v={{ site.time | date: '%s' }}" type="text/css">
 
 {% comment %} 
     Meta tags and analytics are adding during production build ONLY.
