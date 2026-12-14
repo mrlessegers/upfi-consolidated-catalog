@@ -663,3 +663,24 @@ $v-aat: #7a5a2b; $v-geo: #5a4f86; $v-wd: #006699; $v-fiaf: #2f5d50; $v-grey: #5d
 @media (prefers-reduced-motion: reduce) { .upfi-rel-thumb img { transition: none; } }
 .upfi-aat-sug { font-size: .82rem; color: var(--upfi-muted); margin-top: .35rem; }
 .upfi-aat-sug .lnk { font-size: .85rem; }
+
+/* ---------- transcript (audio items) ---------- */
+.upfi-transcript { margin-top: 1.5rem; border-top: 1px solid var(--upfi-rule); border-bottom: 1px solid var(--upfi-rule); }
+.upfi-transcript summary { display: flex; align-items: baseline; gap: .75rem; padding: .9rem 0; cursor: pointer; list-style: none; }
+.upfi-transcript summary::-webkit-details-marker { display: none; }
+.upfi-transcript summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; line-height: 1; color: var(--upfi-muted); }
+.upfi-transcript[open] summary::after { content: "−"; }
+.upfi-tr-h { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--upfi-accent); }
+.upfi-tr-meta { font-size: .82rem; color: var(--upfi-muted); }
+.upfi-tr-warn { font-size: .85rem; padding: .5rem .75rem; margin-bottom: .75rem; border-left: 3px solid var(--upfi-accent); background: var(--upfi-bg-2); }
+.upfi-tr-tools { display: flex; gap: .6rem; align-items: center; margin-bottom: .75rem; }
+.upfi-tr-tools input { max-width: 16rem; }
+.upfi-tr-count { font-size: .8rem; color: var(--upfi-muted); }
+.upfi-tr-copy { margin-left: auto; border: 0; background: none; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--upfi-fg-2); cursor: pointer; }
+.upfi-tr-copy:hover { color: var(--upfi-accent); }
+.upfi-tr-body { max-height: 32rem; overflow-y: auto; padding: 0 .5rem 1rem 0; }
+.upfi-tr-body p { display: grid; grid-template-columns: 4.6rem 1fr; column-gap: .75rem; margin: 0 0 .85rem; line-height: 1.6; }
+.upfi-tr-body p > * { grid-column: 2; }
+.upfi-tr-body .ts { grid-column: 1; grid-row: 1 / span 2; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; color: var(--upfi-muted); padding-top: .2rem; }
+.upfi-tr-body .sp { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.upfi-tr-body mark { background: rgba(184, 137, 45, .35); color: inherit; padding: 0 .1rem; }

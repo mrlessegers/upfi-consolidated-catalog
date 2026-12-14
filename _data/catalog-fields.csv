@@ -25,6 +25,8 @@ publisher,Production Company / Publisher / Broadcaster,text,,"Search organisatio
 language,Language(s),text,,Pick from ISO 639-2 (Philippine languages listed first). Use No dialogue (zxx) for films without speech.,iso639
 description,Description / Summary,textarea,,Free-text description of content.,
 contents,Contents / Scope,textarea,,"Segments with time codes, headings, or what the file contains.",
+transcript,Transcript,textarea,,"Full text of what is said on the recording. Start a line with a time and speaker if you can, e.g. [00:01:15] MORENO: Good afternoon… Leave a blank line between paragraphs. Shown on the item page and searchable.",
+transcript_source,Transcript Source,select,Manual transcription;Machine transcription (reviewed);Machine transcription (not reviewed);Transcribed from a printed text,How the transcript was made. Machine transcripts that nobody has checked are marked as such on the item page.,
 subject,Subjects (local terms),text,,"Local subject terms used across the UPFI catalog. Search the terms already in use, or add a new one.",local
 lcsh_subject,LC Subject Headings,text,,"Library of Congress Subject Headings, built heading -- subdivision -- subdivision and stored as LC writes them.",lcsh
 genre,Genre,text,,"Library of Congress Genre/Form Terms, e.g. Documentary films; Animated films; Experimental films. Search the terms already used, then LCGFT. Local terms such as Narrative stay allowed.",lcgft

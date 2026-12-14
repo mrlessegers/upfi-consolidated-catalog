@@ -57,7 +57,7 @@ layout: default
             <button type="button" class="btn btn-sm btn-outline-dark upfi-cr-add">+ Add a credit</button>
           </div>
           {%- elsif d.type == 'textarea' -%}
-          <textarea class="form-control" id="f_{{ fname }}" name="{{ fname }}" rows="3"{% if req %} required{% endif %}></textarea>
+          <textarea class="form-control" id="f_{{ fname }}" name="{{ fname }}" rows="{% if fname == 'transcript' %}12{% else %}3{% endif %}"{% if req %} required{% endif %}></textarea>
           {%- elsif d.type == 'records' -%}
           <input type="hidden" id="f_{{ fname }}" name="{{ fname }}" data-records="1">
           {%- elsif d.type == 'iso3166' -%}

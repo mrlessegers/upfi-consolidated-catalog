@@ -79,6 +79,33 @@ function displayItem(record, prev_id, next_id, compound_object) {
         if (item === record) { itemImage = itemDisplay; }
     };
 
+    /* Transcript: collapsible, with timestamps, speakers and find-in-transcript */
+    function upfiTranscript(rec) {
+        var box = document.getElementById("item-transcript"); if (!box || !rec.transcript) { return; }
+        var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+        var text = String(rec.transcript), words = text.split(/\s+/).filter(Boolean).length;
+        var paras = text.split(/\n\s*\n|\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+            var m = /^\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s*(?:([A-ZÑ][A-ZÑ .'-]{1,40}):\s*)?([\s\S]*)$/.exec(l);
+            if (!m) { var s2 = /^([A-ZÑ][A-ZÑ .'-]{1,40}):\s*([\s\S]*)$/.exec(l); m = s2 ? [l, "", s2[1], s2[2]] : [l, "", "", l]; }
+            return '<p>' + (m[1] ? '<span class="ts">' + esc(m[1]) + '</span>' : '') + (m[2] ? '<b class="sp">' + esc(m[2]) + '</b> ' : '') + '<span class="tx">' + esc(m[3]) + '</span></p>';
+        }).join("");
+        var src = rec.transcript_source || "";
+        var warn = /not reviewed/i.test(src) ? '<div class="upfi-tr-warn">Machine transcript that nobody has checked yet. It may contain errors.</div>' : '';
+        box.innerHTML = '<details class="upfi-transcript"><summary><span class="upfi-tr-h">Transcript</span><span class="upfi-tr-meta">' + words.toLocaleString() + ' words' + (src ? ' · ' + esc(src) : '') + '</span></summary>' +
+            warn + '<div class="upfi-tr-tools"><input type="search" class="form-control form-control-sm" placeholder="Find in transcript" aria-label="Find in transcript"><span class="upfi-tr-count"></span>' +
+            '<button type="button" class="upfi-tr-copy">Copy text</button></div><div class="upfi-tr-body">' + paras + '</div></details>';
+        var body = box.querySelector(".upfi-tr-body"), orig = body.innerHTML, inp = box.querySelector("input"), cnt = box.querySelector(".upfi-tr-count");
+        inp.addEventListener("input", function () {
+            var q = inp.value.trim(); body.innerHTML = orig; cnt.textContent = ""; if (q.length < 2) { return; }
+            var re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), n = 0;
+            body.querySelectorAll(".tx").forEach(function (t) { t.innerHTML = t.innerHTML.replace(re, function (x) { n++; return "<mark>" + x + "</mark>"; }); });
+            cnt.textContent = n ? n + " found" : "Not found"; var first = body.querySelector("mark"); if (first) { first.scrollIntoView({ block: "nearest" }); }
+        });
+        box.querySelector(".upfi-tr-copy").addEventListener("click", function (e) {
+            var b = e.currentTarget; if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy text"; }, 1500); }, function () {}); }
+        });
+        if (/[?&]q=/.test(location.search)) { box.querySelector("details").open = true; }
+    }
     /* Related records: links stored on either record (related_records), plus records with the same Related Event */
     var UPFI_TYPES = { {%- for m in site.data.catalog-modules.modules -%}{{ m.key | jsonify }}: {{ m.label | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
     function upfiRelated(rec) {
@@ -521,6 +548,7 @@ function displayItem(record, prev_id, next_id, compound_object) {
     /* add item metadata */
     document.getElementById("item-metadata").innerHTML = generateMetadata(record);
     upfiRelated(record);
+    upfiTranscript(record);
     var upfiSum = document.getElementById("item-summary"); if (upfiSum) { upfiSum.innerHTML = generateMetadata(record, "summary"); }
 
     {% if site.data.theme.browse-buttons == true %}

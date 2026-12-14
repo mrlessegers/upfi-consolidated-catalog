@@ -10,3 +10,4 @@ genre,true,false
 contributor,true,false
 crew,true,false
 object_type,true,false
+transcript,true,false

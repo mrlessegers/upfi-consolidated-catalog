@@ -133,7 +133,7 @@ modules:
     analog_digital: Analog
     icon: icon-audio
     blurb: Quarter-inch and wider open reel audiotapes, such as soundtracks, interviews, lectures, radio programmes and location sound.
-    fields: [identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, reel_size, tape_width, tape_speed, track_config, sound_channels, noise_reduction, base, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    fields: [identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, transcript, transcript_source, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, reel_size, tape_width, tape_speed, track_config, sound_channels, noise_reduction, base, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
     required: [identifier, title, date]
     facets: *audio_facets
 
@@ -146,7 +146,7 @@ modules:
     analog_digital: Analog
     icon: icon-audio
     blurb: Compact audio cassettes and microcassettes, such as recorded interviews, lectures, oral histories, music and sound for films.
-    fields: [identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, cassette_type, tape_speed, track_config, sound_channels, noise_reduction, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    fields: [identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, transcript, transcript_source, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, cassette_type, tape_speed, track_config, sound_channels, noise_reduction, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
     required: [identifier, title, date]
     facets: *audio_facets
 

@@ -44,7 +44,7 @@
   items.forEach(function (it) {
     it._dec = decade(it.d);
     it._y = year(it.d);
-    it._hay = [it.t, it.c, it.i, it.s, it.ot, it.desc, it.x, it.d].join(" ").toLowerCase();
+    it._hay = [it.t, it.c, it.i, it.s, it.ot, it.desc, it.x, it.d, it.tr || ""].join(" ").toLowerCase();
   });
 
   /* ---------- state ---------- */
