@@ -45,12 +45,15 @@
       } },
     aat: { badge: "AAT", title: "Getty Art & Architecture Thesaurus", hint: "Search object types, e.g. posters, brochures, lobby cards",
       search: function (q) {
-        var sparql = 'select ?s ?label ?scope where { ?s a skos:Concept; skos:inScheme aat: ; luc:term "' + q.replace(/["\\]/g, "") + '*" ; gvp:prefLabelGVP/xl:literalForm ?label . ' +
+        var sparql = 'PREFIX skos: <http://www.w3.org/2004/02/skos/core#> PREFIX aat: <http://vocab.getty.edu/aat/> PREFIX gvp: <http://vocab.getty.edu/ontology#> ' +
+          'PREFIX xl: <http://www.w3.org/2008/05/skos-xl#> PREFIX luc: <http://www.ontotext.com/owlim/lucene#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> ' +
+          'select ?s ?label ?scope where { ?s a skos:Concept; skos:inScheme aat: ; luc:term "' + q.replace(/["\\]/g, "") + '*" ; gvp:prefLabelGVP/xl:literalForm ?label . ' +
           'optional { ?s skos:scopeNote/rdf:value ?scope . filter(lang(?scope)="en") } } limit 10';
-        return fetch("https://vocab.getty.edu/sparql.json?query=" + encodeURIComponent(sparql))
+        var ctl = window.AbortController ? new AbortController() : null; if (ctl) { setTimeout(function () { ctl.abort(); }, 12000); }
+        return fetch("https://vocab.getty.edu/sparql.json?query=" + encodeURIComponent(sparql), ctl ? { signal: ctl.signal } : {})
           .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); }).then(function (j) {
             return j.results.bindings.map(function (b) { return { label: b.label.value, uri: b.s.value, note: b.scope ? b.scope.value.slice(0, 140) + (b.scope.value.length > 140 ? "…" : "") : "" }; });
-          }, function () { throw new Error("The Getty vocabularies could not be reached. Try again in a moment."); });
+          }, function () { throw new Error("Getty's online search did not answer (it is often slow or offline). Pick from the built-in Getty AAT terms above, or add the term as a local term."); });
       } },
     geonames: { badge: "GeoNames", title: "GeoNames places", hint: "Search places, e.g. Quezon City",
       search: function (q) {
@@ -71,6 +74,10 @@
     var usedLang = {}; ((CFG.used || {}).language || []).forEach(function (x) { usedLang[x[0]] = x[1]; });
     var src = SOURCES[kind], list = kind === "iso639" ? (CFG.iso639 || []).map(function (l) { return [l[1], usedLang[l[1]] || 0, "https://id.loc.gov/vocabulary/iso639-2/" + l[0], l[0], l[2]]; })
       : ((CFG.used || {})[field.name] || []).map(function (x) { return [x[0], x[1]]; });
+    if (kind === "aat") {
+      var have = {}; list.forEach(function (x) { have[x[0]] = x; });
+      (CFG.aat || []).forEach(function (a) { var u = "http://vocab.getty.edu/aat/" + a[1]; if (have[a[0]]) { have[a[0]][2] = u; have[a[0]][3] = a[1]; } else { list.push([a[0], 0, u, a[1]]); } });
+    }
     field.classList.add("d-none");
     var wrap = field.parentNode, lab = wrap.querySelector("label");
     lab.appendChild(el("span", "upfi-auth-badge v-" + kind, src.badge));
@@ -98,12 +105,13 @@
       var words = q.split(" ").filter(Boolean);
       var hits = list.filter(function (x) { var n = norm(x[0]); return words.every(function (w) { return n.indexOf(w) > -1; }); });
       if (kind === "iso639") { hits.sort(function (a, b) { return (b[1] - a[1]) || ((b[4] ? 1 : 0) - (a[4] ? 1 : 0)); }); }
+      if (kind === "aat") { hits.sort(function (a, b) { return (b[1] - a[1]) || ((norm(a[0]).indexOf(words[0]) === 0 ? 0 : 1) - (norm(b[0]).indexOf(words[0]) === 0 ? 0 : 1)) || a[0].localeCompare(b[0]); }); }
       hits = hits.slice(0, 8);
       var html = hits.map(function (x, i) {
-        return '<div class="opt" data-i="' + i + '"><span>' + esc(x[0]) + "</span><small>" + (kind === "iso639" ? (x[1] ? x[1] + " record" + (x[1] == 1 ? "" : "s") + " · " : x[4] ? "Philippine language · " : "") + esc(x[3]) : x[1] + " record" + (x[1] == 1 ? "" : "s")) + "</small></div>";
+        return '<div class="opt" data-i="' + i + '"><span>' + esc(x[0]) + "</span><small>" + (kind === "iso639" ? (x[1] ? x[1] + " record" + (x[1] == 1 ? "" : "s") + " · " : x[4] ? "Philippine language · " : "") + esc(x[3]) : kind === "aat" && x[3] ? (x[1] ? x[1] + " record" + (x[1] == 1 ? "" : "s") + " · " : "") + "AAT " + esc(x[3]) : x[1] + " record" + (x[1] == 1 ? "" : "s")) + "</small></div>";
       }).join("");
-      if (!hits.length) { html = '<div class="opt-msg">No match' + (kind === "iso639" ? "" : " in the catalog") + ".</div>"; }
-      if (src.search && input.value.trim()) { html += '<div class="opt ext" data-ext="1">Search ' + esc(src.title) + " for “" + esc(input.value.trim()) + "”</div>"; }
+      if (!hits.length) { html = '<div class="opt-msg">No match' + (kind === "iso639" ? "" : kind === "aat" ? " in the built-in Getty terms or the catalog" : " in the catalog") + ".</div>"; }
+      if (src.search && input.value.trim()) { html += '<div class="opt ext" data-ext="1">Search ' + esc(src.title) + (kind === "aat" ? " online" : "") + " for “" + esc(input.value.trim()) + "”</div>"; }
       if (kind !== "iso639" && input.value.trim()) { html += '<div class="opt add" data-add="1">+ Add “' + esc(input.value.trim()) + "” as a local term</div>"; }
       drop.innerHTML = html; drop.classList.add("open"); drop._hits = hits; active = -1;
     }
@@ -142,6 +150,25 @@
     field.addEventListener("input", redraw);
     field.upfiRefresh = redraw;
     redraw();
+    if (kind === "aat") { aatSuggest(field, add, list); }
+  }
+
+  /* suggest the Getty AAT term for the UPFI object type picked in the same form */
+  var AAT_FOR = { "Brochure": "brochures", "Brochure booklet": "brochures", "Folded brochure": "brochures", "Brochure poster": "posters", "Event flyer": "leaflets (printed works)",
+    "Programme": "programs (documents)", "Invitation card": "invitations", "Ticket": "admission tickets", "Catalogue": "catalogs (documents)",
+    "Theatrical release poster": "posters", "Advance/teaser poster": "posters", "Re-release poster": "posters", "Festival poster": "posters", "Event poster": "posters",
+    "On set": "photographs", "Production still": "photographs", "Publicity still": "photographs", "Behind the scenes": "photographs", "Portrait": "photographs", "Event photograph": "photographs",
+    "Correspondence": "correspondence", "Report": "reports", "Minutes": "minutes (administrative records)", "Award/trophy": "awards" };
+  function aatSuggest(field, add, list) {
+    var sel = document.querySelector('#catalogForm [name="object_type"]'); if (!sel) { return; }
+    var box = el("div", "upfi-aat-sug"); field.parentNode.querySelector(".upfi-pk").insertAdjacentElement("afterend", box);
+    function upd() {
+      var t = AAT_FOR[sel.value], hit = t && list.filter(function (x) { return x[0] === t; })[0];
+      if (!hit || split(field.value).indexOf(t) > -1) { box.innerHTML = ""; return; }
+      box.innerHTML = 'Suggested for “' + esc(sel.value) + '”: <button type="button" class="lnk">' + esc(t) + '</button> <small>AAT ' + esc(hit[3]) + "</small>";
+      box.querySelector("button").onclick = function () { add(hit[0], hit[2]); upd(); };
+    }
+    sel.addEventListener("change", upd); field.addEventListener("input", upd); upd();
   }
 
   /* ---------- Credits: each name from the catalog (local), LC names or Wikidata ---------- */

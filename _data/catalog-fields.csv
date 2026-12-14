@@ -5,7 +5,7 @@ alternative,Alternative / Other Titles,text,,"Other titles, translated titles or
 source,Collection,text,,"Collection the item belongs to, e.g. U-matic Core Collection, UPFI Student Thesis AV Collection.",
 object_type,Object Type,select,,FIAF object type for this category.,
 object_subtype,Object Sub-type,text,,"Narrower type, e.g. Cameras 35 mm, letters.",
-object_type_aat,Object Type (Getty AAT),text,,"The matching Getty Art & Architecture Thesaurus term, e.g. posters, brochures, lobby cards. Shared with museums and archives worldwide.",aat
+object_type_aat,Object Type (Getty AAT),text,,"The matching Getty Art & Architecture Thesaurus term, e.g. posters, brochures, admission tickets. Pick from the built-in Getty terms (with their AAT numbers), or search Getty online.",aat
 analog_digital,Form,select,Analog;Digital;Analog and digital,"Whether the item held is analog, digital, or both.",
 release_type,Release Type,select,Theatrical;Television;Home video;Festival;Re-release;Not applicable,,
 creator,Creator / Main Agent,text,,"Main creator(s), inverted, e.g. Moreno, Virginia R., 1925-2021. Separate with semicolons. Search names already in the catalog, or the Library of Congress name authorities.",name

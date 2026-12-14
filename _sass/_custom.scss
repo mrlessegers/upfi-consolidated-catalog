@@ -661,3 +661,5 @@ $v-aat: #7a5a2b; $v-geo: #5a4f86; $v-wd: #006699; $v-fiaf: #2f5d50; $v-grey: #5d
 .upfi-rel-title { font-size: .9rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .upfi-rel-date { font-size: .75rem; color: var(--upfi-muted); }
 @media (prefers-reduced-motion: reduce) { .upfi-rel-thumb img { transition: none; } }
+.upfi-aat-sug { font-size: .82rem; color: var(--upfi-muted); margin-top: .35rem; }
+.upfi-aat-sug .lnk { font-size: .85rem; }
