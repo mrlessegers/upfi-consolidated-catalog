@@ -27,7 +27,7 @@ COLUMNS = [
     # production / publication
     "date", "pub_place", "publisher", "release_type", "language",
     # content
-    "description", "contents", "subject", "lc_authorities", "genre", "form", "location",
+    "description", "contents", "subject", "lcsh_subject", "lc_authorities", "genre", "form", "location",
     # relationships (FIAF film-related materials)
     "related_work", "wikidata", "related_person", "related_org", "related_event", "original_work",
     # AV item specifics (FIAF Moving Image Cataloguing Manual, 2.3.4 / 3.1.5)
@@ -151,7 +151,8 @@ def main(umatic_dir, av_dir, arch_dir):
             "cast": clean(r["cast"]), "crew": clean(r["crew"]), "participants": clean(r["participants"]),
             "date": clean(r["date"]), "pub_place": clean(r["pub_place"]), "publisher": clean(r["publisher"]),
             "language": clean(r["language"]), "description": clean(r["description"]),
-            "contents": clean(r["contents"]), "subject": clean(r["subject"]), "genre": clean(r["genre"]),
+            "contents": clean(r["contents"]), "lcsh_subject": clean(r["subject"]),  # U-matic subjects are LCSH
+            "genre": clean(r["genre"]),
             "form": clean(r["form"]), "location": clean(r["location"]), "related_work": clean(r["relation"]),
             "carrier": "U-matic", "run_time": clean(r["run_time"]), "other_medium": clean(r["other_medium"]),
             "broadcast_standard": clean(r["broadcast_standard"]), "color": clean(r["color"]),
@@ -218,6 +219,7 @@ def main(umatic_dir, av_dir, arch_dir):
     w.writeheader()
     for rec in out:
         rec["subject"] = merge_subjects(rec.get("subject", ""))
+        rec["lcsh_subject"] = merge_subjects(rec.get("lcsh_subject", ""))
         w.writerow({k: rec.get(k, "") for k in COLUMNS})
     print({k: v for k, v in counters.items() if v}, file=sys.stderr)
 

@@ -46,7 +46,7 @@ layout: default
         {%- assign d = defs | where: 'name', fname | first -%}
         {%- assign req = false -%}{%- if mod.required contains fname -%}{%- assign req = true -%}{%- endif -%}
         {%- if d.type == 'select' -%}{%- if fname == 'object_type' -%}{%- assign opts = mod.object_types | split: ';' -%}{%- else -%}{%- assign opts = d.options | split: ';' -%}{%- endif -%}{%- endif -%}
-        {%- assign wide = false -%}{%- if d.type == 'textarea' or fname == 'title' -%}{%- assign wide = true -%}{%- endif -%}
+        {%- assign wide = false -%}{%- if d.type == 'textarea' or fname == 'title' or d.authority == 'lcsh' -%}{%- assign wide = true -%}{%- endif -%}
         <div class="{% if wide %}col-12{% else %}col-md-6{% endif %}" data-field="{{ fname }}">
           <label for="f_{{ fname }}" class="form-label">{{ d.label }}{% if req %} <span class="text-danger" title="required">*</span>{% endif %}</label>
           {%- if d.type == 'textarea' -%}
@@ -69,7 +69,7 @@ layout: default
       {%- endfor -%}
       </div>
       <input type="hidden" id="f_lc_authorities" name="lc_authorities">
-      <p class="form-text mt-3 mb-0">Fields marked <span class="upfi-auth-badge">LCSH</span> <span class="upfi-auth-badge">LCNAF</span> <span class="upfi-auth-badge">Wikidata</span> search the Library of Congress authorities (id.loc.gov) or Wikidata as you type. Picking a match links it to its authority record; local terms can still be typed by hand.</p>
+      <p class="form-text mt-3 mb-0">Name fields (<span class="upfi-auth-badge">LCNAF</span>) search the names already in the catalog first, then offer a Library of Congress name authority search. <span class="upfi-auth-badge">LCSH</span> builds Library of Congress subject headings with subdivisions; <span class="upfi-auth-badge">Wikidata</span> finds the film. Headings taken from LC are saved with a link to their LC record.</p>
     </fieldset>
 
     <fieldset class="upfi-fieldset">
@@ -106,6 +106,24 @@ layout: default
 </div>
 
 {% include upfi/config-js.html %}
+<script>
+/* headings already used in the catalog, for the pickers (counted here in the browser) */
+window.UPFI_LISTS = (function () {
+  var rows = [
+  {%- for i in all -%}
+  [{{ i.creator | append: ';' | append: i.contributor | append: ';' | append: i.adviser | append: ';' | append: i.related_person | append: ';' | append: i.photographer | jsonify }},{{ i.publisher | append: ';' | append: i.related_org | append: ';' | append: i.printing_house | append: ';' | append: i.manufacturer | jsonify }},{{ i.subject | default: '' | jsonify }},{{ i.lcsh_subject | default: '' | jsonify }},{{ i.lc_authorities | default: '' | jsonify }}]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ];
+  function count(k) {
+    var c = {};
+    rows.forEach(function (r) { var seen = {}; String(r[k] || "").split(";").forEach(function (t) { t = t.trim(); if (t && !seen[t]) { seen[t] = 1; c[t] = (c[t] || 0) + 1; } }); });
+    return Object.keys(c).map(function (t) { return [t, c[t]]; });
+  }
+  var uris = {}, re = /\s*([^;<]+?)\s*<([^>]+)>/g, m;
+  rows.forEach(function (r) { re.lastIndex = 0; while ((m = re.exec(r[4] || ""))) { uris[m[1]] = m[2]; } });
+  return { persons: count(0), corporate: count(1), subjects: count(2), lcsh: count(3), lcshUris: uris };
+})();
+</script>
 <script src="{{ '/assets/js/upfi-authority.js' | relative_url }}"></script>
 <script>
 (function () {

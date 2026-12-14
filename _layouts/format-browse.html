@@ -3,7 +3,7 @@
 layout: default
 ---
 {%- assign mod = nil -%}{%- if page.module and page.module != "" -%}{%- assign mod = site.data.catalog-modules.modules | where: 'key', page.module | first -%}{%- endif -%}
-{%- if mod -%}{%- assign facets = mod.facets -%}{%- else -%}{%- assign facets = "module,source,genre,form,subject,object_type,language" | split: ',' -%}{%- endif -%}
+{%- if mod -%}{%- assign facets = mod.facets -%}{%- else -%}{%- assign facets = "module,source,genre,form,subject,lcsh_subject,object_type,language" | split: ',' -%}{%- endif -%}
 {%- assign field_defs = site.data.catalog-fields -%}
 {%- assign recs = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
 {%- if mod -%}{%- assign recs = recs | where: 'module', mod.key -%}{%- endif -%}

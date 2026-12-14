@@ -67,16 +67,22 @@ the token box for it; nothing else changes.
 - Posters, stills, scripts, PR materials, objects and documents follow the FIAF Cataloguing and Documentation
   Commission's [film-related materials schemes](https://github.com/FIAF/film-related-materials) (“Good” level plus
   selected “Best practice” elements).
-- **Authority lookups.** In the add forms, fields marked LCSH / LCNAF / Wikidata search as you type:
-  - Subjects → Library of Congress Subject Headings (`id.loc.gov/authorities/subjects/suggest2`)
-  - Creator, Contributors → LC Name Authority File, any name; Thesis Adviser, Photographer, Related Person → LCNAF personal names
-  - Production Company / Publisher, Related Organisation, Printing House, Manufacturer → LCNAF corporate names
-  - Wikidata (film) → Wikidata items (`wbsearchentities`); the Q-number is stored in the `wikidata` column.
+- **Headings and authorities** (the same approach as the periodicals sandbox's article form):
+  - *Names* (Creator, Contributors, Thesis Adviser, Photographer, Related Person; Publisher, Related Organisation,
+    Printing House, Manufacturer for corporate names): a search box over the names already in the catalog, then
+    "Search the Library of Congress name authorities" (id.loc.gov LCNAF suggest2, personal or corporate), or
+    "Add as typed".
+  - *Subjects (local terms)* (`subject`): the catalog's own vocabulary; pick a term already used or add one.
+  - *LC Subject Headings* (`lcsh_subject`): an LCSH builder. Pick a main heading (topic or place), then topical,
+    geographic, form and chronological subdivisions (LC subdivision collections), see which subdivisions the
+    catalog already uses after it, or list LC strings that begin with it. Stored as LC writes them,
+    `Heading--Subdivision--Subdivision`, several joined with `; `. U-Matic subjects (already LCSH) live here.
+  - *Wikidata (film)*: a Wikidata film search (title, country, director, year via the Wikidata Query Service);
+    the Q-number goes in `wikidata`. On film-related material forms, an empty Related Film is filled too.
 
-  Picked LC headings are stored with their URIs in the `lc_authorities` column as `Label <uri>; Label <uri>`,
-  and the item page shows an LCSH / LCNAF link beside each matching name or subject. Local terms can still be
-  typed by hand. Existing imported records have no URIs yet; they gain them when re-catalogued through a form
-  or by filling `lc_authorities` in the CSV.
+  Headings taken from LC are saved with their URIs in `lc_authorities` (`Label <uri>; Label <uri>`); the item
+  page shows an LCSH / LCNAF link beside them. `/lc-subjects.html` is an A–Z index of LC headings, and
+  `lcsh_subject` is a browse filter.
 
 ## Sources and import
 

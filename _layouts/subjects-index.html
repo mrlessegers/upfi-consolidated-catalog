@@ -3,21 +3,26 @@
 layout: default
 ---
 {%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
+{%- assign sfield = page.field | default: 'subject' -%}
 <div class="upfi-page-head">
   <div class="container-xl py-5">
     <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2">
       <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">Home</a></li>
-      <li class="breadcrumb-item active" aria-current="page">Subjects</li>
+      <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
     </ol></nav>
     <div class="upfi-kicker">Subject index</div>
-    <h1 class="upfi-title mb-1">Subjects</h1>
+    <h1 class="upfi-title mb-1">{{ page.heading | default: page.title }}</h1>
     <p class="lead mb-0 upfi-blurb">{{ page.blurb }}</p>
     <div class="upfi-head-stats" id="subjStats"></div>
+    <nav class="upfi-subtabs" aria-label="Subject vocabularies">
+      <a href="{{ '/subjects.html' | relative_url }}"{% if sfield == 'subject' %} class="active" aria-current="page"{% endif %}>Local subjects</a>
+      <a href="{{ '/lc-subjects.html' | relative_url }}"{% if sfield == 'lcsh_subject' %} class="active" aria-current="page"{% endif %}>LC subject headings</a>
+    </nav>
   </div>
 </div>
 
 <div class="container-xl my-5">
-  <div class="row g-4 mb-5">
+  {% unless page.lc %}<div class="row g-4 mb-5">
     <div class="col-lg-6">
       <div class="upfi-section-head"><h2 class="upfi-section-title">Genres</h2><p>What kind of work</p></div>
       <div id="genreList" class="upfi-termgrid"></div>
@@ -26,26 +31,28 @@ layout: default
       <div class="upfi-section-head"><h2 class="upfi-section-title">Forms</h2><p>How it was made or presented</p></div>
       <div id="formList" class="upfi-termgrid"></div>
     </div>
-  </div>
+  </div>{% endunless %}
 
-  <div class="upfi-section-head"><h2 class="upfi-section-title">Most used subjects</h2><p>Top topics across all formats</p></div>
+  <div class="upfi-section-head"><h2 class="upfi-section-title">{% if page.lc %}Most used headings{% else %}Most used subjects{% endif %}</h2><p>{% if page.lc %}Library of Congress Subject Headings, as LC writes them{% else %}Top topics across all formats{% endif %}</p></div>
   <div id="topList" class="upfi-toplist mb-5"></div>
 
-  <div class="upfi-section-head"><h2 class="upfi-section-title">All subjects A–Z</h2><p id="azCount"></p></div>
+  <div class="upfi-section-head"><h2 class="upfi-section-title">{% if page.lc %}All LC headings A–Z{% else %}All subjects A–Z{% endif %}</h2><p id="azCount"></p></div>
   <div class="upfi-az-tools">
-    <input id="subjFilter" type="search" class="form-control" placeholder="Filter subjects…" autocomplete="off" aria-label="Filter subjects">
+    <input id="subjFilter" type="search" class="form-control" placeholder="{% if page.lc %}Filter headings, e.g. Philippines{% else %}Filter subjects…{% endif %}" autocomplete="off" aria-label="Filter subjects">
     <nav id="azNav" class="upfi-aznav" aria-label="Jump to letter"></nav>
   </div>
   <div id="azList" class="upfi-azlist"></div>
-  <p id="azEmpty" class="text-muted d-none">No subjects match.</p>
+  <p id="azEmpty" class="text-muted d-none">No {% if page.lc %}headings{% else %}subjects{% endif %} match.</p>
 </div>
 
 <script>
 var upfiTermData = [
-{%- for i in all -%}[{{ i.subject | default: '' | jsonify }},{{ i.genre | default: '' | jsonify }},{{ i.form | default: '' | jsonify }}]{% unless forloop.last %},{% endunless %}{%- endfor -%}
+{%- for i in all -%}[{{ i[sfield] | default: '' | jsonify }},{{ i.genre | default: '' | jsonify }},{{ i.form | default: '' | jsonify }}]{% unless forloop.last %},{% endunless %}{%- endfor -%}
 ];
 (function () {
   var browse = {{ '/browse.html' | relative_url | jsonify }};
+  var FIELD = {{ sfield | jsonify }}, LC = FIELD === "lcsh_subject";
+  function show(t) { return LC ? esc(t).split(/\s*--\s*/).join('<span class="upfi-lcdash"> -- </span>') : esc(t); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function count(idx) {
     var c = {};
@@ -59,7 +66,10 @@ var upfiTermData = [
   }
   function link(field, t) { return browse + "?" + field + "=" + encodeURIComponent(t); }
   var subj = count(0), gen = count(1), frm = count(2);
-  document.getElementById("subjStats").innerHTML = subj.length + " subjects <span>·</span> " + gen.length + " genres <span>·</span> " + frm.length + " forms";
+  var mains = {}; subj.forEach(function (p) { mains[p[0].split("--")[0].trim()] = 1; });
+  document.getElementById("subjStats").innerHTML = LC
+    ? subj.length + " headings <span>·</span> " + Object.keys(mains).length + " main headings <span>·</span> " + upfiTermData.filter(function (r) { return r[0]; }).length + " records"
+    : subj.length + " subjects <span>·</span> " + gen.length + " genres <span>·</span> " + frm.length + " forms";
 
   function grid(el, list, field) {
     list.sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
@@ -69,13 +79,12 @@ var upfiTermData = [
         '</span><span class="upfi-term-bar" style="width:' + Math.max(4, Math.round(p[1] / max * 100)) + '%"></span></a>';
     }).join("");
   }
-  grid("genreList", gen.slice(), "genre");
-  grid("formList", frm.slice(), "form");
+  if (!LC) { grid("genreList", gen.slice(), "genre"); grid("formList", frm.slice(), "form"); }
 
   var top = subj.slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, 12);
   document.getElementById("topList").innerHTML = top.map(function (p, i) {
-    return '<a class="upfi-topcard" href="' + link("subject", p[0]) + '"><span class="upfi-topcard-rank">' + String(i + 1).padStart(2, "0") +
-      '</span><span class="upfi-topcard-name">' + esc(p[0]) + '</span><span class="upfi-topcard-n">' + p[1] + ' record' + (p[1] == 1 ? '' : 's') + '</span></a>';
+    return '<a class="upfi-topcard" href="' + link(FIELD, p[0]) + '"><span class="upfi-topcard-rank">' + String(i + 1).padStart(2, "0") +
+      '</span><span class="upfi-topcard-name">' + show(p[0]) + '</span><span class="upfi-topcard-n">' + p[1] + ' record' + (p[1] == 1 ? '' : 's') + '</span></a>';
   }).join("");
 
   var az = subj.slice().sort(function (a, b) { return a[0].localeCompare(b[0], undefined, { sensitivity: "base" }); });
@@ -89,7 +98,7 @@ var upfiTermData = [
     });
     document.getElementById("azList").innerHTML = order.map(function (L) {
       return '<section class="upfi-azgroup" id="az-' + L + '"><h3>' + L + '</h3><ul>' + groups[L].map(function (p) {
-        return '<li><a href="' + link("subject", p[0]) + '">' + esc(p[0]) + '</a> <span class="upfi-n">' + p[1] + '</span></li>';
+        return '<li><a href="' + link(FIELD, p[0]) + '">' + show(p[0]) + '</a> <span class="upfi-n">' + p[1] + '</span></li>';
       }).join("") + '</ul></section>';
     }).join("");
     document.getElementById("azNav").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#".split("").map(function (L) {

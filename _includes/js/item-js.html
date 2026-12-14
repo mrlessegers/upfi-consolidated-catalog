@@ -97,7 +97,8 @@ function displayItem(record, prev_id, next_id, compound_object) {
             var lc = upfiLcLinks(item);
             return v.split(';').filter(function (t) { return t.trim() != ""; }).map(function (t) {
                 t = t.trim();
-                var pill = '<a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?' + (["subject","genre","form","source","object_type"].indexOf(field) > -1 ? field : "q") + '=' + encodeURIComponent(t) + '">' + t + '</a>';
+                var shown = field == "lcsh_subject" ? t.split(/\s*--\s*/).join(" -- ") : t;
+                var pill = '<a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?' + (["subject","lcsh_subject","genre","form","source","object_type"].indexOf(field) > -1 ? field : "q") + '=' + encodeURIComponent(t) + '">' + shown + '</a>';
                 if (lc[t]) {
                     var scheme = lc[t].indexOf("/subjects/") > -1 ? "LCSH" : "LCNAF";
                     pill = '<span class="upfi-pill-group">' + pill + '<a class="upfi-pill-lc" href="' + lc[t] + '" target="_blank" rel="noopener" title="' + scheme + ' authority record: ' + lc[t] + '">' + scheme + '</a></span>';

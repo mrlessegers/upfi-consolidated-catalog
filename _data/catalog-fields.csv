@@ -7,29 +7,30 @@ object_type,Object Type,select,,FIAF object type for this category.,
 object_subtype,Object Sub-type,text,,"Narrower type, e.g. Cameras 35 mm, letters.",
 analog_digital,Form,select,Analog;Digital;Analog and digital,"Whether the item held is analog, digital, or both.",
 release_type,Release Type,select,Theatrical;Television;Home video;Festival;Re-release;Not applicable,,
-creator,Creator / Main Agent,text,,"Main creator(s), inverted, e.g. Moreno, Virginia R., 1925-2021. Separate with semicolons. Type to search the LC Name Authority File.",name
-contributor,Contributors (Index),text,,"Other names to index, inverted. Separate with semicolons. Type to search the LC Name Authority File.",name
+creator,Creator / Main Agent,text,,"Main creator(s), inverted, e.g. Moreno, Virginia R., 1925-2021. Separate with semicolons. Search names already in the catalog, or the Library of Congress name authorities.",name
+contributor,Contributors (Index),text,,"Other names to index, inverted. Separate with semicolons. Search names already in the catalog, or the Library of Congress name authorities.",name
 cast,Cast,textarea,,Name (role); Name (role),
 crew,Credits / Crew,textarea,,Name (function); Name (function),
 participants,Participants / Performers,textarea,,Name (role); Name (role),
-adviser,Thesis Adviser,text,,"Type to search LC personal names, or enter a local name. Separate with semicolons.",person
-photographer,Photographer,text,,"Type to search LC personal names, or enter a local name. Separate with semicolons.",person
+adviser,Thesis Adviser,text,,"Search names already in the catalog, or the Library of Congress personal names.",person
+photographer,Photographer,text,,"Search names already in the catalog, or the Library of Congress personal names.",person
 constituents,Constituents,text,,People depicted on the object or names printed on it. Separate with semicolons.,
-manufacturer,Manufacturer / Maker,text,,"Type to search LC corporate names, or enter a local name. Separate with semicolons.",corporate
+manufacturer,Manufacturer / Maker,text,,"Search organisations already in the catalog, or the Library of Congress corporate names.",corporate
 date,Date,text,,"YYYY-MM-DD, YYYY-MM, YYYY or a decade such as 1980s.",
 pub_place,Place of Production / Country of Origin,text,,"e.g. Quezon City, Philippines",
-publisher,Production Company / Publisher / Broadcaster,text,,"Type to search LC corporate names, or enter a local name. Separate with semicolons.",corporate
+publisher,Production Company / Publisher / Broadcaster,text,,"Search organisations already in the catalog, or the Library of Congress corporate names.",corporate
 language,Language(s),text,,e.g. English; Filipino. Use No dialogue for films without speech.,
 description,Description / Summary,textarea,,Free-text description of content.,
 contents,Contents / Scope,textarea,,"Segments with time codes, headings, or what the file contains.",
-subject,Subjects,text,,"Type to search Library of Congress Subject Headings, or enter a local term. Separate with semicolons.",lcsh
+subject,Subjects (local terms),text,,"Local subject terms used across the UPFI catalog. Search the terms already in use, or add a new one.",local
+lcsh_subject,LC Subject Headings,text,,"Library of Congress Subject Headings, built heading -- subdivision -- subdivision and stored as LC writes them.",lcsh
 genre,Genre,text,,e.g. Narrative; Documentary; Animation; Experimental,
 form,Form,text,,e.g. Short films; Event coverage; Unedited footage,
 location,Location(s) Depicted,text,,"Places shown, e.g. Manila (Philippines). Separate with semicolons.",
 related_work,Related Film / Cinematographic Work,text,,Film(s) this item relates to. Separate with semicolons.,
-wikidata,Wikidata (film),text,,"Type the film title to search Wikidata, then pick the match. Stores the Q-number, e.g. Q3283591.",wikidata
-related_person,Related Person(s),text,,"Type to search LC personal names, or enter a local name. Separate with semicolons.",person
-related_org,Related Corporate Body / Organisation,text,,"Type to search LC corporate names, or enter a local name. Separate with semicolons.",corporate
+wikidata,Wikidata (film),text,,"Search Wikidata by film title. Results show country, director and year; the Q-number is stored.",wikidata
+related_person,Related Person(s),text,,"Search names already in the catalog, or the Library of Congress personal names.",person
+related_org,Related Corporate Body / Organisation,text,,"Search organisations already in the catalog, or the Library of Congress corporate names.",corporate
 related_event,Related Event,text,,e.g. Manila International Film Festival (1982),
 original_work,Original Work,text,,"Work this item is based on, e.g. a novel, painting or photograph, with technique if known.",
 carrier,Carrier,select,Digital file;U-matic;VHS;S-VHS;Betamax;Betacam;Video8/Hi8;MiniDV;DVD;Other,,
@@ -47,7 +48,7 @@ file_specs,Digital Specifications,text,,"Container, codec, resolution, frame rat
 material_type,Material Type,text,,e.g. Paper; Negative; Print; Metal and glass,
 base,Base,text,,e.g. Glass; Acetate; Polyester; Paper,
 printing_process,Printing Process / Technique,text,,e.g. Offset lithography; Silkscreen,
-printing_house,Printing House,text,,"Type to search LC corporate names, or enter a local name. Separate with semicolons.",corporate
+printing_house,Printing House,text,,"Search organisations already in the catalog, or the Library of Congress corporate names.",corporate
 industry_size,Industry Size,select,One-sheet;Half-sheet;Three-sheet;Six-sheet;Insert;Lobby card;Window card;Other,,
 distribution_number,Distribution Number,text,,e.g. NSS number,
 stills_code,Stills Code,text,,Printed studio ID on the still.,

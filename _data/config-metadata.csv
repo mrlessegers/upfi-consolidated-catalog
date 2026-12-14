@@ -27,6 +27,7 @@ cast,Cast,,,Creation & Credits,true
 crew,Credits / Crew,,,Creation & Credits,true
 participants,Participants / Performers,,,Creation & Credits,true
 subject,Subjects,true,,Subjects & Relations,true
+lcsh_subject,LC Subject Headings,true,,Subjects & Relations,true
 genre,Genre,true,,Subjects & Relations,
 form,Form,true,,Subjects & Relations,
 location,Location Depicted,true,,Subjects & Relations,

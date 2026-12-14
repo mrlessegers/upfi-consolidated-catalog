@@ -364,40 +364,82 @@ h1, h2, h3, .h1, .h2, .h3, .upfi-title { font-weight: 900 !important; letter-spa
 .upfi-step a { color: $gold; }
 .upfi-techcredit { margin: 3.5rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid $rule; font-size: 0.82rem; color: $muted; }
 
-/* ---------- authority lookups (LC / Wikidata) ---------- */
-.upfi-auth-wrap { position: relative; }
+/* ---------- heading pickers (LC / Wikidata), after the periodicals sandbox ---------- */
+$lc-blue: #24485f;
 .upfi-auth-badge {
   display: inline-block; margin-left: .4rem; padding: .05rem .4rem; vertical-align: 1px;
   font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: $maroon; border: 1px solid rgba($maroon, .35); border-radius: 3px; background: #fff;
+  color: $lc-blue; border: 1px solid rgba($lc-blue, .4); border-radius: 3px; background: #f3f7fa;
+  &.local { color: $muted; border-color: $rule; background: #fff; }
+  &.wd { color: #006699; border-color: rgba(0,102,153,.4); background: #f2f8fb; }
 }
-.upfi-auth-list {
-  position: absolute; z-index: 30; left: 0; right: 0; margin-top: 2px; max-height: 320px; overflow-y: auto;
+.upfi-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .4rem; }
+.upfi-chips:empty { display: none; }
+.upfi-chip {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .25rem .2rem .6rem; font-size: .82rem; line-height: 1.3;
+  background: #fff; border: 1px solid #cfcfcf; border-radius: 3px; color: $ink;
+  a { font-size: .62rem; font-weight: 700; letter-spacing: .06em; color: #fff; background: $lc-blue; padding: .05rem .3rem; border-radius: 2px; text-decoration: none; }
+  button { border: 0; background: none; color: $muted; font-size: 1rem; line-height: 1; padding: 0 .25rem; cursor: pointer; }
+  button:hover { color: $maroon; }
+  &.lc { border-color: rgba($lc-blue, .45); background: #f3f7fa; }
+  &.lcsh { font-weight: 600; color: $lc-blue; }
+  &.wd a { background: #006699; font-family: SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; font-size: .7rem; }
+}
+.upfi-pk-row { position: relative; flex: 1; }
+.upfi-drop {
+  display: none; position: absolute; z-index: 40; left: 0; right: 0; top: 100%; margin-top: 2px; max-height: 340px; overflow-y: auto;
   background: #fff; border: 1px solid $ink; box-shadow: 0 12px 30px rgba(0,0,0,.14);
+  &.open { display: block; }
+  .opt { display: flex; justify-content: space-between; gap: .75rem; padding: .45rem .75rem; cursor: pointer; border-bottom: 1px solid $rule; font-size: .9rem; }
+  .opt small { color: $muted; white-space: nowrap; }
+  .opt:hover, .opt.active { background: $paper-2; }
+  .opt.ext { color: $lc-blue; font-weight: 600; }
+  .opt.add { color: $maroon; font-weight: 600; border-bottom: 0; }
+  .opt-msg { padding: .45rem .75rem; color: $muted; font-size: .85rem; border-bottom: 1px solid $rule; }
 }
-.upfi-auth-opt { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; padding: .5rem .75rem; cursor: pointer; border-bottom: 1px solid $rule; }
-.upfi-auth-opt:last-child { border-bottom: 0; }
-.upfi-auth-opt:hover, .upfi-auth-opt.active { background: $paper-2; }
-.upfi-auth-label { font-weight: 600; color: $ink; }
-.upfi-auth-code { grid-column: 2; grid-row: 1; font-size: .72rem; color: $muted; font-family: SFMono-Regular, Menlo, Consolas, monospace; align-self: center; }
-.upfi-auth-note { grid-column: 1 / -1; font-size: .78rem; color: $muted; }
-.upfi-auth-msg { padding: .6rem .75rem; font-size: .85rem; color: $muted; }
-.upfi-auth-linked { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
-.upfi-auth-linked:empty { display: none; }
-.upfi-auth-chip {
-  display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .5rem; font-size: .78rem;
-  color: $green; background: rgba($green, .07); border: 1px solid rgba($green, .3); border-radius: 999px; text-decoration: none;
-  span { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .68rem; color: $muted; }
-  &:hover { background: rgba($green, .14); color: $green; }
+.upfi-ext {
+  display: none; margin-top: .5rem; border: 1px solid #c9d6df; background: #f6f9fb;
+  &.open { display: block; }
+  .upfi-ext-h { display: flex; align-items: center; gap: .5rem; padding: .4rem .7rem; font-size: .72rem; color: $lc-blue; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid #dde6ec; }
+  .upfi-ext-h button { margin-left: auto; border: 0; background: none; color: $muted; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+  .upfi-ext-b { max-height: 340px; overflow-y: auto; }
+  .xr { padding: .45rem .7rem; border-bottom: 1px solid #e6edf1; cursor: pointer; }
+  .xr:hover { background: #fff; }
+  .xr .h { font-weight: 600; }
+  .xr .src { color: $muted; font-size: .78rem; }
+  .xr .src a { color: $lc-blue; }
+  .upfi-ext-msg { padding: .55rem .7rem; color: $muted; font-size: .85rem; }
 }
+.upfi-wd-row { display: flex; gap: .5rem; }
+.upfi-wd-row .btn, .upfi-lcq .btn { white-space: nowrap; }
+.lnk { border: 0; background: none; color: $lc-blue; font-weight: 600; cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
+/* LC subject heading builder */
+.upfi-lcb { border: 1px solid $rule; background: $paper-2; padding: .75rem; }
+.upfi-lcchain { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; min-height: 2rem; margin-bottom: .6rem; font-size: .9rem; }
+.upfi-lcchain .empty { color: $muted; font-style: italic; }
+.upfi-lcseg {
+  display: inline-flex; align-items: center; gap: .3rem; background: #fff; border: 1px solid #b9c9d5; padding: .15rem .25rem .15rem .55rem; border-radius: 2px; font-weight: 600; color: $lc-blue;
+  &.main { background: $lc-blue; border-color: $lc-blue; color: #fff; }
+  &.typed { border-style: dashed; }
+  small { font-weight: 400; font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+  button { border: 0; background: none; cursor: pointer; color: inherit; opacity: .6; font-size: 1rem; line-height: 1; padding: 0 .15rem; }
+  button:hover { opacity: 1; }
+}
+.upfi-lcsep { color: $muted; font-weight: 700; }
+.upfi-lcq { display: flex; gap: .5rem; flex-wrap: wrap; }
+.upfi-lcq .form-select { flex: 0 0 230px; }
+.upfi-lcnext { font-size: .82rem; color: $muted; margin-top: .5rem; }
+.upfi-lcnext .used { display: inline-block; margin: .15rem .3rem .15rem 0; padding: .05rem .5rem; border: 1px solid $rule; background: #fff; color: $ink; cursor: pointer; border-radius: 2px; font-size: .8rem; }
+.upfi-lcnext .used:hover { border-color: $lc-blue; color: $lc-blue; }
+.upfi-lcact { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-top: .6rem; }
 
 /* item page: LC links on pills, Wikidata id */
 .upfi-pill-group { display: inline-flex; align-items: stretch; white-space: nowrap; }
 .upfi-pill-group .upfi-pill { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; border-right: 0; }
 .upfi-pill-lc {
   display: inline-flex; align-items: center; padding: 0 .45rem; font-size: .6rem; font-weight: 700; letter-spacing: .08em;
-  color: #fff !important; background: $maroon; border-radius: 0 2rem 2rem 0; text-decoration: none; margin: 0 .25rem .25rem 0;
-  &:hover { background: darken($maroon, 8%); color: #fff !important; }
+  color: #fff !important; background: $lc-blue; border-radius: 0 2rem 2rem 0; text-decoration: none; margin: 0 .25rem .25rem 0;
+  &:hover { background: darken($lc-blue, 8%); color: #fff !important; }
 }
 .upfi-ext-id {
   display: inline-flex; align-items: center; gap: .45rem; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem;
@@ -405,3 +447,10 @@ h1, h2, h3, .h1, .h2, .h3, .upfi-title { font-weight: 900 !important; letter-spa
   span { font-family: $sans; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: #006699; color: #fff; padding: .15rem .4rem; border-radius: 3px; }
   &:hover { border-color: $ink; color: $ink; }
 }
+
+/* subject index: local / LC tabs */
+.upfi-subtabs { display: flex; gap: .25rem; margin-top: 1.25rem; }
+.upfi-subtabs a { padding: .4rem .9rem; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.3); text-decoration: none; }
+.upfi-subtabs a:hover { color: #fff; border-color: #fff; }
+.upfi-subtabs a.active { background: #fff; color: $ink; border-color: #fff; }
+.upfi-lcdash { color: $muted; font-weight: 400; }
