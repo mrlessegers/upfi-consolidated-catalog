@@ -115,7 +115,6 @@ modules:
     label: Optical Media
     group: av
     prefix: od
-    form: optical
     carrier: Optical disc
     analog_digital: Digital
     icon: icon-video
@@ -128,7 +127,6 @@ modules:
     label: Open Reel (Audio)
     group: av
     prefix: or
-    form: openreel
     carrier: Open reel audiotape
     analog_digital: Analog
     icon: icon-audio
@@ -141,7 +139,6 @@ modules:
     label: Cassette Tape
     group: av
     prefix: ct
-    form: cassette
     carrier: Audio cassette
     analog_digital: Analog
     icon: icon-audio

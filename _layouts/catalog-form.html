@@ -43,13 +43,15 @@ layout: default
     <fieldset class="upfi-fieldset">
       <legend>Description</legend>
       <div class="row g-3">
-      {%- for fname in mod.fields -%}
+      {%- assign fieldlist = page.fields | default: mod.fields -%}
+      {%- for fname in fieldlist -%}
         {%- assign d = defs | where: 'name', fname | first -%}
         {%- assign req = false -%}{%- if mod.required contains fname -%}{%- assign req = true -%}{%- endif -%}
         {%- if d.type == 'select' -%}{%- if fname == 'object_type' -%}{%- assign opts = mod.object_types | split: ';' -%}{%- else -%}{%- assign opts = d.options | split: ';' -%}{%- endif -%}{%- endif -%}
         {%- assign wide = false -%}{%- if d.type == 'textarea' or fname == 'title' or d.authority == 'lcsh' -%}{%- assign wide = true -%}{%- endif -%}
-        <div class="{% if wide %}col-12{% else %}col-md-6{% endif %}" data-field="{{ fname }}">
-          <label for="f_{{ fname }}" class="form-label">{{ d.label }}{% if req %} <span class="text-danger" title="required">*</span>{% endif %}</label>
+        {%- capture fmods -%}{%- for k in page.modules -%}{%- assign mm = site.data.catalog-modules.modules | where: 'key', k | first -%}{%- if mm.fields contains fname -%}{{ k }} {% endif -%}{%- endfor -%}{%- endcapture -%}
+        <div class="{% if wide %}col-12{% else %}col-md-6{% endif %}" data-field="{{ fname }}"{% if page.modules.size > 1 %} data-mods="{{ fmods | strip }}"{% endif %}>
+          <label for="f_{{ fname }}" class="form-label">{{ d.label }}{% if page.modules.size > 1 %}<span class="text-danger upfi-req d-none" title="required"> *</span>{% elsif req %} <span class="text-danger" title="required">*</span>{% endif %}</label>
           {%- if d.type == 'credits' -%}
           <input type="hidden" id="f_{{ fname }}" name="{{ fname }}">
           <div class="upfi-credits-edit" data-for="f_{{ fname }}">
@@ -264,6 +266,15 @@ window.UPFI_RECORDS = (function () {
   }
   if (!UPFI.isSignedIn()) { needSignIn(); }
 
+  /* one form, several carriers: show only the fields that fit the chosen carrier */
+  function applyModule() {
+    var mk = moduleKey(), req = ((UPFI.config.modules[mk] || {}).required) || [];
+    form.querySelectorAll("[data-mods]").forEach(function (w) {
+      var on = (" " + w.getAttribute("data-mods") + " ").indexOf(" " + mk + " ") > -1;
+      w.classList.toggle("d-none", !on);
+      var star = w.querySelector(".upfi-req"); if (star) { star.classList.toggle("d-none", req.indexOf(w.getAttribute("data-field")) === -1); }
+    });
+  }
   function moduleKey() {
     var r = form.querySelector('[name="__module"]:checked') || form.querySelector('[name="__module"]');
     return r.value;
@@ -272,6 +283,8 @@ window.UPFI_RECORDS = (function () {
     var v = {};
     form.querySelectorAll("[name]").forEach(function (el) {
       if (el.name.indexOf("__") === 0) { return; }
+      var w = el.closest("[data-mods]");
+      if (w && w.classList.contains("d-none")) { return; }
       v[el.name] = el.value.trim().replace(/\s*;\s*$/, "");
     });
     /* Advisors in the role-coded credits also fill the Thesis Adviser index used for browsing */
@@ -308,7 +321,7 @@ window.UPFI_RECORDS = (function () {
         if (el.name.indexOf("__") === 0) { return; }
         setValue(el, rec[el.name] || "");
       });
-      UPFIAuthority.refresh();
+      UPFIAuthority.refresh(); applyModule();
       editRev = r.rev; editOrig = values();
       form.classList.remove("upfi-form-loading");
       saveBtn.disabled = false;
@@ -336,6 +349,9 @@ window.UPFI_RECORDS = (function () {
     }
   } catch (e) {}
   UPFIAuthority.init();
+  applyModule();
+  form.addEventListener("change", function (e) { if (e.target.name === "__module") { applyModule(); } });
+  form.addEventListener("reset", function () { setTimeout(applyModule); });
   if (window.UPFIVocab) { UPFIVocab.init(); }
   if (window.UPFIRelated) { UPFIRelated.init(); var origR = UPFIAuthority.refresh; UPFIAuthority.refresh = function () { origR.apply(this, arguments); UPFIRelated.refresh(); }; }
   UPFIAuthority.refresh();
