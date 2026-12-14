@@ -79,6 +79,35 @@ function displayItem(record, prev_id, next_id, compound_object) {
         if (item === record) { itemImage = itemDisplay; }
     };
 
+    /* Related records: links stored on either record (related_records), plus records with the same Related Event */
+    var UPFI_TYPES = { {%- for m in site.data.catalog-modules.modules -%}{{ m.key | jsonify }}: {{ m.label | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+    function upfiRelated(rec) {
+        var box = document.getElementById("item-related"); if (!box) { return; }
+        var sp = function (v) { return String(v || "").split(";").map(function (t) { return t.trim(); }).filter(Boolean); };
+        var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+        var mine = sp(rec.related_records), ev = sp(rec.related_event), seen = {}, linked = [], same = [];
+        cb_items.forEach(function (o) {
+            if (o.objectid == rec.objectid || o.parentid) { return; }
+            if (mine.indexOf(o.objectid) > -1 || sp(o.related_records).indexOf(rec.objectid) > -1) { seen[o.objectid] = 1; linked.push(o); }
+        });
+        cb_items.forEach(function (o) {
+            if (o.objectid == rec.objectid || seen[o.objectid] || o.parentid) { return; }
+            if (ev.length && sp(o.related_event).some(function (e) { return ev.indexOf(e) > -1; })) { same.push(o); }
+        });
+        if (!linked.length && !same.length) { return; }
+        var byDate = function (a, b) { return String(a.date || "").localeCompare(String(b.date || "")) || String(a.objectid).localeCompare(String(b.objectid)); };
+        function card(o) {
+            var img = o.format && o.format.indexOf("image") > -1 && o.filename ? findFileLink(o) : "";
+            return '<a class="upfi-rel-item" href="{{ '/item.html' | relative_url }}?id=' + encodeURIComponent(o.objectid) + '">' +
+                '<span class="upfi-rel-thumb">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span>' + esc(UPFI_TYPES[o.module] || "") + '</span>') + '</span>' +
+                '<span class="upfi-rel-type">' + esc(UPFI_TYPES[o.module] || o.module || "") + (o.object_type ? " · " + esc(o.object_type) : "") + '</span>' +
+                '<span class="upfi-rel-title">' + esc(o.title) + '</span><span class="upfi-rel-date">' + esc(o.date || "") + ' · ' + esc(o.objectid) + '</span></a>';
+        }
+        var html = '<h2 id="relatedHead">Related records</h2>';
+        if (linked.length) { html += '<h3>Linked by the catalogers</h3><div class="upfi-rel-row">' + linked.sort(byDate).map(card).join("") + '</div>'; }
+        if (same.length) { html += '<h3>Same event: ' + esc(ev.join("; ")) + ' <small>' + same.length + ' record' + (same.length == 1 ? '' : 's') + '</small></h3><div class="upfi-rel-row">' + same.sort(byDate).map(card).join("") + '</div>'; }
+        box.innerHTML = html; box.classList.remove("d-none");
+    }
     /* function to add item metadata (UPFI: grouped sections, see group/wide in _data/config-metadata.csv) */
     /* LC authority links saved by the cataloger forms: "Label <uri>; Label <uri>" */
     function upfiLcLinks(item) {
@@ -491,6 +520,7 @@ function displayItem(record, prev_id, next_id, compound_object) {
     
     /* add item metadata */
     document.getElementById("item-metadata").innerHTML = generateMetadata(record);
+    upfiRelated(record);
     var upfiSum = document.getElementById("item-summary"); if (upfiSum) { upfiSum.innerHTML = generateMetadata(record, "summary"); }
 
     {% if site.data.theme.browse-buttons == true %}

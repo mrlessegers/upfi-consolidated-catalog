@@ -34,7 +34,8 @@ related_work,Related Film / Cinematographic Work,text,,Film(s) this item relates
 wikidata,Wikidata (film),text,,"Search Wikidata by film title. Results show country, director and year; the Q-number is stored.",wikidata
 related_person,Related Person(s),text,,"Search names already in the catalog, or the Library of Congress personal names.",person
 related_org,Related Corporate Body / Organisation,text,,"Search organisations already in the catalog, or the Library of Congress corporate names.",corporate
-related_event,Related Event,text,,e.g. Manila International Film Festival (1982),
+related_event,Related Event,text,,"Name of the event, e.g. Manila International Film Festival (1982). Records with the same event name are grouped on their item pages.",
+related_records,Related Records,records,,"Other records in this catalog that belong with this one, e.g. the poster, brochure and video of the same festival. Search by title or record number. Links show on both records.",
 original_work,Original Work,text,,"Work this item is based on, e.g. a novel, painting or photograph, with technique if known.",
 carrier,Carrier,select,Digital file;U-matic;VHS;S-VHS;Betamax;Betacam;Video8/Hi8;MiniDV;DVD;Other,,
 run_time,Duration,text,,HH:MM:SS (FIAF 2.3.5.3).,

@@ -636,3 +636,28 @@ $v-aat: #7a5a2b; $v-geo: #5a4f86; $v-wd: #006699; $v-fiaf: #2f5d50; $v-grey: #5d
   border-radius: 2px; margin: 0 0 0 .35rem; padding: .05rem .3rem; font-size: .54rem; vertical-align: .12em; display: inline-block; }
 .upfi-edtf-raw { color: var(--upfi-muted); font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; margin-left: .4rem; }
 .upfi-cr-row .cr-namewrap .upfi-drop { right: auto; width: max(100%, 24rem); }
+
+/* ---------- related records (form picker + item page strip) ---------- */
+.upfi-rel-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .4rem; margin-bottom: .45rem; }
+.upfi-rel-list:empty { display: none; }
+.upfi-rel-card { position: relative; display: flex; flex-direction: column; gap: .1rem; padding: .45rem 2rem .45rem .65rem; border: 1px solid var(--upfi-rule); border-left: 3px solid var(--upfi-accent); background: var(--upfi-surface); font-size: .85rem; line-height: 1.3; }
+.upfi-rel-card .t { font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--upfi-muted); }
+.upfi-rel-card small { color: var(--upfi-muted); }
+.upfi-rel-card button { position: absolute; top: .3rem; right: .35rem; border: 0; background: none; color: var(--upfi-muted); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.upfi-rel-card button:hover { color: var(--upfi-accent); }
+.upfi-rel .upfi-pk-row { position: relative; }
+.upfi-related { margin-top: 3rem; padding-top: 1.5rem; border-top: 3px solid var(--upfi-fg); }
+.upfi-related h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+.upfi-related h3 { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--upfi-muted); margin: 1.2rem 0 .7rem; font-family: inherit; }
+.upfi-related h3 small { font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: .4rem; }
+.upfi-rel-row { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: .6rem; scroll-snap-type: x proximity; }
+.upfi-rel-item { flex: 0 0 11.5rem; display: flex; flex-direction: column; gap: .2rem; color: var(--upfi-fg) !important; text-decoration: none; scroll-snap-align: start; }
+.upfi-rel-thumb { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: var(--upfi-bg-2); border: 1px solid var(--upfi-rule); overflow: hidden; margin-bottom: .3rem; }
+.upfi-rel-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .2s; }
+.upfi-rel-thumb span { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--upfi-muted); }
+.upfi-rel-item:hover .upfi-rel-thumb img { transform: scale(1.03); }
+.upfi-rel-item:hover .upfi-rel-title { color: var(--upfi-accent); }
+.upfi-rel-type { font-size: .64rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--upfi-muted); }
+.upfi-rel-title { font-size: .9rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.upfi-rel-date { font-size: .75rem; color: var(--upfi-muted); }
+@media (prefers-reduced-motion: reduce) { .upfi-rel-thumb img { transition: none; } }
