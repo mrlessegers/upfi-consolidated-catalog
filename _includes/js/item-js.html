@@ -84,7 +84,7 @@ function displayItem(record, prev_id, next_id, compound_object) {
         var v = item[field];
         if (browse) {
             return v.split(';').filter(function (t) { return t.trim() != ""; }).map(function (t) {
-                return '<a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?q=' + encodeURIComponent(t.trim()) + '">' + t.trim() + '</a>';
+                return '<a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?' + (["subject","genre","form","source","object_type"].indexOf(field) > -1 ? field : "q") + '=' + encodeURIComponent(t.trim()) + '">' + t.trim() + '</a>';
             }).join(' ');
         }
         if (external) { return '<a href="' + v + '" target="_blank" rel="noopener">' + v + '</a>'; }

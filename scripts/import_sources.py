@@ -79,6 +79,23 @@ def genre(value):
     return "; ".join(out)
 
 
+def subjects(value):
+    """Thesis subjects are ALL CAPS and sometimes comma-separated: split and sentence-case them."""
+    out = []
+    for part in re.split(r"[;,]", value or ""):
+        t = part.strip()
+        if not t:
+            continue
+        if sum(c.isupper() for c in t) > len(t) * 0.6:
+            t = t.lower()
+            t = t[0].upper() + t[1:]
+            for w in ["filipino", "philippine", "philippines", "japanese", "french", "spanish", "german", "manila"]:
+                t = re.sub(r"\b" + w + r"\b", w.capitalize(), t)
+        if t not in out:
+            out.append(t)
+    return "; ".join(out)
+
+
 def clean(v):
     return (v or "").strip()
 
@@ -138,7 +155,7 @@ def main(umatic_dir, av_dir, arch_dir):
             "adviser": clean(r["adviser"]), "date": date, "pub_place": clean(r["location"]),
             "publisher": "University of the Philippines Film Institute",
             "language": "Filipino" if clean(r["language"]) == "fil" else clean(r["language"]),
-            "description": clean(r["description"]), "subject": clean(r["subject"]),
+            "description": clean(r["description"]), "subject": subjects(r["subject"]),
             "genre": genre(r["genre"]), "form": "Student films; Short films", "carrier": "Digital file",
             "run_time": dur, "digital_file": link if link.lower() != "http" else "",
             "rights": clean(r["rights"]), "rightsstatement": clean(r["rightsstatement"]),

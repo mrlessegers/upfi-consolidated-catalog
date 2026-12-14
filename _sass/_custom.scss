@@ -293,3 +293,33 @@ h1, h2, h3, .h1, .h2, .h3, .upfi-title { font-weight: 900 !important; letter-spa
 .upfi-brand-name { font-weight: 900; letter-spacing: -0.01em; }
 .upfi-card-title, .upfi-strip-title, .upfi-tile-overlay h3, .upfi-mgroup h2, .upfi-mgroup summary, .upfi-colllist a, .upfi-addcard .fw-semibold { font-weight: 700 !important; letter-spacing: -0.01em; }
 .upfi-hero-stats strong { font-weight: 700; }
+
+/* ---------- subject index ---------- */
+.upfi-termgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; }
+.upfi-term { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.6rem 0.8rem 0.75rem; border: 1px solid $rule; background: #fff; color: $ink; text-decoration: none; overflow: hidden; }
+.upfi-term:hover { border-color: $ink; color: $ink; }
+.upfi-term-name { font-weight: 600; font-size: 0.92rem; }
+.upfi-term-n { font-size: 0.78rem; color: $muted; font-variant-numeric: tabular-nums; }
+.upfi-term-bar { position: absolute; left: 0; bottom: 0; height: 3px; background: $maroon; }
+.upfi-toplist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0; border-top: 1px solid $rule; border-left: 1px solid $rule; }
+.upfi-topcard { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.2rem; border-right: 1px solid $rule; border-bottom: 1px solid $rule; color: $ink; text-decoration: none; background: #fff; }
+.upfi-topcard:hover { background: $ink; color: #fff; }
+.upfi-topcard:hover .upfi-topcard-n { color: $gold; }
+.upfi-topcard-rank { font-family: $serif; font-weight: 900; font-size: 0.85rem; color: $maroon; }
+.upfi-topcard:hover .upfi-topcard-rank { color: $gold; }
+.upfi-topcard-name { font-family: $serif; font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
+.upfi-topcard-n { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: $muted; }
+.upfi-az-tools { position: sticky; top: 0; z-index: 5; background: #fff; display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid $rule; margin-bottom: 1.4rem; }
+.upfi-az-tools .form-control { max-width: 320px; }
+.upfi-aznav { display: flex; flex-wrap: wrap; gap: 0.15rem; }
+.upfi-aznav a, .upfi-aznav span { display: inline-flex; width: 1.9rem; height: 1.9rem; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+.upfi-aznav a { color: $ink; } .upfi-aznav a:hover { background: $ink; color: #fff; }
+.upfi-aznav span { color: #ccc; }
+.upfi-azlist { columns: 3 280px; column-gap: 2.5rem; }
+.upfi-azgroup { break-inside: avoid; margin-bottom: 1.6rem; scroll-margin-top: 5rem; }
+.upfi-azgroup h3 { font-family: $serif; font-weight: 900; font-size: 1.6rem; border-bottom: 2px solid $ink; padding-bottom: 0.2rem; margin-bottom: 0.5rem; }
+.upfi-azgroup ul { list-style: none; padding: 0; margin: 0; }
+.upfi-azgroup li { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.22rem 0; border-bottom: 1px dotted $rule; font-size: 0.9rem; }
+.upfi-azgroup li a { color: $ink; text-decoration: none; }
+.upfi-azgroup li a:hover { color: $maroon; text-decoration: underline; }
+.upfi-azgroup .upfi-n { float: none; }
