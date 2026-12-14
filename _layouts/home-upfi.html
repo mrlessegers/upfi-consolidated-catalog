@@ -4,8 +4,6 @@ layout: default
 ---
 {%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
 {%- assign mods = site.data.catalog-modules.modules -%}
-{%- assign dates = all | map: 'date' -%}
-{%- assign sources = all | map: 'source' | compact | uniq -%}
 <section class="upfi-hero" style="background-image: url('{{ site.data.theme.featured-image | relative_url }}');">
   <div class="upfi-hero-inner container-xl">
     <div class="upfi-hero-kicker">University of the Philippines Film Institute</div>
@@ -16,12 +14,6 @@ layout: default
       <input id="heroQ" name="q" type="search" placeholder="Search films, people, subjects, accession numbers…" autocomplete="off">
       <button type="submit">Search</button>
     </form>
-    <div class="upfi-hero-stats">
-      <div><strong>{{ all.size }}</strong><span>records</span></div>
-      <div><strong>{{ mods.size }}</strong><span>formats</span></div>
-      <div><strong>{{ sources.size }}</strong><span>collections</span></div>
-      <div><strong>{% include upfi/date-range.html dates=dates %}</strong><span>span of holdings</span></div>
-    </div>
   </div>
 </section>
 
