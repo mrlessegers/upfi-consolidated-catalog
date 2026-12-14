@@ -21,9 +21,17 @@ gallery: true
     <div class="row g-5">
         <div class="col-12 col-lg-7">
             <div class="upfi-item-media-wrap"><div class="upfi-item-media" id="item-content"></div>
-    <div class="upfi-item-actions my-4 d-flex flex-wrap gap-2">
-        <a id="requestBtn" class="btn btn-primary" href="{{ '/request-access.html' | relative_url }}">Request access to this item</a>
-        <a id="formatBtn" class="btn btn-outline-dark d-none" href="#"></a>
+    <div class="upfi-item-actions">
+        <a id="requestBtn" class="upfi-act upfi-act-primary" href="{{ '/request-access.html' | relative_url }}">
+            <span class="upfi-act-label">Request access</span>
+            <span class="upfi-act-sub">Viewing, copies or permission to use this item</span>
+            <span class="upfi-act-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a id="formatBtn" class="upfi-act upfi-act-secondary d-none" href="#">
+            <span class="upfi-act-label"></span>
+            <span class="upfi-act-sub">Browse this format</span>
+            <span class="upfi-act-arrow" aria-hidden="true">&rarr;</span>
+        </a>
     </div>
     <div id="item-summary"></div>
             </div>
@@ -44,7 +52,7 @@ gallery: true
             window.upfiModuleLabel = m[1].toUpperCase();
             var b = document.getElementById("formatBtn");
             b.href = {{ '/formats/' | relative_url | jsonify }} + m[0] + ".html";
-            b.textContent = "More " + m[1];
+            b.querySelector(".upfi-act-label").textContent = "More " + m[1];
             b.classList.remove("d-none");
         }
     })();
