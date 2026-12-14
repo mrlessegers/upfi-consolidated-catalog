@@ -18,6 +18,7 @@
  *   GITHUB_TOKEN      fine-grained token, Contents: Read and write on the catalog repo only
  *   GOOGLE_CLIENT_ID  OAuth client ID (Web application) used by the website's Google button
  *   NOTIFY_EMAIL      optional; gets an e-mail for each access request
+ *   SHEET_ID          only if the script is not bound to the sheet (the ID from the sheet's URL)
  */
 
 var REPO = 'mrlessegers/upfi-consolidated-catalog';
@@ -61,7 +62,7 @@ function doPost(e) {
 
 /* Run once from the editor after pasting the script: creates the tabs. */
 function setup() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = ss_();
   var c = ss.getSheetByName(CATALOGERS_TAB) || ss.insertSheet(CATALOGERS_TAB);
   if (c.getLastRow() === 0) {
     c.appendRow(['email', 'name', 'role', 'active', 'notes']);
@@ -74,6 +75,14 @@ function setup() {
     r.appendRow(REQUEST_FIELDS.concat(['status', 'staff notes']));
     r.setFrozenRows(1);
   }
+}
+
+/* The admin sheet: the sheet this script is bound to, or SHEET_ID (script property) for a standalone script. */
+function ss_() {
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  var ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw httpError_(500, 'No admin sheet: open the script from the Google Sheet (Extensions > Apps Script) or set SHEET_ID.');
+  return ss;
 }
 
 /* ---------------- who is signed in ---------------- */
@@ -106,7 +115,8 @@ function verifyUser_(idToken) {
 function catalogers_() {
   var cache = CacheService.getScriptCache(), hit = cache.get('catalogers');
   if (hit) return JSON.parse(hit);
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CATALOGERS_TAB);
+  var sh = ss_().getSheetByName(CATALOGERS_TAB);
+  if (!sh) { setup(); sh = ss_().getSheetByName(CATALOGERS_TAB); }   // first use: create the tabs
   if (!sh || sh.getLastRow() < 2) return [];
   var vals = sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues();
   var list = vals.filter(function (v) { return v[0] && v[3] !== false && String(v[3]).toLowerCase() !== 'false'; })
@@ -232,7 +242,7 @@ function saveOnce_(user, body, prefix, moduleKey, values, file) {
 /* ---------------- access requests (public form) ---------------- */
 
 function accessRequest_(p) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = ss_();
   var sheet = ss.getSheetByName(REQUESTS_TAB) || ss.insertSheet(REQUESTS_TAB);
   if (sheet.getLastRow() === 0) { sheet.appendRow(REQUEST_FIELDS.concat(['status', 'staff notes'])); sheet.setFrozenRows(1); }
   // Prefix "=" "+" "-" "@" so spreadsheet formulas cannot be injected from the public form.
