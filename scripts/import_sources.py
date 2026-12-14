@@ -96,6 +96,33 @@ def subjects(value):
     return "; ".join(out)
 
 
+SUBJECT_MERGES = {
+    # near-duplicate terms merged to one preferred form (2026-12-14)
+    "Drugs in film": "Drugs in films",
+    "Human relations in films": "Human relations in film",
+    "Family in film": "Family in films",
+    "Memory in film": "Memory in films",
+    "Childbirth in film": "Childbirth in films",
+    "Prostitutes in film": "Prostitutes in films",
+    "Professions in film": "Professions in films",
+    "War in film": "War in films",
+    "History in Films": "History in films",
+    "Philippines--History--1521-1899": "Philippines--History--1521-1898",
+    "Motion picture--Exhibitions": "Motion pictures--Exhibitions",
+}
+
+
+def merge_subjects(value):
+    """Apply SUBJECT_MERGES, use '--' for heading subdivisions and drop repeats."""
+    out = []
+    for t in (value or "").split(";"):
+        t = re.sub(r"\s*[\u2014\u2013]\s*", "--", t.strip())
+        t = SUBJECT_MERGES.get(t, t)
+        if t and t not in out:
+            out.append(t)
+    return "; ".join(out)
+
+
 def clean(v):
     return (v or "").strip()
 
@@ -190,6 +217,7 @@ def main(umatic_dir, av_dir, arch_dir):
     w = csv.DictWriter(sys.stdout, fieldnames=COLUMNS, lineterminator="\n")
     w.writeheader()
     for rec in out:
+        rec["subject"] = merge_subjects(rec.get("subject", ""))
         w.writerow({k: rec.get(k, "") for k in COLUMNS})
     print({k: v for k, v in counters.items() if v}, file=sys.stderr)
 
