@@ -45,8 +45,8 @@ generation,Generation,,,Physical & Technical,
 sequence,Part / Sequence,,,Physical & Technical,
 material_type,Material Type,,,Physical & Technical,
 base,Base,,,Physical & Technical,
-dimensions,Dimensions,,,Physical & Technical,
-extent,Extent,,,Physical & Technical,
+dimensions,Dimensions,,,Physical & Technical,true
+extent,Extent,,,Physical & Technical,true
 pages,Pages,,,Physical & Technical,
 copies,Copies,,,Physical & Technical,
 pieces,Pieces,,,Physical & Technical,
