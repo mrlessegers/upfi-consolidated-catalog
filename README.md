@@ -86,3 +86,10 @@ repositories and are linked, not copied. The original record ID is kept in **Rec
 
 Built on [CollectionBuilder-GH](https://github.com/CollectionBuilder/collectionbuilder-gh) (MIT License,
 CollectionBuilder contributors / University of Idaho Library). See `LICENSE`.
+
+## Sample records
+
+15 stand-in records (3 each for VHS, Betamax, Stills, Scripts and Objects) fill the empty formats while the catalog is a
+sandbox. Their titles start with `[Sample]`, their collection is “Sample records (sandbox)”, their accession numbers start
+with `SAMPLE-` and their images are `objects/sample-*.jpg`. Delete those rows from `_data/upfi-catalog.csv` and those images
+before launch.
