@@ -80,11 +80,29 @@ function displayItem(record, prev_id, next_id, compound_object) {
     };
 
     /* function to add item metadata (UPFI: grouped sections, see group/wide in _data/config-metadata.csv) */
+    /* LC authority links saved by the cataloger forms: "Label <uri>; Label <uri>" */
+    function upfiLcLinks(item) {
+        var out = {}, re = /\s*([^;<]+?)\s*<([^>]+)>/g, m;
+        while ((m = re.exec(item.lc_authorities || ""))) { out[m[1]] = m[2]; }
+        return out;
+    }
     function upfiVal(item, field, browse, external) {
         var v = item[field];
+        if (field == "wikidata") {
+            return v.split(';').map(function (q) { return q.trim(); }).filter(function (q) { return /^Q\d+$/.test(q); }).map(function (q) {
+                return '<a class="upfi-ext-id" href="https://www.wikidata.org/wiki/' + q + '" target="_blank" rel="noopener"><span>Wikidata</span>' + q + '</a>';
+            }).join(' ');
+        }
         if (browse) {
+            var lc = upfiLcLinks(item);
             return v.split(';').filter(function (t) { return t.trim() != ""; }).map(function (t) {
-                return '<a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?' + (["subject","genre","form","source","object_type"].indexOf(field) > -1 ? field : "q") + '=' + encodeURIComponent(t.trim()) + '">' + t.trim() + '</a>';
+                t = t.trim();
+                var pill = '<a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?' + (["subject","genre","form","source","object_type"].indexOf(field) > -1 ? field : "q") + '=' + encodeURIComponent(t) + '">' + t + '</a>';
+                if (lc[t]) {
+                    var scheme = lc[t].indexOf("/subjects/") > -1 ? "LCSH" : "LCNAF";
+                    pill = '<span class="upfi-pill-group">' + pill + '<a class="upfi-pill-lc" href="' + lc[t] + '" target="_blank" rel="noopener" title="' + scheme + ' authority record: ' + lc[t] + '">' + scheme + '</a></span>';
+                }
+                return pill;
             }).join(' ');
         }
         if (external) { return '<a href="' + v + '" target="_blank" rel="noopener">' + v + '</a>'; }

@@ -1,75 +1,76 @@
-name,label,type,options,help
-identifier,Accession / Item Number,text,,"Unique identifier written on the item or its housing, e.g. UPFI-UM-00629 or 2022-UPFIB000001."
-title,Title,text,,"Title as written on the object. Put devised titles in [square brackets] and say so in Notes."
-alternative,Alternative / Other Titles,text,,"Other titles, translated titles or titles from other sources. Separate with semicolons."
-source,Collection,text,,"Collection the item belongs to, e.g. U-matic Core Collection, UPFI Student Thesis AV Collection."
-object_type,Object Type,select,,"FIAF object type for this category."
-object_subtype,Object Sub-type,text,,"Narrower type, e.g. Cameras 35 mm, letters."
-analog_digital,Form,select,Analog;Digital;Analog and digital,"Whether the item held is analog, digital, or both."
-release_type,Release Type,select,Theatrical;Television;Home video;Festival;Re-release;Not applicable,
-creator,Creator / Main Agent,text,,"Main creator(s), inverted, e.g. Moreno, Virginia R., 1925-2021. Separate with semicolons."
-contributor,Contributors (Index),text,,"Other names to index, inverted. Separate with semicolons."
-cast,Cast,textarea,,"Name (role); Name (role)"
-crew,Credits / Crew,textarea,,"Name (function); Name (function)"
-participants,Participants / Performers,textarea,,"Name (role); Name (role)"
-adviser,Thesis Adviser,text,,
-photographer,Photographer,text,,
-constituents,Constituents,text,,"People depicted on the object or names printed on it. Separate with semicolons."
-manufacturer,Manufacturer / Maker,text,,"e.g. Bell & Howell"
-date,Date,text,,"YYYY-MM-DD, YYYY-MM, YYYY or a decade such as 1980s."
-pub_place,Place of Production / Country of Origin,text,,"e.g. Quezon City, Philippines"
-publisher,Production Company / Publisher / Broadcaster,text,,
-language,Language(s),text,,"e.g. English; Filipino. Use No dialogue for films without speech."
-description,Description / Summary,textarea,,"Free-text description of content."
-contents,Contents / Scope,textarea,,"Segments with time codes, headings, or what the file contains."
-subject,Subjects,text,,"Subject headings separated by semicolons."
-genre,Genre,text,,"e.g. Narrative; Documentary; Animation; Experimental"
-form,Form,text,,"e.g. Short films; Event coverage; Unedited footage"
-location,Location(s) Depicted,text,,"Places shown, e.g. Manila (Philippines). Separate with semicolons."
-related_work,Related Film / Cinematographic Work,text,,"Film(s) this item relates to. Separate with semicolons."
-related_person,Related Person(s),text,,
-related_org,Related Corporate Body / Organisation,text,,
-related_event,Related Event,text,,"e.g. Manila International Film Festival (1982)"
-original_work,Original Work,text,,"Work this item is based on, e.g. a novel, painting or photograph, with technique if known."
-carrier,Carrier,select,Digital file;U-matic;VHS;S-VHS;Betamax;Betacam;Video8/Hi8;MiniDV;DVD;Other,
-run_time,Duration,text,,"HH:MM:SS (FIAF 2.3.5.3)."
-other_medium,Other Formats Held,text,,"e.g. Digital video (access copy)"
-broadcast_standard,Broadcast Standard,select,NTSC;PAL;SECAM;Not applicable;Unknown,
-color,Colour,select,Color;Black and white;Color + black & white;Tinted/toned;Unknown,
-sound,Sound,select,Sound;Silent;Mute;Unknown,
-sound_channels,Sound Channels,select,Mono;Stereo;Multi-channel;Unknown,
-aspect_ratio,Aspect Ratio,text,,"e.g. 4:3, 16:9, 1.85:1"
-generation,Generation,select,Original;Master;Submaster;Copy;Access copy;Unknown,
-sequence,Part / Sequence,text,,"e.g. 1 of 3, Reel 2, version 4"
-digital_file,Digital File Name,text,,"File name or path of the preservation or access file."
-file_specs,Digital Specifications,text,,"Container, codec, resolution, frame rate, bit depth, file size."
-material_type,Material Type,text,,"e.g. Paper; Negative; Print; Metal and glass"
-base,Base,text,,"e.g. Glass; Acetate; Polyester; Paper"
-printing_process,Printing Process / Technique,text,,"e.g. Offset lithography; Silkscreen"
-printing_house,Printing House,text,,
-industry_size,Industry Size,select,One-sheet;Half-sheet;Three-sheet;Six-sheet;Insert;Lobby card;Window card;Other,
-distribution_number,Distribution Number,text,,"e.g. NSS number"
-stills_code,Stills Code,text,,"Printed studio ID on the still."
-version,Version / Draft,text,,"e.g. version 4, final draft"
-usage,Usage,text,,"e.g. publicity, post-production"
-product_number,Product / Model Number,text,,
-dimensions,Dimensions,text,,"Exact measurements, e.g. 69 x 104 cm"
-extent,Extent,text,,"Number of boxes, files, reels or items."
-pages,Number of Pages,text,,
-copies,Number of Copies,text,,
-pieces,Number of Pieces,text,,
-level,Level of Description,select,Fonds;Series;File;Item,
-series,Series,text,,"e.g. Series B - Promotional Materials"
-subseries,Sub-series,text,,"e.g. B.01 - Brochures"
-provenance,Provenance / Object History,textarea,,
-owner,Owner / Depositor,text,,
-condition,Physical Condition,textarea,,
-conservation,Conservation / Treatment,textarea,,
-curatorial_remarks,Curatorial Remarks,textarea,,
-shelf_location,Shelf Location / Call Number,text,,"e.g. Shelf 1, Row 0, Box 7"
-access,Access Conditions,text,,"e.g. Open for research. For room use only."
-rights_holder,Rights Holder(s),text,,
-rights,Rights,select,In Copyright;In Copyright - Educational Use Permitted;In Copyright - Rights-holder(s) Unlocatable or Unidentifiable;Copyright Not Evaluated;Copyright Undetermined;No Known Copyright;No Copyright - Non-Commercial Use Only;For Educational Use only.;Educational use only,
-rightsstatement,Rights Statement URI,url,,"e.g. http://rightsstatements.org/vocab/CNE/1.0/"
-notes,Notes,textarea,,"Public notes, e.g. Title devised by cataloger."
-internal_note,Staff Note,textarea,,"Not shown on item pages. It is still saved in the catalog data file, so leave out anything confidential."
+name,label,type,options,help,authority
+identifier,Accession / Item Number,text,,"Unique identifier written on the item or its housing, e.g. UPFI-UM-00629 or 2022-UPFIB000001.",
+title,Title,text,,Title as written on the object. Put devised titles in [square brackets] and say so in Notes.,
+alternative,Alternative / Other Titles,text,,"Other titles, translated titles or titles from other sources. Separate with semicolons.",
+source,Collection,text,,"Collection the item belongs to, e.g. U-matic Core Collection, UPFI Student Thesis AV Collection.",
+object_type,Object Type,select,,FIAF object type for this category.,
+object_subtype,Object Sub-type,text,,"Narrower type, e.g. Cameras 35 mm, letters.",
+analog_digital,Form,select,Analog;Digital;Analog and digital,"Whether the item held is analog, digital, or both.",
+release_type,Release Type,select,Theatrical;Television;Home video;Festival;Re-release;Not applicable,,
+creator,Creator / Main Agent,text,,"Main creator(s), inverted, e.g. Moreno, Virginia R., 1925-2021. Separate with semicolons. Type to search the LC Name Authority File.",name
+contributor,Contributors (Index),text,,"Other names to index, inverted. Separate with semicolons. Type to search the LC Name Authority File.",name
+cast,Cast,textarea,,Name (role); Name (role),
+crew,Credits / Crew,textarea,,Name (function); Name (function),
+participants,Participants / Performers,textarea,,Name (role); Name (role),
+adviser,Thesis Adviser,text,,"Type to search LC personal names, or enter a local name. Separate with semicolons.",person
+photographer,Photographer,text,,"Type to search LC personal names, or enter a local name. Separate with semicolons.",person
+constituents,Constituents,text,,People depicted on the object or names printed on it. Separate with semicolons.,
+manufacturer,Manufacturer / Maker,text,,"Type to search LC corporate names, or enter a local name. Separate with semicolons.",corporate
+date,Date,text,,"YYYY-MM-DD, YYYY-MM, YYYY or a decade such as 1980s.",
+pub_place,Place of Production / Country of Origin,text,,"e.g. Quezon City, Philippines",
+publisher,Production Company / Publisher / Broadcaster,text,,"Type to search LC corporate names, or enter a local name. Separate with semicolons.",corporate
+language,Language(s),text,,e.g. English; Filipino. Use No dialogue for films without speech.,
+description,Description / Summary,textarea,,Free-text description of content.,
+contents,Contents / Scope,textarea,,"Segments with time codes, headings, or what the file contains.",
+subject,Subjects,text,,"Type to search Library of Congress Subject Headings, or enter a local term. Separate with semicolons.",lcsh
+genre,Genre,text,,e.g. Narrative; Documentary; Animation; Experimental,
+form,Form,text,,e.g. Short films; Event coverage; Unedited footage,
+location,Location(s) Depicted,text,,"Places shown, e.g. Manila (Philippines). Separate with semicolons.",
+related_work,Related Film / Cinematographic Work,text,,Film(s) this item relates to. Separate with semicolons.,
+wikidata,Wikidata (film),text,,"Type the film title to search Wikidata, then pick the match. Stores the Q-number, e.g. Q3283591.",wikidata
+related_person,Related Person(s),text,,"Type to search LC personal names, or enter a local name. Separate with semicolons.",person
+related_org,Related Corporate Body / Organisation,text,,"Type to search LC corporate names, or enter a local name. Separate with semicolons.",corporate
+related_event,Related Event,text,,e.g. Manila International Film Festival (1982),
+original_work,Original Work,text,,"Work this item is based on, e.g. a novel, painting or photograph, with technique if known.",
+carrier,Carrier,select,Digital file;U-matic;VHS;S-VHS;Betamax;Betacam;Video8/Hi8;MiniDV;DVD;Other,,
+run_time,Duration,text,,HH:MM:SS (FIAF 2.3.5.3).,
+other_medium,Other Formats Held,text,,e.g. Digital video (access copy),
+broadcast_standard,Broadcast Standard,select,NTSC;PAL;SECAM;Not applicable;Unknown,,
+color,Colour,select,Color;Black and white;Color + black & white;Tinted/toned;Unknown,,
+sound,Sound,select,Sound;Silent;Mute;Unknown,,
+sound_channels,Sound Channels,select,Mono;Stereo;Multi-channel;Unknown,,
+aspect_ratio,Aspect Ratio,text,,"e.g. 4:3, 16:9, 1.85:1",
+generation,Generation,select,Original;Master;Submaster;Copy;Access copy;Unknown,,
+sequence,Part / Sequence,text,,"e.g. 1 of 3, Reel 2, version 4",
+digital_file,Digital File Name,text,,File name or path of the preservation or access file.,
+file_specs,Digital Specifications,text,,"Container, codec, resolution, frame rate, bit depth, file size.",
+material_type,Material Type,text,,e.g. Paper; Negative; Print; Metal and glass,
+base,Base,text,,e.g. Glass; Acetate; Polyester; Paper,
+printing_process,Printing Process / Technique,text,,e.g. Offset lithography; Silkscreen,
+printing_house,Printing House,text,,"Type to search LC corporate names, or enter a local name. Separate with semicolons.",corporate
+industry_size,Industry Size,select,One-sheet;Half-sheet;Three-sheet;Six-sheet;Insert;Lobby card;Window card;Other,,
+distribution_number,Distribution Number,text,,e.g. NSS number,
+stills_code,Stills Code,text,,Printed studio ID on the still.,
+version,Version / Draft,text,,"e.g. version 4, final draft",
+usage,Usage,text,,"e.g. publicity, post-production",
+product_number,Product / Model Number,text,,,
+dimensions,Dimensions,text,,"Exact measurements, e.g. 69 x 104 cm",
+extent,Extent,text,,"Number of boxes, files, reels or items.",
+pages,Number of Pages,text,,,
+copies,Number of Copies,text,,,
+pieces,Number of Pieces,text,,,
+level,Level of Description,select,Fonds;Series;File;Item,,
+series,Series,text,,e.g. Series B - Promotional Materials,
+subseries,Sub-series,text,,e.g. B.01 - Brochures,
+provenance,Provenance / Object History,textarea,,,
+owner,Owner / Depositor,text,,,
+condition,Physical Condition,textarea,,,
+conservation,Conservation / Treatment,textarea,,,
+curatorial_remarks,Curatorial Remarks,textarea,,,
+shelf_location,Shelf Location / Call Number,text,,"e.g. Shelf 1, Row 0, Box 7",
+access,Access Conditions,text,,e.g. Open for research. For room use only.,
+rights_holder,Rights Holder(s),text,,,
+rights,Rights,select,In Copyright;In Copyright - Educational Use Permitted;In Copyright - Rights-holder(s) Unlocatable or Unidentifiable;Copyright Not Evaluated;Copyright Undetermined;No Known Copyright;No Copyright - Non-Commercial Use Only;For Educational Use only.;Educational use only,,
+rightsstatement,Rights Statement URI,url,,e.g. http://rightsstatements.org/vocab/CNE/1.0/,
+notes,Notes,textarea,,"Public notes, e.g. Title devised by cataloger.",
+internal_note,Staff Note,textarea,,"Not shown on item pages. It is still saved in the catalog data file, so leave out anything confidential.",

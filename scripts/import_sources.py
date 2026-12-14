@@ -27,9 +27,9 @@ COLUMNS = [
     # production / publication
     "date", "pub_place", "publisher", "release_type", "language",
     # content
-    "description", "contents", "subject", "genre", "form", "location",
+    "description", "contents", "subject", "lc_authorities", "genre", "form", "location",
     # relationships (FIAF film-related materials)
-    "related_work", "related_person", "related_org", "related_event", "original_work",
+    "related_work", "wikidata", "related_person", "related_org", "related_event", "original_work",
     # AV item specifics (FIAF Moving Image Cataloguing Manual, 2.3.4 / 3.1.5)
     "carrier", "run_time", "other_medium", "broadcast_standard", "color", "sound",
     "sound_channels", "aspect_ratio", "generation", "sequence", "digital_file", "file_specs",

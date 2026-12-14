@@ -58,7 +58,8 @@ layout: default
           </select>
           {%- else -%}
           {%- assign suggest = "source,series,subseries,publisher,adviser,pub_place,language,printing_house,manufacturer" | split: ',' -%}
-          <input class="form-control" type="{% if d.type == 'url' %}url{% else %}text{% endif %}" id="f_{{ fname }}" name="{{ fname }}"{% if req %} required{% endif %}{% if suggest contains fname %} list="dl_{{ fname }}"{% endif %} autocomplete="off">
+          {%- if d.authority and d.authority != "" -%}{%- assign suggest = "" | split: ',' -%}{%- endif -%}
+          <input class="form-control" type="{% if d.type == 'url' %}url{% else %}text{% endif %}" id="f_{{ fname }}" name="{{ fname }}"{% if req %} required{% endif %}{% if suggest contains fname %} list="dl_{{ fname }}"{% endif %}{% if d.authority and d.authority != "" %} data-authority="{{ d.authority }}"{% endif %} autocomplete="off">
           {%- if suggest contains fname -%}
           <datalist id="dl_{{ fname }}">{% assign vals = all | map: fname | compact | uniq | sort %}{% for v in vals %}{% if v != "" and v != nil %}<option value="{{ v | escape }}">{% endif %}{% endfor %}</datalist>
           {%- endif -%}
@@ -67,6 +68,8 @@ layout: default
         </div>
       {%- endfor -%}
       </div>
+      <input type="hidden" id="f_lc_authorities" name="lc_authorities">
+      <p class="form-text mt-3 mb-0">Fields marked <span class="upfi-auth-badge">LCSH</span> <span class="upfi-auth-badge">LCNAF</span> <span class="upfi-auth-badge">Wikidata</span> search the Library of Congress authorities (id.loc.gov) or Wikidata as you type. Picking a match links it to its authority record; local terms can still be typed by hand.</p>
     </fieldset>
 
     <fieldset class="upfi-fieldset">
@@ -103,6 +106,7 @@ layout: default
 </div>
 
 {% include upfi/config-js.html %}
+<script src="{{ '/assets/js/upfi-authority.js' | relative_url }}"></script>
 <script>
 (function () {
   var form = document.getElementById("catalogForm");
@@ -125,7 +129,7 @@ layout: default
     var v = {};
     form.querySelectorAll("[name]").forEach(function (el) {
       if (el.name.indexOf("__") === 0) { return; }
-      v[el.name] = el.value.trim();
+      v[el.name] = el.value.trim().replace(/\s*;\s*$/, "");
     });
     return v;
   }
@@ -147,12 +151,14 @@ layout: default
       show("info", "Restored your unsaved draft.");
     }
   } catch (e) {}
+  UPFIAuthority.init();
+  UPFIAuthority.refresh();
   form.addEventListener("input", function () {
     var v = values(); v.__module = moduleKey();
     localStorage.setItem(draftKey, JSON.stringify(v));
   });
   document.getElementById("clearBtn").addEventListener("click", function () {
-    form.reset(); localStorage.removeItem(draftKey); msg.innerHTML = "";
+    form.reset(); document.getElementById("f_lc_authorities").value = ""; UPFIAuthority.refresh(); localStorage.removeItem(draftKey); msg.innerHTML = "";
   });
 
   function missingRequired() {
@@ -184,7 +190,7 @@ layout: default
     var mk = moduleKey();
     UPFI.saveRecord(mk, values(), file, { allowDuplicate: allowDuplicate }).then(function (r) {
       localStorage.removeItem(draftKey);
-      form.reset();
+      form.reset(); document.getElementById("f_lc_authorities").value = ""; UPFIAuthority.refresh();
       show("success", "<strong>Saved as " + esc(r.objectid) + ".</strong> The public site rebuilds in about 1–3 minutes, then the record appears at " +
         '<a href="' + itemBase + encodeURIComponent(r.objectid) + '">its item page</a> and on the <a href="' + browseBase + mk + '.html?sort=added-desc">' + esc(UPFI.config.modules[mk].label) + " page</a>." +
         (r.commitUrl ? ' <a href="' + r.commitUrl + '" target="_blank" rel="noopener">View the commit on GitHub</a>.' : ""));

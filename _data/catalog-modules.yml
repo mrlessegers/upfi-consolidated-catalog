@@ -17,6 +17,7 @@ av_fields: &av_fields
   - identifier
   - title
   - alternative
+  - wikidata
   - source
   - creator
   - contributor
@@ -113,7 +114,7 @@ modules:
     icon: icon-image
     blurb: Theatrical, festival, event and re-release posters, lobby cards and other display art.
     object_types: Theatrical release poster;Advance/teaser poster;Re-release poster;Festival poster;Event poster;Lobby card;Window card;Banner;Other
-    fields: [identifier, title, object_type, release_type, analog_digital, related_work, related_person, related_org, related_event, creator, constituents, original_work, pub_place, language, date, industry_size, pieces, dimensions, distribution_number, printing_process, printing_house, color, file_specs, description, subject, rights_holder, condition, curatorial_remarks, copies, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    fields: [identifier, title, object_type, release_type, analog_digital, related_work, wikidata, related_person, related_org, related_event, creator, constituents, original_work, pub_place, language, date, industry_size, pieces, dimensions, distribution_number, printing_process, printing_house, color, file_specs, description, subject, rights_holder, condition, curatorial_remarks, copies, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
     required: [identifier, title, object_type, analog_digital]
     facets: [object_type, release_type, creator, printing_house, source]
 
@@ -124,7 +125,7 @@ modules:
     icon: icon-image
     blurb: Production, on-set, publicity and portrait photographs, frame enlargements and negatives.
     object_types: On set;Production still;Publicity still;Behind the scenes;Portrait;Frame enlargement;Event photograph;Contact sheet;Other
-    fields: [identifier, title, object_type, color, analog_digital, related_work, related_person, location, related_org, related_event, photographer, constituents, date, distribution_number, stills_code, dimensions, material_type, base, usage, generation, file_specs, description, subject, rights_holder, condition, copies, digital_file, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    fields: [identifier, title, object_type, color, analog_digital, related_work, wikidata, related_person, location, related_org, related_event, photographer, constituents, date, distribution_number, stills_code, dimensions, material_type, base, usage, generation, file_specs, description, subject, rights_holder, condition, copies, digital_file, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
     required: [identifier, title, object_type, analog_digital]
     facets: [object_type, color, material_type, photographer, source]
 
@@ -135,7 +136,7 @@ modules:
     icon: icon-default
     blurb: Screenplays, treatments, shooting scripts, dialogue lists and storyboards, including unrealized projects.
     object_types: Screenplay;Shooting script;Treatment;Synopsis;Dialogue list;Continuity script;Storyboard;Subtitle list;Unrealized script;Other
-    fields: [identifier, title, object_type, analog_digital, related_work, related_event, creator, original_work, language, date, pages, dimensions, version, description, subject, condition, generation, copies, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    fields: [identifier, title, object_type, analog_digital, related_work, wikidata, related_event, creator, original_work, language, date, pages, dimensions, version, description, subject, condition, generation, copies, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
     required: [identifier, title, object_type, analog_digital]
     facets: [object_type, creator, language, source]
 
@@ -146,7 +147,7 @@ modules:
     icon: icon-default
     blurb: Brochures, flyers, programmes, press kits, invitations and tickets, including the U.P. Film Center promotional materials series.
     object_types: Brochure;Brochure booklet;Folded brochure;Brochure poster;Event flyer;Programme;Press kit;Press release;Pressbook;Invitation card;Ticket;Catalogue;Other
-    fields: [identifier, title, object_type, analog_digital, related_work, related_person, related_org, related_event, creator, pub_place, language, date, pages, dimensions, extent, description, contents, subject, condition, copies, source, level, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    fields: [identifier, title, object_type, analog_digital, related_work, wikidata, related_person, related_org, related_event, creator, pub_place, language, date, pages, dimensions, extent, description, contents, subject, condition, copies, source, level, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
     required: [identifier, title, object_type, analog_digital]
     facets: [object_type, subseries, subject, creator]
 
@@ -157,7 +158,7 @@ modules:
     icon: icon-default
     blurb: The UPFI museum of film-related objects, such as cameras, projectors, editing equipment, costumes, props, awards and memorabilia.
     object_types: Technical equipment;Camera;Projector;Editing equipment;Sound equipment;Lighting equipment;Costume;Prop;Set piece;Award/trophy;Memorabilia;Merchandise;Other
-    fields: [identifier, title, object_type, object_subtype, related_work, related_person, related_org, related_event, description, manufacturer, product_number, date, dimensions, usage, provenance, owner, material_type, condition, conservation, source, shelf_location, access, rights, notes, internal_note]
+    fields: [identifier, title, object_type, object_subtype, related_work, wikidata, related_person, related_org, related_event, description, manufacturer, product_number, date, dimensions, usage, provenance, owner, material_type, condition, conservation, source, shelf_location, access, rights, notes, internal_note]
     required: [identifier, title, object_type]
     facets: [object_type, manufacturer, material_type, source]
 
@@ -168,6 +169,6 @@ modules:
     icon: icon-default
     blurb: Institutional records of the Film Center and Film Institute, such as correspondence, proposals, forms and administrative files.
     object_types: Correspondence;Company files;Contract;Financial record;Form;Proposal;Report;Personnel record;Minutes;Other
-    fields: [identifier, title, object_type, object_subtype, analog_digital, related_work, related_person, related_org, related_event, creator, language, date, extent, pages, dimensions, description, contents, subject, rights_holder, condition, source, level, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    fields: [identifier, title, object_type, object_subtype, analog_digital, related_work, wikidata, related_person, related_org, related_event, creator, language, date, extent, pages, dimensions, description, contents, subject, rights_holder, condition, source, level, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
     required: [identifier, title, object_type, analog_digital]
     facets: [object_type, series, subseries, creator]

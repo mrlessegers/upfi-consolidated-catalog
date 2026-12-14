@@ -363,3 +363,45 @@ h1, h2, h3, .h1, .h2, .h3, .upfi-title { font-weight: 900 !important; letter-spa
 .upfi-step p { color: rgba(255,255,255,.78); font-size: 0.92rem; margin: 0; }
 .upfi-step a { color: $gold; }
 .upfi-techcredit { margin: 3.5rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid $rule; font-size: 0.82rem; color: $muted; }
+
+/* ---------- authority lookups (LC / Wikidata) ---------- */
+.upfi-auth-wrap { position: relative; }
+.upfi-auth-badge {
+  display: inline-block; margin-left: .4rem; padding: .05rem .4rem; vertical-align: 1px;
+  font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: $maroon; border: 1px solid rgba($maroon, .35); border-radius: 3px; background: #fff;
+}
+.upfi-auth-list {
+  position: absolute; z-index: 30; left: 0; right: 0; margin-top: 2px; max-height: 320px; overflow-y: auto;
+  background: #fff; border: 1px solid $ink; box-shadow: 0 12px 30px rgba(0,0,0,.14);
+}
+.upfi-auth-opt { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; padding: .5rem .75rem; cursor: pointer; border-bottom: 1px solid $rule; }
+.upfi-auth-opt:last-child { border-bottom: 0; }
+.upfi-auth-opt:hover, .upfi-auth-opt.active { background: $paper-2; }
+.upfi-auth-label { font-weight: 600; color: $ink; }
+.upfi-auth-code { grid-column: 2; grid-row: 1; font-size: .72rem; color: $muted; font-family: SFMono-Regular, Menlo, Consolas, monospace; align-self: center; }
+.upfi-auth-note { grid-column: 1 / -1; font-size: .78rem; color: $muted; }
+.upfi-auth-msg { padding: .6rem .75rem; font-size: .85rem; color: $muted; }
+.upfi-auth-linked { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
+.upfi-auth-linked:empty { display: none; }
+.upfi-auth-chip {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .5rem; font-size: .78rem;
+  color: $green; background: rgba($green, .07); border: 1px solid rgba($green, .3); border-radius: 999px; text-decoration: none;
+  span { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .68rem; color: $muted; }
+  &:hover { background: rgba($green, .14); color: $green; }
+}
+
+/* item page: LC links on pills, Wikidata id */
+.upfi-pill-group { display: inline-flex; align-items: stretch; white-space: nowrap; }
+.upfi-pill-group .upfi-pill { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; border-right: 0; }
+.upfi-pill-lc {
+  display: inline-flex; align-items: center; padding: 0 .45rem; font-size: .6rem; font-weight: 700; letter-spacing: .08em;
+  color: #fff !important; background: $maroon; border-radius: 0 2rem 2rem 0; text-decoration: none; margin: 0 .25rem .25rem 0;
+  &:hover { background: darken($maroon, 8%); color: #fff !important; }
+}
+.upfi-ext-id {
+  display: inline-flex; align-items: center; gap: .45rem; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem;
+  color: $ink; text-decoration: none; border: 1px solid $rule; padding: .1rem .55rem .1rem .1rem; border-radius: 4px;
+  span { font-family: $sans; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: #006699; color: #fff; padding: .15rem .4rem; border-radius: 3px; }
+  &:hover { border-color: $ink; color: $ink; }
+}

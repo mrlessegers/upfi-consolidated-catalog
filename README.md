@@ -67,6 +67,16 @@ the token box for it; nothing else changes.
 - Posters, stills, scripts, PR materials, objects and documents follow the FIAF Cataloguing and Documentation
   Commission's [film-related materials schemes](https://github.com/FIAF/film-related-materials) (“Good” level plus
   selected “Best practice” elements).
+- **Authority lookups.** In the add forms, fields marked LCSH / LCNAF / Wikidata search as you type:
+  - Subjects → Library of Congress Subject Headings (`id.loc.gov/authorities/subjects/suggest2`)
+  - Creator, Contributors → LC Name Authority File, any name; Thesis Adviser, Photographer, Related Person → LCNAF personal names
+  - Production Company / Publisher, Related Organisation, Printing House, Manufacturer → LCNAF corporate names
+  - Wikidata (film) → Wikidata items (`wbsearchentities`); the Q-number is stored in the `wikidata` column.
+
+  Picked LC headings are stored with their URIs in the `lc_authorities` column as `Label <uri>; Label <uri>`,
+  and the item page shows an LCSH / LCNAF link beside each matching name or subject. Local terms can still be
+  typed by hand. Existing imported records have no URIs yet; they gain them when re-catalogued through a form
+  or by filling `lc_authorities` in the CSV.
 
 ## Sources and import
 

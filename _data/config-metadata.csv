@@ -3,6 +3,7 @@ description,Description,,,Summary,true
 contents,Contents / Scope,,,Summary,true
 identifier,Accession Number,,,Identification,
 alternative,Alternative Titles,,,Identification,
+wikidata,Wikidata,,,Identification,
 source,Collection,true,,Identification,
 object_type,Object Type,true,,Identification,
 object_subtype,Object Sub-type,,,Identification,
@@ -14,7 +15,7 @@ subseries,Sub-series,true,,Identification,
 creator,Creator,true,,Creation & Credits,
 date,Date,,,Creation & Credits,
 pub_place,Place of Production / Origin,,,Creation & Credits,
-publisher,Production Company / Publisher,,,Creation & Credits,
+publisher,Production Company / Publisher,true,,Creation & Credits,
 release_type,Release Type,,,Creation & Credits,
 language,Language,,,Creation & Credits,
 contributor,Contributors,true,,Creation & Credits,true
@@ -73,3 +74,4 @@ curatorial_remarks,Curatorial Remarks,,,Custody & Access,true
 notes,Notes,,,Notes,true
 record_history,Record History,,,Notes,true
 title,Title,,,,
+lc_authorities,LC Authority Links,,,,
