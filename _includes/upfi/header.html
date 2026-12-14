@@ -42,8 +42,31 @@
             </form>
           </li>
           <li class="nav-item ms-lg-2"><a class="btn btn-sm upfi-btn-cataloger" href="{{ '/cataloger/' | relative_url }}">Catalogers</a></li>
+          <li class="nav-item ms-lg-2 my-2 my-lg-0">
+            <button type="button" class="upfi-theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+              <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+              <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+            </button>
+          </li>
         </ul>
       </div>
     </div>
   </nav>
 </header>
+
+<script>
+(function () {
+  var b = document.getElementById("themeToggle"), root = document.documentElement;
+  function label() {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    b.setAttribute("aria-label", "Switch to " + next + " mode"); b.title = "Switch to " + next + " mode";
+  }
+  label();
+  b.addEventListener("click", function () {
+    var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem("upfiTheme", t); } catch (e) {}
+    label();
+  });
+})();
+</script>
