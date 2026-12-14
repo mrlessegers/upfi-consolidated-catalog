@@ -79,25 +79,36 @@ function displayItem(record, prev_id, next_id, compound_object) {
         if (item === record) { itemImage = itemDisplay; }
     };
 
-    /* function to add item metadata */
-    function generateMetadata(item) {
-        var fields = '<dl>';
-        {% for f in fields %}{% if f.browse_link == "true" %}
-        if (item[{{ f.field | jsonify }}]) {
-            var topics = item[{{ f.field | jsonify }}].split(';');
-            var browseLinks = "";
-            for (var i = 0, len = topics.length; i < len; i++) {
-                if (topics[i] != "") {
-                    browseLinks += '<a class="btn btn-link" href="{{ '/browse.html' | relative_url }}#' + encodeURIComponent(topics[i].trim()) + '">' + topics[i].trim() + '</a> ';
-                }
-            }
-            fields += '<dt class="field">{{ f.display_name }}:</dt> <dd class="field-value">' + browseLinks + '</dd>';
+    /* function to add item metadata (UPFI: grouped sections, see group/wide in _data/config-metadata.csv) */
+    function upfiVal(item, field, browse, external) {
+        var v = item[field];
+        if (browse) {
+            return v.split(';').filter(function (t) { return t.trim() != ""; }).map(function (t) {
+                return '<a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?q=' + encodeURIComponent(t.trim()) + '">' + t.trim() + '</a>';
+            }).join(' ');
         }
-        {%- else -%}
-        if (item[{{ f.field | jsonify }}]) { fields += '<dt class="field">{{ f.display_name }}:</dt> <dd class="field-value">{% if f.external_link == "true" %}<a href="' + item[{{ f.field | jsonify }}] + '" target="_blank" rel="noopener">' + item[{{ f.field | jsonify }}] + '</a>{% else %}' + item[{{ f.field | jsonify }}] + '{% endif %}</dd>'; }
-        {% endif %}{% endfor %}
-        fields += '</dl>';
-        return fields;
+        if (external) { return '<a href="' + v + '" target="_blank" rel="noopener">' + v + '</a>'; }
+        return v;
+    }
+    function generateMetadata(item, part) {
+        var out = "", sec;
+        {%- assign mgroups = "Summary;Identification;Creation & Credits;Subjects & Relations;Physical & Technical;Custody & Access;Notes" | split: ';' -%}
+        {%- for g in mgroups %}
+        {%- assign gfields = fields | where: 'group', g %}
+        sec = "";
+        {%- for f in gfields %}
+        if (item[{{ f.field | jsonify }}]) { sec += '<div class="upfi-mf{% if f.wide == "true" or g == "Summary" %} upfi-mf-wide{% endif %}"><dt>{{ f.display_name }}</dt><dd>' + upfiVal(item, {{ f.field | jsonify }}, {% if f.browse_link == "true" %}true{% else %}false{% endif %}, {% if f.external_link == "true" %}true{% else %}false{% endif %}) + '</dd></div>'; }
+        {%- endfor %}
+        {%- if g == "Summary" %}
+        if (part == "summary") { return sec ? '<dl class="upfi-summary">' + sec + '</dl>' : ""; }
+        {%- elsif g == "Notes" %}
+        if (sec) { out += '<details class="upfi-mgroup upfi-mgroup-notes"><summary>{{ g }}</summary><dl>' + sec + '</dl></details>'; }
+        {%- else %}
+        if (sec) { out += '<section class="upfi-mgroup"><h2>{{ g }}</h2><dl>' + sec + '</dl></section>'; }
+        {%- endif %}
+        {%- endfor %}
+        if (part == "summary") { return ""; }
+        return out;
     };
 
     /* function to add download, timeline, and map links */
@@ -395,6 +406,7 @@ function displayItem(record, prev_id, next_id, compound_object) {
     
     /* add item metadata */
     document.getElementById("item-metadata").innerHTML = generateMetadata(record);
+    var upfiSum = document.getElementById("item-summary"); if (upfiSum) { upfiSum.innerHTML = generateMetadata(record, "summary"); }
 
     {% if site.data.theme.browse-buttons == true %}
     /* add prev+next nav */

@@ -212,7 +212,7 @@ a:hover { color: $maroon-2; }
 .upfi-item-meta dd { margin: 0.2rem 0 0; padding-bottom: 0.85rem; border-bottom: 1px solid $rule; font-size: 0.95rem; }
 .upfi-item-meta dd a { color: $maroon; }
 .upfi-item-meta .btn { font-size: 0.82rem; }
-@media (min-width: 992px) { .upfi-item-media-wrap { position: sticky; top: 1.5rem; } }
+
 .upfi-item-actions .btn { border-radius: 2rem; padding: 0.6rem 1.5rem; }
 
 /* ---------- panels and forms ---------- */
@@ -265,3 +265,29 @@ body {
 .upfi-about-band .upfi-callout { border-top-color: $gold; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
 .upfi-about-band .upfi-callout .upfi-kicker-dark { color: $maroon; }
 .upfi-card, .upfi-panel, .upfi-fieldset, .upfi-addcard, .upfi-empty { background: #fffdf8; }
+
+/* ---------- grouped item metadata ---------- */
+.upfi-item-meta dl, .upfi-summary { border-top: 0; margin: 0; }
+.upfi-item-meta dt, .upfi-summary dt { padding-top: 0; }
+.upfi-item-meta dd, .upfi-summary dd { border-bottom: 0; padding-bottom: 0; }
+.upfi-mgroup { background: #fffdf8; box-shadow: 0 1px 0 $rule; border-top: 3px solid $ink; padding: 1rem 1.25rem 1.1rem; margin-bottom: 1rem; }
+.upfi-mgroup h2, .upfi-mgroup summary { font-family: $serif; font-size: 1.15rem; margin: 0 0 0.75rem; }
+.upfi-mgroup summary { cursor: pointer; margin: 0; list-style: none; display: flex; justify-content: space-between; }
+.upfi-mgroup summary::-webkit-details-marker { display: none; }
+.upfi-mgroup summary::after { content: "+"; color: $muted; font-family: $sans; }
+.upfi-mgroup[open] summary { margin-bottom: 0.75rem; }
+.upfi-mgroup[open] summary::after { content: "\2013"; }
+.upfi-mgroup-notes { border-top-color: $rule; }
+.upfi-mgroup dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.25rem; }
+.upfi-mf { min-width: 0; }
+.upfi-mf-wide { grid-column: 1 / -1; }
+.upfi-mgroup dt { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.14em; color: $muted; font-weight: 600; margin-bottom: 0.15rem; }
+.upfi-mgroup dd { margin: 0; font-size: 0.9rem; line-height: 1.45; overflow-wrap: anywhere; }
+.upfi-pill { display: inline-block; font-size: 0.78rem; line-height: 1.3; padding: 0.18rem 0.6rem; margin: 0 0.2rem 0.25rem 0; border: 1px solid $rule; border-radius: 2rem; background: #fff; color: $ink !important; text-decoration: none; }
+.upfi-pill:hover { border-color: $maroon; color: $maroon !important; }
+.upfi-summary { margin-top: 0.5rem; }
+.upfi-summary .upfi-mf + .upfi-mf { margin-top: 1.2rem; }
+.upfi-summary dt { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: $maroon; font-weight: 600; margin-bottom: 0.4rem; }
+.upfi-summary dd { font-family: $serif; font-size: 1.08rem; line-height: 1.65; margin: 0; }
+.upfi-summary dd p { margin-bottom: 0.6rem; }
+@media (max-width: 576px) { .upfi-mgroup dl { grid-template-columns: 1fr; } }
