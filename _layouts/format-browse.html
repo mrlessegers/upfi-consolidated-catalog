@@ -23,8 +23,8 @@ layout: default
         <p class="lead mb-0 upfi-blurb">{% if mod %}{{ mod.blurb }}{% else %}{{ page.blurb }}{% endif %}</p>
         <div class="upfi-head-stats">{{ recs.size }} record{% unless recs.size == 1 %}s{% endunless %}{% capture rng %}{% include upfi/date-range.html dates=recdates %}{% endcapture %}{% if rng != "" %} <span>·</span> {{ rng }}{% endif %}</div>
       </div>
-      {% if mod %}{% if mod.group == 'av' %}{% assign form_slug = 'av' %}{% else %}{% assign form_slug = mod.key %}{% endif %}
-      <a class="btn btn-outline-light btn-sm upfi-cataloger-only d-none" href="{{ '/cataloger/add-' | append: form_slug | append: '.html' | relative_url }}{% if mod.group == 'av' %}?carrier={{ mod.key }}{% endif %}">+ Add {{ mod.label }} record</a>
+      {% if mod %}{% if mod.form %}{% assign form_slug = mod.form %}{% elsif mod.group == 'av' %}{% assign form_slug = 'av' %}{% else %}{% assign form_slug = mod.key %}{% endif %}
+      <a class="btn btn-outline-light btn-sm upfi-cataloger-only d-none" href="{{ '/cataloger/add-' | append: form_slug | append: '.html' | relative_url }}{% if mod.group == 'av' and mod.form == nil %}?carrier={{ mod.key }}{% endif %}">+ Add {{ mod.label }} record</a>
       {% endif %}
     </div>
   </div>

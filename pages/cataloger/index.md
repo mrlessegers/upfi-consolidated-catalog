@@ -40,7 +40,7 @@ sitemap: false
 
   <h2 class="upfi-section-title">Add a record</h2>
   <div class="row g-3 mb-4">
-    {%- assign forms = "av|Add AV Material|Digital, U-Matic, VHS, Betamax;poster|Add Posters|Release, event and festival posters;still|Add Stills|Production, publicity and on-set photographs;script|Add Script|Screenplays, treatments, dialogue lists;prmaterial|Add Public Relations Materials|Brochures, flyers, programmes, press kits;object|Add Objects|Equipment, costumes, props, memorabilia;document|Add Documents|Correspondence and institutional records" | split: ';' -%}
+    {%- assign forms = "av|Add AV Material|Digital, U-Matic, VHS, Betamax;optical|Add Optical Media|CDs, VCDs, DVDs, Blu-ray, LaserDiscs;openreel|Add Open Reel (Audio)|Quarter-inch and wider audiotape;cassette|Add Cassette Tape|Audio cassettes and microcassettes;poster|Add Posters|Release, event and festival posters;still|Add Stills|Production, publicity and on-set photographs;script|Add Script|Screenplays, treatments, dialogue lists;prmaterial|Add Public Relations Materials|Brochures, flyers, programmes, press kits;object|Add Objects|Equipment, costumes, props, memorabilia;document|Add Documents|Correspondence and institutional records" | split: ';' -%}
     {%- for f in forms -%}{%- assign p = f | split: '|' -%}
     <div class="col-sm-6 col-lg-3">
       <a class="upfi-addcard" href="{{ '/cataloger/add-' | append: p[0] | append: '.html' | relative_url }}">

@@ -57,6 +57,9 @@ av_fields: &av_fields
   - notes
   - internal_note
 
+
+audio_facets: &audio_facets [source, genre, form, language, sound_channels]
+
 av_facets: &av_facets [source, genre, form, language, color, sound]
 
 modules:
@@ -107,6 +110,45 @@ modules:
     fields: *av_fields
     required: [identifier, title, date]
     facets: *av_facets
+
+  - key: optical
+    label: Optical Media
+    group: av
+    prefix: od
+    form: optical
+    carrier: Optical disc
+    analog_digital: Digital
+    icon: icon-video
+    blurb: Compact discs, video CDs, DVDs, Blu-ray discs and LaserDiscs, both commercially pressed and recordable, holding films, sound recordings and data.
+    fields: [identifier, title, alternative, wikidata, disc_type, disc_recording, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, region_code, broadcast_standard, aspect_ratio, color, sound, sound_channels, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [identifier, title, disc_type, date]
+    facets: [disc_type, source, genre, form, language]
+
+  - key: openreel
+    label: Open Reel (Audio)
+    group: av
+    prefix: or
+    form: openreel
+    carrier: Open reel audiotape
+    analog_digital: Analog
+    icon: icon-audio
+    blurb: Quarter-inch and wider open reel audiotapes, such as soundtracks, interviews, lectures, radio programmes and location sound.
+    fields: [identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, reel_size, tape_width, tape_speed, track_config, sound_channels, noise_reduction, base, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [identifier, title, date]
+    facets: *audio_facets
+
+  - key: cassette
+    label: Cassette Tape
+    group: av
+    prefix: ct
+    form: cassette
+    carrier: Audio cassette
+    analog_digital: Analog
+    icon: icon-audio
+    blurb: Compact audio cassettes and microcassettes, such as recorded interviews, lectures, oral histories, music and sound for films.
+    fields: [identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, cassette_type, tape_speed, track_config, sound_channels, noise_reduction, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [identifier, title, date]
+    facets: *audio_facets
 
   - key: poster
     label: Posters

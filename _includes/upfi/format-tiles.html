@@ -1,5 +1,5 @@
 {%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
-{%- assign groups = "av|Audiovisual materials|Moving images on videotape and digital files~frm|Film-related materials|Posters, stills, scripts, promotional materials, objects and records" | split: '~' -%}
+{%- assign groups = "av|Audiovisual materials|Moving images and sound on tape, disc and digital files~frm|Film-related materials|Posters, stills, scripts, promotional materials, objects and records" | split: '~' -%}
 {%- for g in groups -%}{%- assign gp = g | split: '|' -%}
 <div class="upfi-section-head">
   <h2 class="upfi-section-title">{{ gp[1] }}</h2>
@@ -12,7 +12,7 @@
   {%- assign withimg = recs | where_exp: 'r', "r.format contains 'image'" | first -%}
   {%- assign dates = recs | map: 'date' -%}
   {%- capture rng -%}{% include upfi/date-range.html dates=dates %}{%- endcapture -%}
-  <div class="col-sm-6 col-lg-{% if gp[0] == 'av' %}3{% else %}4{% endif %}">
+  <div class="col-sm-6 col-lg-{% if gp[0] == 'av' and forloop.index <= 4 %}3{% else %}4{% endif %}">
     <a class="upfi-tile{% unless withimg %} upfi-tile-empty{% endunless %}" href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">
       <div class="upfi-tile-img">{% if withimg %}<img loading="lazy" src="{% if withimg.filename contains '/' %}{{ withimg.filename }}{% else %}{{ withimg.filename | prepend: '/objects/' | relative_url }}{% endif %}" alt="">{% else %}<div class="upfi-ph"></div>{% endif %}</div>
       <div class="upfi-tile-overlay">
