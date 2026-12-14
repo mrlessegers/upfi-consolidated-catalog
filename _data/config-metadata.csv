@@ -1,78 +1,87 @@
-field,display_name,browse_link,external_link,group,wide
-description,Description,,,Summary,true
-contents,Contents / Scope,,,Summary,true
-identifier,Accession Number,,,Identification,
-alternative,Alternative Titles,,,Identification,
-wikidata,Wikidata,,,Identification,
-source,Collection,true,,Identification,
-object_type,Object Type,true,,Identification,
-object_subtype,Object Sub-type,,,Identification,
-analog_digital,Form (Analog/Digital),,,Identification,
-carrier,Carrier,true,,Identification,
-level,Level of Description,,,Identification,
-series,Series,true,,Identification,
-subseries,Sub-series,true,,Identification,
-creator,Creator,true,,Creation & Credits,
-date,Date,,,Creation & Credits,
-pub_place,Place of Production / Origin,,,Creation & Credits,
-publisher,Production Company / Publisher,true,,Creation & Credits,
-release_type,Release Type,,,Creation & Credits,
-language,Language,,,Creation & Credits,
-contributor,Contributors,true,,Creation & Credits,true
-adviser,Thesis Adviser,true,,Creation & Credits,
-photographer,Photographer,true,,Creation & Credits,
-manufacturer,Manufacturer,true,,Creation & Credits,
-constituents,Constituents,,,Creation & Credits,true
-cast,Cast,,,Creation & Credits,true
-crew,Credits / Crew,,,Creation & Credits,true
-participants,Participants / Performers,,,Creation & Credits,true
-subject,Subjects,true,,Subjects & Relations,true
-lcsh_subject,LC Subject Headings,true,,Subjects & Relations,true
-genre,Genre,true,,Subjects & Relations,
-form,Form,true,,Subjects & Relations,
-location,Location Depicted,true,,Subjects & Relations,
-related_work,Related Work,true,,Subjects & Relations,true
-related_person,Related Person,true,,Subjects & Relations,
-related_org,Related Organisation,true,,Subjects & Relations,
-related_event,Related Event,true,,Subjects & Relations,true
-original_work,Original Work,,,Subjects & Relations,
-run_time,Duration,,,Physical & Technical,
-other_medium,Other Formats Held,,,Physical & Technical,
-broadcast_standard,Broadcast Standard,,,Physical & Technical,
-color,Colour,,,Physical & Technical,
-sound,Sound,,,Physical & Technical,
-sound_channels,Sound Channels,,,Physical & Technical,
-aspect_ratio,Aspect Ratio,,,Physical & Technical,
-generation,Generation,,,Physical & Technical,
-sequence,Part / Sequence,,,Physical & Technical,
-material_type,Material Type,,,Physical & Technical,
-base,Base,,,Physical & Technical,
-dimensions,Dimensions,,,Physical & Technical,true
-extent,Extent,,,Physical & Technical,true
-pages,Pages,,,Physical & Technical,
-copies,Copies,,,Physical & Technical,
-pieces,Pieces,,,Physical & Technical,
-printing_process,Printing Process,,,Physical & Technical,
-printing_house,Printing House,,,Physical & Technical,
-industry_size,Industry Size,,,Physical & Technical,
-distribution_number,Distribution Number,,,Physical & Technical,
-stills_code,Stills Code,,,Physical & Technical,
-version,Version / Draft,,,Physical & Technical,
-usage,Usage,,,Physical & Technical,
-product_number,Product / Model Number,,,Physical & Technical,
-digital_file,Digital File,,,Physical & Technical,
-file_specs,Digital Specifications,,,Physical & Technical,true
-shelf_location,Shelf Location,,,Custody & Access,
-access,Access Conditions,,,Custody & Access,true
-rights,Rights,,,Custody & Access,
-rightsstatement,Rights Statement,,true,Custody & Access,true
-rights_holder,Rights Holder,,,Custody & Access,
-provenance,Provenance,,,Custody & Access,true
-owner,Owner / Depositor,,,Custody & Access,
-condition,Physical Condition,,,Custody & Access,true
-conservation,Conservation / Treatment,,,Custody & Access,true
-curatorial_remarks,Curatorial Remarks,,,Custody & Access,true
-notes,Notes,,,Notes,true
-record_history,Record History,,,Notes,true
-title,Title,,,,
-lc_authorities,LC Authority Links,,,,
+field,display_name,browse_link,external_link,group,wide,level
+description,Description,,,Summary,true,
+contents,Contents / Scope,,,Summary,true,
+identifier,Accession Number,,,Identification,,Item
+work_id,Work Key,,,Identification,,
+alternative,Alternative Titles,,,Identification,,Work
+wikidata,Wikidata,,,Identification,,Work
+source,Collection,true,,Identification,,Item
+object_type,Object Type,true,,Identification,,
+object_subtype,Object Sub-type,,,Identification,,
+analog_digital,Form (Analog/Digital),,,Identification,,Item
+carrier,Carrier,true,,Identification,,Item
+level,Level of Description,,,Identification,,
+series,Series,true,,Identification,,
+subseries,Sub-series,true,,Identification,,
+creator,Creator,true,,Creation & Credits,,Work
+credits,Credits,,,Creation & Credits,true,Work
+date,Date,,,Creation & Credits,,Work
+date_type,Date Type,,,Creation & Credits,,Work
+date_precision,Date Precision,,,Creation & Credits,,Work
+pub_place,Place of Production,,,Creation & Credits,,Work
+country,Country of Reference,true,,Creation & Credits,,Work
+publisher,Production Company / Publisher,true,,Creation & Credits,,Work
+release_type,Release Type,,,Creation & Credits,,Manifestation
+language,Language,,,Creation & Credits,,Work
+language_usage,Language Usage,,,Creation & Credits,true,Work
+contributor,Contributors,true,,Creation & Credits,true,Work
+adviser,Thesis Adviser,true,,Creation & Credits,,
+photographer,Photographer,true,,Creation & Credits,,
+manufacturer,Manufacturer,true,,Creation & Credits,,
+constituents,Constituents,,,Creation & Credits,true,
+cast,Cast,,,Creation & Credits,true,
+crew,Credits / Crew,,,Creation & Credits,true,
+participants,Participants / Performers,,,Creation & Credits,true,
+subject,Subjects,true,,Subjects & Relations,true,Work
+lcsh_subject,LC Subject Headings,true,,Subjects & Relations,true,Work
+genre,Genre,true,,Subjects & Relations,,Work
+form,Form,true,,Subjects & Relations,,Work
+location,Location Depicted,true,,Subjects & Relations,,Work
+related_work,Related Work,true,,Subjects & Relations,true,Work
+related_person,Related Person,true,,Subjects & Relations,,Work
+related_org,Related Organisation,true,,Subjects & Relations,,Work
+related_event,Related Event,true,,Subjects & Relations,true,Work
+original_work,Original Work,,,Subjects & Relations,,Work
+run_time,Duration,,,Physical & Technical,,Manifestation
+other_medium,Other Formats Held,,,Physical & Technical,,Item
+broadcast_standard,Broadcast Standard,,,Physical & Technical,,Manifestation
+color,Colour,,,Physical & Technical,,Manifestation
+sound,Sound,,,Physical & Technical,,Manifestation
+sound_channels,Sound Channels,,,Physical & Technical,,Manifestation
+aspect_ratio,Aspect Ratio,,,Physical & Technical,,Manifestation
+generation,Generation,,,Physical & Technical,,
+element_type,Element Type,,,Physical & Technical,,Item
+item_status,Item Status,,,Custody & Access,,Item
+sequence,Part / Sequence,,,Physical & Technical,,Item
+material_type,Material Type,,,Physical & Technical,,
+base,Base,,,Physical & Technical,,
+dimensions,Dimensions,,,Physical & Technical,true,
+extent,Extent,,,Physical & Technical,true,
+pages,Pages,,,Physical & Technical,,
+copies,Copies,,,Physical & Technical,,
+pieces,Pieces,,,Physical & Technical,,
+printing_process,Printing Process,,,Physical & Technical,,
+printing_house,Printing House,,,Physical & Technical,,
+industry_size,Industry Size,,,Physical & Technical,,
+distribution_number,Distribution Number,,,Physical & Technical,,
+stills_code,Stills Code,,,Physical & Technical,,
+version,Version / Draft,,,Physical & Technical,,
+usage,Usage,,,Physical & Technical,,
+product_number,Product / Model Number,,,Physical & Technical,,
+digital_file,Digital File,,,Physical & Technical,,Item
+file_specs,Digital Specifications,,,Physical & Technical,true,Item
+shelf_location,Shelf Location,,,Custody & Access,,Item
+access,Access Conditions,,,Custody & Access,true,Item
+rights,Rights,,,Custody & Access,,Item
+rightsstatement,Rights Statement,,true,Custody & Access,true,Item
+rights_holder,Rights Holder,,,Custody & Access,,Item
+provenance,Provenance,,,Custody & Access,true,Item
+owner,Owner / Depositor,,,Custody & Access,,Item
+condition,Physical Condition,,,Custody & Access,true,Item
+conservation,Conservation / Treatment,,,Custody & Access,true,Item
+curatorial_remarks,Curatorial Remarks,,,Custody & Access,true,
+notes,Notes,,,Notes,true,Notes
+record_history,Record History,,,Notes,true,Notes
+title,Title,,,,,
+lc_authorities,LC Authority Links,,,,,
+module,Module,,,,,

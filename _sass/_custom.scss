@@ -584,3 +584,26 @@ html[data-theme="dark"] {
   .upfi-navsearch:focus-within input { width: 8rem; }
   .upfi-brand-sub { letter-spacing: .14em; }
 }
+
+/* FIAF levels, credits and FIAFcore term badges */
+.upfi-level h2 { display: flex; align-items: baseline; gap: .6rem; }
+.upfi-level-tag { font-family: $sans; font-size: .58rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--upfi-muted); border: 1px solid var(--upfi-rule); padding: .05rem .4rem; }
+.upfi-level-note { font-size: .8rem; color: var(--upfi-muted); margin: -.35rem 0 .8rem; }
+.upfi-pill-fiaf, .upfi-pill-lc-fiaf { display: inline-block; font-size: .56rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .05rem .3rem; margin-left: .35rem; border-radius: 2px;
+  background: #2f5d50; color: #fff !important; text-decoration: none !important; vertical-align: .12em; }
+.upfi-pill-group .upfi-pill-lc-fiaf { margin-left: 0; vertical-align: baseline; padding: .18rem .4rem; border-radius: 0 1rem 1rem 0; }
+.upfi-mgroup dl.upfi-credits { margin: .2rem 0 0; display: grid; grid-template-columns: 1fr; gap: .35rem; }
+.upfi-mgroup .upfi-credits > div { display: grid; grid-template-columns: 10.5rem 1fr; gap: .75rem; padding-bottom: .35rem; border-bottom: 1px dotted var(--upfi-rule); }
+.upfi-mgroup .upfi-credits dt { font-size: .66rem; letter-spacing: .1em; padding-top: .2rem; margin: 0; }
+.upfi-mgroup .upfi-credits dd { margin: 0; overflow-wrap: normal; }
+.upfi-credits dd a { color: var(--upfi-fg); text-decoration: none; border-bottom: 1px solid var(--upfi-rule); }
+.upfi-pill-static { cursor: default; }
+.upfi-copies ul { list-style: none; padding: 0; margin: 0; }
+.upfi-copies li { padding: .45rem 0; border-top: 1px solid var(--upfi-rule); }
+.upfi-copies li span { color: var(--upfi-muted); font-size: .82rem; margin-left: .4rem; }
+.upfi-credit-sep { color: var(--upfi-muted); }
+.upfi-credits-edit { border: 1px solid var(--upfi-rule); padding: .6rem; background: var(--upfi-bg-2); }
+.upfi-cr-row { display: grid; grid-template-columns: 1.4fr 1fr 3.2rem 2rem; gap: .4rem; align-items: center; margin-bottom: .4rem; }
+.upfi-cr-row .cr-tag { font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--upfi-muted); text-align: center; }
+.upfi-cr-row .cr-tag.is-fiaf { background: #2f5d50; color: #fff; padding: .1rem .2rem; border-radius: 2px; }
+.upfi-cr-row .cr-del { color: var(--upfi-muted); text-decoration: none; }

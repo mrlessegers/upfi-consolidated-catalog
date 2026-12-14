@@ -16,16 +16,16 @@ adviser,Thesis Adviser,text,,"Search names already in the catalog, or the Librar
 photographer,Photographer,text,,"Search names already in the catalog, or the Library of Congress personal names.",person
 constituents,Constituents,text,,People depicted on the object or names printed on it. Separate with semicolons.,
 manufacturer,Manufacturer / Maker,text,,"Search organisations already in the catalog, or the Library of Congress corporate names.",corporate
-date,Date,text,,"YYYY-MM-DD, YYYY-MM, YYYY or a decade such as 1980s.",
-pub_place,Place of Production / Country of Origin,text,,"e.g. Quezon City, Philippines",
+date,Date,text,,"YYYY-MM-DD, YYYY-MM, YYYY or a decade such as 1980s. Say what the date is in Date type.",
+pub_place,Place of Production,text,,"City or locality, e.g. Manila or Quezon City. The country goes in Country of Reference.",
 publisher,Production Company / Publisher / Broadcaster,text,,"Search organisations already in the catalog, or the Library of Congress corporate names.",corporate
-language,Language(s),text,,e.g. English; Filipino. Use No dialogue for films without speech.,
+language,Language(s),text,,"Languages heard or shown, e.g. Filipino; English. How each is used goes in Language usage.",
 description,Description / Summary,textarea,,Free-text description of content.,
 contents,Contents / Scope,textarea,,"Segments with time codes, headings, or what the file contains.",
 subject,Subjects (local terms),text,,"Local subject terms used across the UPFI catalog. Search the terms already in use, or add a new one.",local
 lcsh_subject,LC Subject Headings,text,,"Library of Congress Subject Headings, built heading -- subdivision -- subdivision and stored as LC writes them.",lcsh
-genre,Genre,text,,e.g. Narrative; Documentary; Animation; Experimental,
-form,Form,text,,e.g. Short films; Event coverage; Unedited footage,
+genre,Genre,text,,"FIAF genre terms where one fits (Experimental film, Animation film, Drama film…); local terms such as Narrative or Documentary otherwise.",
+form,Form,text,,"FIAF form terms where one fits (Short film, Feature film, Outtake…); local terms such as Student film or Event coverage otherwise.",
 location,Location(s) Depicted,text,,"Places shown, e.g. Manila (Philippines). Separate with semicolons.",
 related_work,Related Film / Cinematographic Work,text,,Film(s) this item relates to. Separate with semicolons.,
 wikidata,Wikidata (film),text,,"Search Wikidata by film title. Results show country, director and year; the Q-number is stored.",wikidata
@@ -34,7 +34,7 @@ related_org,Related Corporate Body / Organisation,text,,"Search organisations al
 related_event,Related Event,text,,e.g. Manila International Film Festival (1982),
 original_work,Original Work,text,,"Work this item is based on, e.g. a novel, painting or photograph, with technique if known.",
 carrier,Carrier,select,Digital file;U-matic;VHS;S-VHS;Betamax;Betacam;Video8/Hi8;MiniDV;DVD;Other,,
-run_time,Duration,text,,HH:MM:SS (FIAF 2.3.5.3).,
+run_time,Duration,text,,"HH:MM:SS, e.g. 00:18:36.",
 other_medium,Other Formats Held,text,,e.g. Digital video (access copy),
 broadcast_standard,Broadcast Standard,select,NTSC;PAL;SECAM;Not applicable;Unknown,,
 color,Colour,select,Color;Black and white;Color + black & white;Tinted/toned;Unknown,,
@@ -75,3 +75,11 @@ rights,Rights,select,In Copyright;In Copyright - Educational Use Permitted;In Co
 rightsstatement,Rights Statement URI,url,,e.g. http://rightsstatements.org/vocab/CNE/1.0/,
 notes,Notes,textarea,,"Public notes, e.g. Title devised by cataloger.",
 internal_note,Staff Note,textarea,,"Not shown on item pages. It is still saved in the catalog data file, so leave out anything confidential.",
+work_id,Work Key,text,,"Records that are copies or parts of the same film or event share one key, e.g. w-um00006. Leave blank for a single copy.",
+credits,Credits (Name and FIAF Activity),credits,,One row per person or body and role. Roles come from the FIAFcore Activity list; Crew is used when the role is not known.,
+date_type,Date Type,select,Production;Release;Broadcast;Recording;Copyright;Publication,What event the date refers to (FIAF Manual: Date Type).,
+date_precision,Date Precision,select,Exact;Approximate,"Mark Approximate for decades, circa dates or estimates.",
+country,Country of Reference,text,,"The country of production (FIAFcore country list), e.g. Philippines.",
+language_usage,Language Usage,text,,"Language | usage pairs, e.g. Filipino | Dialogue; English | Subtitles. Use No dialogue on its own for films without speech.",
+element_type,Element Type,select,Original video recording;Video master;Video access copy;Home video release;Original digital recording;Digital master;Digital mezzanine;Digital access copy,Why this copy was made and its place in the workflow (FIAF Manual: Item Element Type).,
+item_status,Item Status,select,Preservation;Access;Master;Viewing;Accessioned;On loan;Status pending,The archive's current use or administrative status of this copy (FIAF Manual: Item Status).,

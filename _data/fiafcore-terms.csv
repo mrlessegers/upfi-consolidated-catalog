@@ -1,0 +1,100 @@
+field,term,uri
+form,Short film,https://dev.fiafcore.org/ShortFilm
+form,Outtake,https://dev.fiafcore.org/Outtake
+form,Feature film,https://dev.fiafcore.org/FeatureFilm
+form,Amateur film,https://dev.fiafcore.org/AmateurFilm
+form,Compilation film,https://dev.fiafcore.org/CompilationFilm
+form,Home movie,https://dev.fiafcore.org/HomeMovie
+form,Screen test,https://dev.fiafcore.org/ScreenTest
+form,Serial,https://dev.fiafcore.org/Serial
+form,Series,https://dev.fiafcore.org/Series
+form,Trailer,https://dev.fiafcore.org/Trailer
+form,Student film,
+form,Event coverage,
+form,Interviews,
+form,Video recordings,
+form,Unedited footage,
+form,Documentary films,
+form,Film festival programs,
+form,Lectures,
+form,Television programs,
+form,Television news,
+genre,Experimental film,https://dev.fiafcore.org/ExperimentalFilm
+genre,Animation film,https://dev.fiafcore.org/AnimationFilm
+genre,Musical film,https://dev.fiafcore.org/MusicalFilm
+genre,Religious film,https://dev.fiafcore.org/ReligiousFilm
+genre,Ballet film,https://dev.fiafcore.org/BalletFilm
+genre,Drama film,https://dev.fiafcore.org/DramaFilm
+genre,Comedy film,https://dev.fiafcore.org/ComedyFilm
+genre,Educational film,https://dev.fiafcore.org/EducationalFilm
+genre,Ethnographic film,https://dev.fiafcore.org/EthnographicFilm
+genre,Historical film,https://dev.fiafcore.org/HistoricalFilm
+genre,Horror film,https://dev.fiafcore.org/HorrorFilm
+genre,Music film,https://dev.fiafcore.org/MusicFilm
+genre,Dance film,https://dev.fiafcore.org/DanceFilm
+genre,Biographical film,https://dev.fiafcore.org/BiographicalFilm
+genre,Propaganda film,https://dev.fiafcore.org/PropagandaFilm
+genre,Travel film,https://dev.fiafcore.org/TravelFilm
+genre,Narrative,
+genre,Documentary,
+element_type,Original video recording,
+element_type,Video master,
+element_type,Video access copy,
+element_type,Home video release,
+element_type,Original digital recording,
+element_type,Digital master,
+element_type,Digital mezzanine,
+element_type,Digital access copy,
+element_type,Original negative,https://dev.fiafcore.org/OriginalNegative
+element_type,Duplicate negative,https://dev.fiafcore.org/DuplicateNegative
+element_type,Duplicate positive,https://dev.fiafcore.org/DuplicatePositive
+element_type,Release print,https://dev.fiafcore.org/ReleasePrint
+item_status,Preservation,https://dev.fiafcore.org/Preservation
+item_status,Access,https://dev.fiafcore.org/Access
+item_status,Master,
+item_status,Viewing,
+item_status,Accessioned,
+item_status,On loan,
+item_status,Status pending,
+color,Color,https://dev.fiafcore.org/Colour
+color,Black and white,https://dev.fiafcore.org/BlackAndWhite
+color,Tinted/toned,https://dev.fiafcore.org/Tinted
+sound,Sound,https://dev.fiafcore.org/Sound
+sound,Silent,https://dev.fiafcore.org/Silent
+sound,Mute,https://dev.fiafcore.org/Mute
+broadcast_standard,NTSC,https://dev.fiafcore.org/NTSC
+broadcast_standard,PAL,https://dev.fiafcore.org/PAL
+broadcast_standard,SECAM,https://dev.fiafcore.org/SECAM
+country,Philippines,https://dev.fiafcore.org/Philippines
+country,Germany,https://dev.fiafcore.org/Germany
+country,France,https://dev.fiafcore.org/France
+country,Sweden,https://dev.fiafcore.org/Sweden
+country,Japan,https://dev.fiafcore.org/Japan
+country,United States,https://dev.fiafcore.org/UnitedStatesOfAmerica
+language_usage,Dialogue,https://dev.fiafcore.org/Dialogue
+language_usage,No dialogue,https://dev.fiafcore.org/NoDialogue
+language_usage,Spoken,https://dev.fiafcore.org/SpokenLanguage
+language_usage,Sung,https://dev.fiafcore.org/SungLanguage
+language_usage,Signed,https://dev.fiafcore.org/SignedLanguage
+language_usage,Written,https://dev.fiafcore.org/WrittenLanguage
+language_usage,Subtitles,https://dev.fiafcore.org/Subtitles
+language_usage,Intertitles,https://dev.fiafcore.org/Intertitles
+language_usage,Captions,https://dev.fiafcore.org/Captions
+language_usage,Credits,https://dev.fiafcore.org/Credits
+language,English,https://dev.fiafcore.org/English
+language,Tagalog,https://dev.fiafcore.org/Tagalog
+language,Spanish,https://dev.fiafcore.org/Spanish
+language,German,https://dev.fiafcore.org/German
+language,French,https://dev.fiafcore.org/French
+language,Japanese,https://dev.fiafcore.org/Japanese
+language,Filipino,
+language,Serbo-Croatian,
+carrier,Digital file,
+carrier,U-matic,
+carrier,VHS,
+carrier,S-VHS,
+carrier,Betamax,
+carrier,Betacam,https://dev.fiafcore.org/BetacamSP
+carrier,DVD,https://dev.fiafcore.org/DVD
+carrier,MiniDV,
+carrier,Video8/Hi8,

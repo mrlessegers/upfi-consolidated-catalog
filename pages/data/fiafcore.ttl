@@ -1,0 +1,71 @@
+---
+permalink: /data/fiafcore.ttl
+layout: none
+sitemap: false
+---
+{%- assign av = "digital,umatic,vhs,betamax" | split: ',' -%}
+{%- assign items = site.data[site.metadata] | where_exp: 'i', 'i.objectid' -%}
+{%- assign terms = site.data.fiafcore-terms -%}
+{%- assign acts = site.data.fiafcore-activities -%}
+{%- capture base %}{{ site.url | default: "https://mrlessegers.github.io" }}{{ site.baseurl }}/fiafcore/{% endcapture -%}
+# UPFI Consolidated Catalog: audiovisual holdings as FIAFcore (https://dev.fiafcore.org)
+# Generated {{ site.time | date: "%Y-%m-%d" }} from _data/upfi-catalog.csv. One Work, Manifestation and Item per record;
+# records sharing a work_id share one Work. Terms without a FIAFcore concept use the upfi: namespace.
+@prefix fiaf: <https://dev.fiafcore.org/> .
+@prefix upfi: <{{ base }}> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+upfi:UPFI a fiaf:Organisation ; rdfs:label "UPFI Film Archives and Library" .
+{% for i in items %}{% if av contains i.module %}
+{%- assign wid = i.work_id | default: i.objectid -%}
+{%- assign f = nil -%}
+upfi:work-{{ wid }} a fiaf:Work ;
+    rdfs:label {{ i.title | jsonify }} ;
+    fiaf:hasTitle [ a fiaf:TitleProper ; fiaf:hasTitleValue {{ i.title | jsonify }} ] ;
+{%- if i.alternative %}{% assign alts = i.alternative | split: ';' %}{% for a in alts %}{% assign a2 = a | strip %}{% if a2 != "" %}
+    fiaf:hasTitle [ a fiaf:AlternativeTitle ; fiaf:hasTitleValue {{ a2 | jsonify }} ] ;{% endif %}{% endfor %}{% endif %}
+{%- if i.country %}{% assign t = terms | where: 'field', 'country' | where: 'term', i.country | first %}
+    fiaf:hasCountry {% if t.uri and t.uri != "" %}<{{ t.uri }}>{% else %}[ rdfs:label {{ i.country | jsonify }} ]{% endif %} ;{% endif %}
+{%- assign fg = i.form | append: ';' | split: ';' %}{% for x in fg %}{% assign x2 = x | strip %}{% if x2 != "" %}{% assign t = terms | where: 'field', 'form' | where: 'term', x2 | first %}
+    fiaf:hasForm {% if t.uri and t.uri != "" %}<{{ t.uri }}>{% else %}[ a fiaf:Form ; rdfs:label {{ x2 | jsonify }} ]{% endif %} ;{% endif %}{% endfor %}
+{%- assign fg = i.genre | append: ';' | split: ';' %}{% for x in fg %}{% assign x2 = x | strip %}{% if x2 != "" %}{% assign t = terms | where: 'field', 'genre' | where: 'term', x2 | first %}
+    fiaf:hasGenre {% if t.uri and t.uri != "" %}<{{ t.uri }}>{% else %}[ a fiaf:Genre ; rdfs:label {{ x2 | jsonify }} ]{% endif %} ;{% endif %}{% endfor %}
+{%- assign lu = i.language_usage | append: ';' | split: ';' %}{% for x in lu %}{% assign p = x | split: '|' %}{% assign l = p[0] | strip %}{% assign u = p[1] | strip %}{% if l != "" %}{% if u == nil or u == "" %}{% assign u = l %}{% assign l = "" %}{% endif %}{% assign tu = terms | where: 'field', 'language_usage' | where: 'term', u | first %}{% assign tl = terms | where: 'field', 'language' | where: 'term', l | first %}
+    fiaf:hasLanguageUsage [ a {% if tu.uri and tu.uri != "" %}<{{ tu.uri }}>{% else %}fiaf:LanguageUsage{% endif %}{% if l != "" %} ; fiaf:hasLanguage {% if tl.uri and tl.uri != "" %}<{{ tl.uri }}>{% else %}[ rdfs:label {{ l | jsonify }} ]{% endif %}{% endif %} ] ;{% endif %}{% endfor %}
+{%- if i.date %}
+    fiaf:hasEvent [ a fiaf:{% case i.date_type %}{% when "Release" %}ReleaseEvent{% when "Broadcast" %}BroadcastEvent{% when "Publication" %}PublicationEvent{% else %}ProductionEvent{% endcase %} ; fiaf:hasDate {{ i.date | jsonify }}{% if i.date_precision == "Approximate" %} ; rdfs:comment "approximate"{% endif %} ] ;{% endif %}
+{%- assign cr = i.credits | append: ';' | split: ';' %}{% for c in cr %}{% assign p = c | split: '|' %}{% assign n = p[0] | strip %}{% assign r = p[1] | strip | default: "Crew" %}{% if n != "" %}{% assign ta = acts | where: 'label', r | first %}
+    fiaf:hasActivity [ a {% if ta.uri and ta.uri != "" %}<{{ ta.uri }}>{% else %}fiaf:Activity ; rdfs:label {{ r | jsonify }}{% endif %} ; fiaf:hasAgent [ a fiaf:Agent ; rdfs:label {{ n | jsonify }} ] ] ;{% endif %}{% endfor %}
+    fiaf:hasManifestation upfi:manifestation-{{ i.objectid }} .
+
+upfi:manifestation-{{ i.objectid }} a fiaf:Manifestation ;
+    rdfs:label {{ i.title | jsonify }} ;
+{%- if i.color %}{% assign t = terms | where: 'field', 'color' | where: 'term', i.color | first %}{% if t.uri and t.uri != "" %}
+    fiaf:hasColourCharacteristic [ a <{{ t.uri }}> ] ;{% endif %}{% endif %}
+{%- if i.sound %}{% assign t = terms | where: 'field', 'sound' | where: 'term', i.sound | first %}{% if t.uri and t.uri != "" %}
+    fiaf:hasSoundCharacteristic [ a <{{ t.uri }}> ] ;{% endif %}{% endif %}
+{%- if i.run_time %}
+    fiaf:hasExtent [ a fiaf:Extent ; rdfs:label {{ i.run_time | jsonify }} ] ;{% endif %}
+    fiaf:hasItem upfi:item-{{ i.objectid }} .
+
+upfi:item-{{ i.objectid }} a fiaf:Item ;
+    rdfs:label {{ i.title | jsonify }} ;
+    rdfs:seeAlso <{{ site.url | default: "https://mrlessegers.github.io" }}{{ site.baseurl }}/item.html?id={{ i.objectid }}> ;
+    fiaf:hasIdentifier [ a fiaf:Identifier ; fiaf:hasIdentifierAuthority upfi:UPFI ; fiaf:hasIdentifierValue {{ i.identifier | default: i.objectid | jsonify }} ] ;
+    fiaf:hasHoldingInstitution upfi:UPFI ;
+{%- if i.carrier %}{% assign t = terms | where: 'field', 'carrier' | where: 'term', i.carrier | first %}
+    fiaf:hasFormat {% if t.uri and t.uri != "" %}<{{ t.uri }}>{% else %}upfi:format-{{ i.carrier | slugify }}{% endif %} ;{% endif %}
+{%- if i.broadcast_standard %}{% assign t = terms | where: 'field', 'broadcast_standard' | where: 'term', i.broadcast_standard | first %}{% if t.uri and t.uri != "" %}
+    fiaf:hasBroadcastStandard <{{ t.uri }}> ;{% endif %}{% endif %}
+{%- if i.element_type %}{% assign t = terms | where: 'field', 'element_type' | where: 'term', i.element_type | first %}
+    fiaf:isElement {% if t.uri and t.uri != "" %}<{{ t.uri }}>{% else %}[ a fiaf:Element ; rdfs:label {{ i.element_type | jsonify }} ]{% endif %} ;{% endif %}
+{%- if i.item_status %}{% assign t = terms | where: 'field', 'item_status' | where: 'term', i.item_status | first %}
+    fiaf:hasStatus {% if t.uri and t.uri != "" %}<{{ t.uri }}>{% else %}[ a fiaf:Status ; rdfs:label {{ i.item_status | jsonify }} ]{% endif %} ;{% endif %}
+    rdfs:comment "UPFI record {{ i.objectid }}" .
+
+{% endif %}{% endfor %}
+upfi:format-u-matic a fiaf:VideoFormat ; rdfs:label "U-matic" .
+upfi:format-vhs a fiaf:VideoFormat ; rdfs:label "VHS" .
+upfi:format-s-vhs a fiaf:VideoFormat ; rdfs:label "S-VHS" .
+upfi:format-betamax a fiaf:VideoFormat ; rdfs:label "Betamax" .
+upfi:format-digital-file a fiaf:DigitalFormat ; rdfs:label "Digital file" .

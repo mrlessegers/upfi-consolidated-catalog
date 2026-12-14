@@ -86,8 +86,40 @@ function displayItem(record, prev_id, next_id, compound_object) {
         while ((m = re.exec(item.lc_authorities || ""))) { out[m[1]] = m[2]; }
         return out;
     }
+    /* FIAFcore controlled terms (_data/fiafcore-terms.csv, _data/fiafcore-activities.csv) */
+    var UPFI_FIAF = { {%- assign ft = site.data.fiafcore-terms | where_exp: 'r', 'r.uri' -%}{%- for r in ft -%}{{ r.field | append: '|' | append: r.term | jsonify }}: {{ r.uri | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+    var UPFI_ACT = { {%- assign fa = site.data.fiafcore-activities | where_exp: 'r', 'r.uri' -%}{%- for r in fa -%}{{ r.label | jsonify }}: {{ r.uri | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} };
+    var UPFI_AV = { "digital": 1, "umatic": 1, "vhs": 1, "betamax": 1 };
+    function fiafBadge(uri, label) {
+        return '<a class="upfi-pill-fiaf" href="' + uri + '" target="_blank" rel="noopener" title="FIAFcore term: ' + uri + '">' + (label || "FIAF") + '</a>';
+    }
+    function upfiCredits(v) {
+        var order = [], by = {};
+        v.split(";").forEach(function (c) {
+            var p = c.split("|"), name = (p[0] || "").trim(), role = (p[1] || "Crew").trim();
+            if (!name) { return; }
+            if (!by[role]) { by[role] = []; order.push(role); }
+            by[role].push(name);
+        });
+        order.sort(function (a, b) { return (a == "Crew") - (b == "Crew") || (a == "Advisor") - (b == "Advisor"); });
+        return '<dl class="upfi-credits">' + order.map(function (r) {
+            return '<div><dt>' + r + (UPFI_ACT[r] ? fiafBadge(UPFI_ACT[r]) : '') + '</dt><dd>' + by[r].map(function (n) {
+                return '<a href="{{ '/browse.html' | relative_url }}?q=' + encodeURIComponent(n) + '">' + n + '</a>';
+            }).join('<span class="upfi-credit-sep"> · </span>') + '</dd></div>';
+        }).join("") + '</dl>';
+    }
     function upfiVal(item, field, browse, external) {
         var v = item[field];
+        if (field == "credits") { return upfiCredits(v); }
+        if (field == "language_usage") {
+            return v.split(";").map(function (u) {
+                var p = u.split("|"), lang = (p[0] || "").trim(), use = (p[1] || "").trim();
+                if (!use) { use = lang; lang = ""; }
+                var uu = UPFI_FIAF["language_usage|" + use];
+                return '<span class="upfi-pill upfi-pill-static">' + (lang ? lang + ' · ' : '') + use + '</span>' + (uu ? fiafBadge(uu) : '');
+            }).join(" ");
+        }
+        if (!browse && UPFI_FIAF[field + "|" + String(v).trim()]) { return v + ' ' + fiafBadge(UPFI_FIAF[field + "|" + String(v).trim()]); }
         if (field == "wikidata") {
             return v.split(';').map(function (q) { return q.trim(); }).filter(function (q) { return /^Q\d+$/.test(q); }).map(function (q) {
                 return '<a class="upfi-ext-id" href="https://www.wikidata.org/wiki/' + q + '" target="_blank" rel="noopener"><span>Wikidata</span>' + q + '</a>';
@@ -99,6 +131,8 @@ function displayItem(record, prev_id, next_id, compound_object) {
                 t = t.trim();
                 var shown = field == "lcsh_subject" ? t.split(/\s*--\s*/).join(" -- ") : t;
                 var pill = '<a class="upfi-pill" href="{{ '/browse.html' | relative_url }}?' + (["subject","lcsh_subject","genre","form","source","object_type"].indexOf(field) > -1 ? field : "q") + '=' + encodeURIComponent(t) + '">' + shown + '</a>';
+                var fu = UPFI_FIAF[field + "|" + t];
+                if (fu) { pill = '<span class="upfi-pill-group">' + pill + '<a class="upfi-pill-lc upfi-pill-lc-fiaf" href="' + fu + '" target="_blank" rel="noopener" title="FIAFcore term: ' + fu + '">FIAF</a></span>'; }
                 if (lc[t]) {
                     var scheme = lc[t].indexOf("/subjects/") > -1 ? "LCSH" : "LCNAF";
                     pill = '<span class="upfi-pill-group">' + pill + '<a class="upfi-pill-lc" href="' + lc[t] + '" target="_blank" rel="noopener" title="' + scheme + ' authority record: ' + lc[t] + '">' + scheme + '</a></span>';
@@ -109,14 +143,42 @@ function displayItem(record, prev_id, next_id, compound_object) {
         if (external) { return '<a href="' + v + '" target="_blank" rel="noopener">' + v + '</a>'; }
         return v;
     }
+    var UPFI_LEVELS = { "Work": "The film or recording as a creation", "Manifestation": "How it was made available: duration, sound, colour, standard", "Item": "This copy held by the archive" };
     function generateMetadata(item, part) {
         var out = "", sec;
+        var SKIP = item.credits ? { "crew": 1, "cast": 1, "participants": 1, "adviser": 1, "generation": 1 } : {};
+        if (UPFI_AV[item.module] && part != "summary") {
+            {%- assign levels = "Work;Manifestation;Item;Notes" | split: ';' -%}
+            {%- for lvl in levels %}
+            {%- assign lfields = fields | where: 'level', lvl %}
+            sec = "";
+            {%- for f in lfields %}
+            if (item[{{ f.field | jsonify }}] && !SKIP[{{ f.field | jsonify }}]) { sec += '<div class="upfi-mf{% if f.wide == "true" %} upfi-mf-wide{% endif %}"><dt>{{ f.display_name }}</dt><dd>' + upfiVal(item, {{ f.field | jsonify }}, {% if f.browse_link == "true" %}true{% else %}false{% endif %}, {% if f.external_link == "true" %}true{% else %}false{% endif %}) + '</dd></div>'; }
+            {%- endfor %}
+            {%- if lvl == "Notes" %}
+            if (sec) { out += '<details class="upfi-mgroup upfi-mgroup-notes"><summary>Notes</summary><dl>' + sec + '</dl></details>'; }
+            {%- else %}
+            if (sec) { out += '<section class="upfi-mgroup upfi-level"><h2>{{ lvl }} <span class="upfi-level-tag">FIAF level</span></h2><p class="upfi-level-note">' + UPFI_LEVELS[{{ lvl | jsonify }}] + '</p><dl>' + sec + '</dl></section>'; }
+            {%- endif %}
+            {%- if lvl == "Work" %}
+            if (item.work_id) {
+                var sibs = cb_items.filter(function (o) { return o.work_id == item.work_id && o.objectid != item.objectid; });
+                if (sibs.length) {
+                    out += '<section class="upfi-mgroup upfi-copies"><h2>Other copies and parts of this work</h2><ul>' + sibs.map(function (o) {
+                        return '<li><a href="{{ '/item.html' | relative_url }}?id=' + o.objectid + '">' + o.title + '</a> <span>' + o.objectid + (o.carrier ? ' · ' + o.carrier : '') + (o.run_time ? ' · ' + o.run_time : '') + '</span></li>';
+                    }).join("") + '</ul></section>';
+                }
+            }
+            {%- endif %}
+            {%- endfor %}
+            return out;
+        }
         {%- assign mgroups = "Summary;Identification;Creation & Credits;Subjects & Relations;Physical & Technical;Custody & Access;Notes" | split: ';' -%}
         {%- for g in mgroups %}
         {%- assign gfields = fields | where: 'group', g %}
         sec = "";
         {%- for f in gfields %}
-        if (item[{{ f.field | jsonify }}]) { sec += '<div class="upfi-mf{% if f.wide == "true" or g == "Summary" %} upfi-mf-wide{% endif %}"><dt>{{ f.display_name }}</dt><dd>' + upfiVal(item, {{ f.field | jsonify }}, {% if f.browse_link == "true" %}true{% else %}false{% endif %}, {% if f.external_link == "true" %}true{% else %}false{% endif %}) + '</dd></div>'; }
+        if (item[{{ f.field | jsonify }}] && !SKIP[{{ f.field | jsonify }}]) { sec += '<div class="upfi-mf{% if f.wide == "true" or g == "Summary" %} upfi-mf-wide{% endif %}"><dt>{{ f.display_name }}</dt><dd>' + upfiVal(item, {{ f.field | jsonify }}, {% if f.browse_link == "true" %}true{% else %}false{% endif %}, {% if f.external_link == "true" %}true{% else %}false{% endif %}) + '</dd></div>'; }
         {%- endfor %}
         {%- if g == "Summary" %}
         if (part == "summary") { return sec ? '<dl class="upfi-summary">' + sec + '</dl>' : ""; }

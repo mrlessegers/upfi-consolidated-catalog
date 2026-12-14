@@ -15,20 +15,21 @@
 
 av_fields: &av_fields
   - identifier
+  - work_id
   - title
   - alternative
   - wikidata
   - source
   - creator
-  - contributor
-  - cast
-  - crew
-  - participants
-  - adviser
+  - credits
   - date
+  - date_type
+  - date_precision
+  - country
   - pub_place
   - publisher
   - language
+  - language_usage
   - description
   - contents
   - subject
@@ -45,7 +46,8 @@ av_fields: &av_fields
   - sound
   - sound_channels
   - aspect_ratio
-  - generation
+  - element_type
+  - item_status
   - sequence
   - digital_file
   - file_specs
@@ -57,7 +59,7 @@ av_fields: &av_fields
   - notes
   - internal_note
 
-av_facets: &av_facets [source, genre, form, language, color, sound]
+av_facets: &av_facets [source, genre, form, language, country, color, sound]
 
 modules:
   - key: digital
