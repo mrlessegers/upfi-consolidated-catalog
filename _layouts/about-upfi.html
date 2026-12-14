@@ -71,7 +71,7 @@ layout: default
     <div class="upfi-section-head"><h2 class="upfi-section-title">How records are described</h2><p>International standards, applied to Philippine collections</p></div>
     <div class="row g-3">
       <div class="col-md-4"><div class="upfi-stdcard"><div class="upfi-stdcard-tag">Moving images</div><h3>FIAF Moving Image Cataloguing Manual</h3><p>Digital, U-Matic, VHS and Betamax records follow the 2016 manual of the International Federation of Film Archives: titles, credits, production and release, duration, colour, sound, broadcast standard, generation and carrier.</p><a href="https://www.fiafnet.org/pages/E-Resources/Cataloguing-Manual.html" target="_blank" rel="noopener">fiafnet.org</a></div></div>
-      <div class="col-md-4"><div class="upfi-stdcard"><div class="upfi-stdcard-tag">Film-related materials</div><h3>FIAF best practices for film-related materials</h3><p>Posters, stills, scripts, PR materials, objects and documents use the FIAF Cataloguing and Documentation Commission schemes, at the “Good” level with selected “Best practice” elements.</p><a href="https://github.com/FIAF/film-related-materials" target="_blank" rel="noopener">FIAF schemes</a></div></div>
+      <div class="col-md-4"><div class="upfi-stdcard"><div class="upfi-stdcard-tag">Film-related materials</div><h3>FIAF best practices for film-related materials</h3><p>Posters, stills, scripts, public relations materials, objects and documents use the FIAF Cataloguing and Documentation Commission schemes, at the “Good” level with selected “Best practice” elements.</p><a href="https://github.com/FIAF/film-related-materials" target="_blank" rel="noopener">FIAF schemes</a></div></div>
       <div class="col-md-4"><div class="upfi-stdcard"><div class="upfi-stdcard-tag">Subjects &amp; rights</div><h3>Controlled terms and rights statements</h3><p>U-Matic records use Library of Congress subject and genre headings; other collections currently use local subject terms. Rights are expressed with RightsStatements.org statements where they have been evaluated.</p><a href="https://rightsstatements.org/" target="_blank" rel="noopener">rightsstatements.org</a></div></div>
     </div>
   </section>
@@ -83,7 +83,7 @@ layout: default
       {%- assign um = real | where: 'module', 'umatic' -%}{%- assign th = real | where: 'source', 'UPFI Student Thesis AV Collection' -%}{%- assign ar = real | where: 'source', 'UPFI Archival Collections' -%}
       <div class="upfi-srcrow"><a href="https://github.com/upfifilmarchives/UMaticDatabase" target="_blank" rel="noopener">U-Matic Database</a><span>{{ um.size }}</span><span>U-Matic</span></div>
       <div class="upfi-srcrow"><a href="https://github.com/upfifilmarchives/AVcollection" target="_blank" rel="noopener">Student Thesis AV Collection</a><span>{{ th.size }}</span><span>Digital</span></div>
-      <div class="upfi-srcrow"><a href="https://github.com/upfifilmarchives/archivalcollections" target="_blank" rel="noopener">Archival Collections</a><span>{{ ar.size }}</span><span>PR Materials, Posters, Documents</span></div>
+      <div class="upfi-srcrow"><a href="https://github.com/upfifilmarchives/archivalcollections" target="_blank" rel="noopener">Archival Collections</a><span>{{ ar.size }}</span><span>Public Relations Materials, Posters, Documents</span></div>
     </div>
     <p class="small text-muted mt-2">New VHS, Betamax and digital holdings, stills, scripts and museum objects are catalogued directly in this catalog.</p>
   </section>

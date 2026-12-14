@@ -1,5 +1,5 @@
 ---
-title: PR Materials
+title: Public Relations Materials
 layout: format-browse
 module: prmaterial
 permalink: /formats/prmaterial.html

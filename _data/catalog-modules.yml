@@ -8,7 +8,7 @@
 # "fields" is the order of the add form; "required" must be filled before saving.
 # "facets" are the filter lists shown on the format page (decade is computed from date).
 # Standards: AV fields follow the FIAF Moving Image Cataloguing Manual (2016);
-# posters, stills, scripts, PR materials, objects and documents follow the FIAF
+# posters, stills, scripts, public relations materials, objects and documents follow the FIAF
 # Cataloguing and Documentation Commission film-related materials schemes
 # (https://github.com/FIAF/film-related-materials), "Good" level plus selected
 # "Best practice" elements.
@@ -142,7 +142,7 @@ modules:
     facets: [object_type, creator, language, source]
 
   - key: prmaterial
-    label: PR Materials
+    label: Public Relations Materials
     group: frm
     prefix: pr
     icon: icon-default

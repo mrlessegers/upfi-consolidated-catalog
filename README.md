@@ -15,7 +15,7 @@ Site (once Pages is on): https://mrlessegers.github.io/upfi-consolidated-catalog
 | Browse sorter | every format page and `/browse.html` | Search box, facet filters (collection, genre, form, object type, decade, etc.), “has media” switch, sort (title, date, accession no., recently catalogued), grid/list view, shareable URLs |
 | Item pages | `/item.html?id=…` | CollectionBuilder item view, plus “Request access to this item” |
 | Request access | `/request-access.html` | Public form for research viewing requests |
-| Catalogers | `/cataloger/` | Sign-in and dashboard, then the add forms: **Add AV Material** (Digital, U-Matic, VHS, Betamax), **Add Posters**, **Add Stills**, **Add Script**, **Add PR Materials**, **Add Objects**, **Add Documents** |
+| Catalogers | `/cataloger/` | Sign-in and dashboard, then the add forms: **Add AV Material** (Digital, U-Matic, VHS, Betamax), **Add Posters**, **Add Stills**, **Add Script**, **Add Public Relations Materials**, **Add Objects**, **Add Documents** |
 
 All 809 existing records were imported (see *Sources* below). VHS, Betamax, Stills, Scripts and Objects start empty.
 
@@ -62,7 +62,7 @@ is done in the CSV on GitHub (linked from the dashboard), not through a form.
 ## Standards
 
 - Audiovisual fields follow the **FIAF Moving Image Cataloguing Manual** (2016).
-- Posters, stills, scripts, PR materials, objects and documents follow the FIAF Cataloguing and Documentation
+- Posters, stills, scripts, public relations materials, objects and documents follow the FIAF Cataloguing and Documentation
   Commission's [film-related materials schemes](https://github.com/FIAF/film-related-materials) (“Good” level plus
   selected “Best practice” elements).
 - **Headings and authorities** (the same approach as the periodicals sandbox's article form):
@@ -90,7 +90,7 @@ is done in the CSV on GitHub (linked from the dashboard), not through a form.
 |---|---|---|
 | [upfifilmarchives/UMaticDatabase](https://github.com/upfifilmarchives/UMaticDatabase) | 63 | U-Matic (`um…`) |
 | [upfifilmarchives/AVcollection](https://github.com/upfifilmarchives/AVcollection) | 665 | Digital (`dg…`), collection “UPFI Student Thesis AV Collection” |
-| [upfifilmarchives/archivalcollections](https://github.com/upfifilmarchives/archivalcollections) | 81 | PR Materials (72), Posters (3), Documents (6) |
+| [upfifilmarchives/archivalcollections](https://github.com/upfifilmarchives/archivalcollections) | 81 | Public Relations Materials (72), Posters (3), Documents (6) |
 
 Mapping notes: genre abbreviations in the thesis data (Nar., Doc., Ani., Exp./Expe.) were expanded; “ND” dates were
 blanked with a note; the archival `location` (shelf) became `shelf_location`; images stay hosted in the source
