@@ -697,3 +697,10 @@ $lv-public: #2f5d50; $lv-internal: #24485f; $lv-conf: #a8601a; $lv-sens: #8c1c1c
 .upfi-class-internal { background: $lv-internal; }
 .upfi-class-confidential { background: $lv-conf; }
 .upfi-class-sensitive-confidential { background: $lv-sens; }
+
+/* required marker: a plain red asterisk, no tooltip box */
+.upfi-form .upfi-star { color: #b3261e; font-weight: 700; margin-left: 0.2em; cursor: default; }
+.upfi-group { padding-top: 1.2rem; }
+.upfi-group legend { font-size: 1.2rem; margin-bottom: 0.15rem; }
+.upfi-group-help { color: var(--upfi-muted); font-size: 0.8rem; margin: 0 0 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--upfi-rule); }
+.upfi-lookup-note { margin: -0.4rem 0 1.4rem; }
