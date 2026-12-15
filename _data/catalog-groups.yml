@@ -1,0 +1,35 @@
+# Cataloging form sections: fields are grouped by what they describe.
+# Order inside a section follows the module's field order. A field not listed here
+# lands in "Other details". classification/institutional_use are shown in the access panel.
+groups:
+  - key: identify
+    label: Identification
+    help: What the item is and how to find it.
+    fields: [identifier, title, alternative, wikidata, object_type, object_subtype, object_type_aat, analog_digital, release_type, carrier, disc_type, disc_recording, original_work, related_work, version, level, collection, source, series, subseries]
+  - key: people
+    label: People and organizations
+    help: Who made it and who took part.
+    fields: [creator, contributor, credits, cast, crew, participants, adviser, photographer, constituents, manufacturer, related_person, related_org, publisher]
+  - key: when_where
+    label: Date, place and language
+    fields: [date, pub_place, country, language, location, related_event]
+  - key: content
+    label: Content and subjects
+    help: What it is about.
+    fields: [description, contents, transcript, transcript_source, subject, lcsh_subject, genre, form, usage, curatorial_remarks]
+  - key: technical
+    label: Physical and technical details
+    help: Format, measurements and technical characteristics.
+    fields: [run_time, other_medium, region_code, cassette_type, reel_size, tape_width, tape_speed, track_config, noise_reduction, broadcast_standard, color, sound, sound_channels, aspect_ratio, generation, base, material_type, printing_process, printing_house, industry_size, stills_code, distribution_number, product_number, dimensions, extent, pages, copies, pieces, sequence, item_status, digital_file, file_specs]
+  - key: custody
+    label: Condition, location and provenance
+    fields: [condition, conservation, provenance, owner, shelf_location]
+  - key: rights
+    label: Access and rights
+    fields: [access, rights_holder, rights, rightsstatement]
+  - key: links
+    label: Related records
+    fields: [related_records]
+  - key: notes
+    label: Notes
+    fields: [notes, internal_note]

@@ -40,18 +40,21 @@ layout: default
     <input type="hidden" name="__module" value="{{ first_key }}">
     {% endif %}
 
-    <fieldset class="upfi-fieldset">
-      <legend>Description</legend>
+    {%- assign fieldlist = page.fields | default: mod.fields -%}
+    <div class="row g-3 d-none" id="classSrc">{% for fname in fieldlist %}{% if fname == 'classification' or fname == 'institutional_use' %}{% assign d = defs | where: 'name', fname | first %}<div class="col-md-6" data-field="{{ fname }}"><label for="f_{{ fname }}" class="form-label">{{ d.label }}</label><select class="form-select" id="f_{{ fname }}" name="{{ fname }}"><option value="">—</option>{% assign opts = d.options | split: ';' %}{% for o in opts %}<option>{{ o | strip }}</option>{% endfor %}</select>{% if d.help %}<div class="form-text">{{ d.help }}</div>{% endif %}</div>{% endif %}{% endfor %}</div>
+    {%- for grp in site.data.catalog-groups.groups -%}
+    <fieldset class="upfi-fieldset upfi-group" data-group="{{ grp.key }}">
+      <legend>{{ grp.label }}</legend>
+      {% if grp.help %}<p class="upfi-group-help">{{ grp.help }}</p>{% endif %}
       <div class="row g-3">
-      {%- assign fieldlist = page.fields | default: mod.fields -%}
-      {%- for fname in fieldlist -%}
+      {%- for fname in fieldlist -%}{%- if grp.fields contains fname -%}
         {%- assign d = defs | where: 'name', fname | first -%}
         {%- assign req = false -%}{%- if mod.required contains fname -%}{%- assign req = true -%}{%- endif -%}
         {%- if d.type == 'select' -%}{%- if fname == 'object_type' -%}{%- assign opts = mod.object_types | split: ';' -%}{%- else -%}{%- assign opts = d.options | split: ';' -%}{%- endif -%}{%- endif -%}
         {%- assign wide = false -%}{%- if d.type == 'textarea' or fname == 'title' or d.authority == 'lcsh' -%}{%- assign wide = true -%}{%- endif -%}
         {%- capture fmods -%}{%- for k in page.modules -%}{%- assign mm = site.data.catalog-modules.modules | where: 'key', k | first -%}{%- if mm.fields contains fname -%}{{ k }} {% endif -%}{%- endfor -%}{%- endcapture -%}
         <div class="{% if wide %}col-12{% else %}col-md-6{% endif %}" data-field="{{ fname }}"{% if page.modules.size > 1 %} data-mods="{{ fmods | strip }}"{% endif %}>
-          <label for="f_{{ fname }}" class="form-label">{{ d.label }}{% if page.modules.size > 1 %}<span class="text-danger upfi-star d-none" title="required"> *</span>{% elsif req %} <span class="text-danger" title="required">*</span>{% endif %}</label>
+          <label for="f_{{ fname }}" class="form-label">{{ d.label }}{% if page.modules.size > 1 %}<span class="upfi-star d-none" aria-hidden="true">*</span><span class="visually-hidden upfi-star-sr d-none"> (required)</span>{% elsif req %}<span class="upfi-star" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span>{% endif %}</label>
           {%- if d.type == 'credits' -%}
           <input type="hidden" id="f_{{ fname }}" name="{{ fname }}">
           <div class="upfi-credits-edit" data-for="f_{{ fname }}">
@@ -83,11 +86,12 @@ layout: default
           {%- endif -%}
           {% if d.help %}<div class="form-text">{{ d.help }}</div>{% endif %}
         </div>
-      {%- endfor -%}
+      {%- endif -%}{%- endfor -%}
       </div>
-      <input type="hidden" id="f_lc_authorities" name="lc_authorities">
-      <p class="form-text mt-3 mb-0">Name fields (<span class="upfi-auth-badge">LCNAF</span>) search the names already in the catalog first, then offer a Library of Congress name authority search. <span class="upfi-auth-badge">LCSH</span> builds Library of Congress subject headings with subdivisions; <span class="upfi-auth-badge">Wikidata</span> finds the film. Headings taken from LC are saved with a link to their LC record.</p>
     </fieldset>
+    {%- endfor -%}
+    <input type="hidden" id="f_lc_authorities" name="lc_authorities">
+    <p class="form-text upfi-lookup-note">Name fields (<span class="upfi-auth-badge">LCNAF</span>) search the names already in the catalog first, then offer a Library of Congress name authority search. <span class="upfi-auth-badge">LCSH</span> builds Library of Congress subject headings with subdivisions; <span class="upfi-auth-badge">Wikidata</span> finds the film. Headings taken from LC are saved with a link to their LC record.</p>
 
     <fieldset class="upfi-fieldset">
       <legend>Image or media</legend>
@@ -272,7 +276,11 @@ window.UPFI_RECORDS = (function () {
     form.querySelectorAll("[data-mods]").forEach(function (w) {
       var on = (" " + w.getAttribute("data-mods") + " ").indexOf(" " + mk + " ") > -1;
       w.classList.toggle("d-none", !on);
-      var star = w.querySelector(".upfi-star"); if (star) { star.classList.toggle("d-none", req.indexOf(w.getAttribute("data-field")) === -1); }
+      var isReq = req.indexOf(w.getAttribute("data-field")) === -1;
+      w.querySelectorAll(".upfi-star, .upfi-star-sr").forEach(function (x) { x.classList.toggle("d-none", isReq); });
+    });
+    form.querySelectorAll(".upfi-group").forEach(function (g) {
+      g.classList.toggle("d-none", !g.querySelector("[data-field]:not(.d-none)"));
     });
     if (window.upfiClassSync) { upfiClassSync(); }
   }
