@@ -684,3 +684,16 @@ $v-aat: #7a5a2b; $v-geo: #5a4f86; $v-wd: #006699; $v-fiaf: #2f5d50; $v-grey: #5d
 .upfi-tr-body .ts { grid-column: 1; grid-row: 1 / span 2; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; color: var(--upfi-muted); padding-top: .2rem; }
 .upfi-tr-body .sp { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
 .upfi-tr-body mark { background: rgba(184, 137, 45, .35); color: inherit; padding: 0 .1rem; }
+
+/* ---------- access classification ---------- */
+$lv-public: #2f5d50; $lv-internal: #24485f; $lv-conf: #a8601a; $lv-sens: #8c1c1c;
+.upfi-classify { border: 1px solid var(--upfi-rule); border-top: 4px solid $lv-public; background: var(--upfi-bg-2); padding: 1rem 1.25rem 1.1rem; margin-bottom: 1.5rem;
+  .upfi-classify-h { display: flex; flex-direction: column; gap: .15rem; margin-bottom: .75rem; font-size: .85rem; color: var(--upfi-muted); strong { color: var(--upfi-fg); font-size: 1rem; } }
+  &[data-level="internal"] { border-top-color: $lv-internal; }
+  &[data-level="confidential"] { border-top-color: $lv-conf; }
+  &[data-level="sensitive-confidential"] { border-top-color: $lv-sens; }
+}
+.upfi-class { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; border-radius: 2px; vertical-align: .1em; background: $lv-public; }
+.upfi-class-internal { background: $lv-internal; }
+.upfi-class-confidential { background: $lv-conf; }
+.upfi-class-sensitive-confidential { background: $lv-sens; }

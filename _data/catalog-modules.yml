@@ -14,6 +14,8 @@
 # "Best practice" elements.
 
 av_fields: &av_fields
+  - classification
+  - institutional_use
   - identifier
   - title
   - alternative
@@ -72,7 +74,7 @@ modules:
     icon: icon-video
     blurb: Born-digital and digitized moving images, including the UPFI Student Thesis AV Collection of short films produced by Film Institute students.
     fields: *av_fields
-    required: [identifier, title, date]
+    required: [classification, identifier, title, date]
     facets: *av_facets
 
   - key: umatic
@@ -84,7 +86,7 @@ modules:
     icon: icon-video
     blurb: Three-quarter-inch U-matic videocassettes from the U.P. Film Center era, including festival coverage, broadcasts, symposia and telecine transfers.
     fields: *av_fields
-    required: [identifier, title, date]
+    required: [classification, identifier, title, date]
     facets: [source, lcsh_subject, genre, form, language, color, sound]
 
   - key: vhs
@@ -96,7 +98,7 @@ modules:
     icon: icon-video
     blurb: Half-inch VHS and S-VHS videocassettes held by the UPFI Film Archives and Library.
     fields: *av_fields
-    required: [identifier, title, date]
+    required: [classification, identifier, title, date]
     facets: *av_facets
 
   - key: betamax
@@ -108,7 +110,7 @@ modules:
     icon: icon-video
     blurb: Betamax and Betacam videocassettes held by the UPFI Film Archives and Library.
     fields: *av_fields
-    required: [identifier, title, date]
+    required: [classification, identifier, title, date]
     facets: *av_facets
 
   - key: optical
@@ -119,8 +121,8 @@ modules:
     analog_digital: Digital
     icon: icon-video
     blurb: Compact discs, video CDs, DVDs, Blu-ray discs and LaserDiscs, both commercially pressed and recordable, holding films, sound recordings and data.
-    fields: [identifier, title, alternative, wikidata, disc_type, disc_recording, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, region_code, broadcast_standard, aspect_ratio, color, sound, sound_channels, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
-    required: [identifier, title, disc_type, date]
+    fields: [classification, institutional_use, identifier, title, alternative, wikidata, disc_type, disc_recording, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, region_code, broadcast_standard, aspect_ratio, color, sound, sound_channels, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [classification, identifier, title, disc_type, date]
     facets: [disc_type, source, genre, form, language]
 
   - key: openreel
@@ -131,8 +133,8 @@ modules:
     analog_digital: Analog
     icon: icon-audio
     blurb: Quarter-inch and wider open reel audiotapes, such as soundtracks, interviews, lectures, radio programmes and location sound.
-    fields: [identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, transcript, transcript_source, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, reel_size, tape_width, tape_speed, track_config, sound_channels, noise_reduction, base, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
-    required: [identifier, title, date]
+    fields: [classification, institutional_use, identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, transcript, transcript_source, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, reel_size, tape_width, tape_speed, track_config, sound_channels, noise_reduction, base, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [classification, identifier, title, date]
     facets: *audio_facets
 
   - key: cassette
@@ -143,8 +145,8 @@ modules:
     analog_digital: Analog
     icon: icon-audio
     blurb: Compact audio cassettes and microcassettes, such as recorded interviews, lectures, oral histories, music and sound for films.
-    fields: [identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, transcript, transcript_source, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, cassette_type, tape_speed, track_config, sound_channels, noise_reduction, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
-    required: [identifier, title, date]
+    fields: [classification, institutional_use, identifier, title, alternative, source, creator, contributor, credits, date, pub_place, country, publisher, language, description, contents, transcript, transcript_source, subject, lcsh_subject, genre, form, location, related_work, related_event, related_records, run_time, other_medium, cassette_type, tape_speed, track_config, sound_channels, noise_reduction, generation, item_status, sequence, digital_file, file_specs, condition, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [classification, identifier, title, date]
     facets: *audio_facets
 
   - key: poster
@@ -154,8 +156,8 @@ modules:
     icon: icon-image
     blurb: Theatrical, festival, event and re-release posters, lobby cards and other display art.
     object_types: Theatrical release poster;Advance/teaser poster;Re-release poster;Festival poster;Event poster;Lobby card;Window card;Banner;Other
-    fields: [identifier, title, object_type, object_type_aat, release_type, analog_digital, related_work, wikidata, related_person, related_org, related_event, related_records, creator, constituents, original_work, pub_place, country, language, date, industry_size, pieces, dimensions, distribution_number, printing_process, printing_house, color, file_specs, description, subject, lcsh_subject, rights_holder, condition, curatorial_remarks, copies, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
-    required: [identifier, title, object_type, analog_digital]
+    fields: [classification, institutional_use, identifier, title, object_type, object_type_aat, release_type, analog_digital, related_work, wikidata, related_person, related_org, related_event, related_records, creator, constituents, original_work, pub_place, country, language, date, industry_size, pieces, dimensions, distribution_number, printing_process, printing_house, color, file_specs, description, subject, lcsh_subject, rights_holder, condition, curatorial_remarks, copies, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [classification, identifier, title, object_type, analog_digital]
     facets: [object_type, release_type, creator, printing_house, source]
 
   - key: still
@@ -165,8 +167,8 @@ modules:
     icon: icon-image
     blurb: Production, on-set, publicity and portrait photographs, frame enlargements and negatives.
     object_types: On set;Production still;Publicity still;Behind the scenes;Portrait;Frame enlargement;Event photograph;Contact sheet;Other
-    fields: [identifier, title, object_type, object_type_aat, color, analog_digital, related_work, wikidata, related_person, location, related_org, related_event, related_records, photographer, constituents, date, distribution_number, stills_code, dimensions, material_type, base, usage, generation, file_specs, description, subject, lcsh_subject, rights_holder, condition, copies, digital_file, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
-    required: [identifier, title, object_type, analog_digital]
+    fields: [classification, institutional_use, identifier, title, object_type, object_type_aat, color, analog_digital, related_work, wikidata, related_person, location, related_org, related_event, related_records, photographer, constituents, date, distribution_number, stills_code, dimensions, material_type, base, usage, generation, file_specs, description, subject, lcsh_subject, rights_holder, condition, copies, digital_file, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [classification, identifier, title, object_type, analog_digital]
     facets: [object_type, color, material_type, photographer, source]
 
   - key: script
@@ -176,8 +178,8 @@ modules:
     icon: icon-default
     blurb: Screenplays, treatments, shooting scripts, dialogue lists and storyboards, including unrealized projects.
     object_types: Screenplay;Shooting script;Treatment;Synopsis;Dialogue list;Continuity script;Storyboard;Subtitle list;Unrealized script;Other
-    fields: [identifier, title, object_type, object_type_aat, analog_digital, related_work, wikidata, related_event, related_records, creator, original_work, language, date, pages, dimensions, version, description, subject, lcsh_subject, condition, generation, copies, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
-    required: [identifier, title, object_type, analog_digital]
+    fields: [classification, institutional_use, identifier, title, object_type, object_type_aat, analog_digital, related_work, wikidata, related_event, related_records, creator, original_work, language, date, pages, dimensions, version, description, subject, lcsh_subject, condition, generation, copies, source, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [classification, identifier, title, object_type, analog_digital]
     facets: [object_type, creator, language, source]
 
   - key: prmaterial
@@ -187,8 +189,8 @@ modules:
     icon: icon-default
     blurb: Brochures, flyers, programmes, press kits, invitations and tickets, including the U.P. Film Center promotional materials series.
     object_types: Brochure;Brochure booklet;Folded brochure;Brochure poster;Event flyer;Programme;Press kit;Press release;Pressbook;Invitation card;Ticket;Catalogue;Other
-    fields: [identifier, title, object_type, object_type_aat, analog_digital, related_work, wikidata, related_person, related_org, related_event, related_records, creator, pub_place, country, language, date, pages, dimensions, extent, description, contents, subject, lcsh_subject, condition, copies, source, level, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
-    required: [identifier, title, object_type, analog_digital]
+    fields: [classification, institutional_use, identifier, title, object_type, object_type_aat, analog_digital, related_work, wikidata, related_person, related_org, related_event, related_records, creator, pub_place, country, language, date, pages, dimensions, extent, description, contents, subject, lcsh_subject, condition, copies, source, level, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [classification, identifier, title, object_type, analog_digital]
     facets: [object_type, subseries, subject, creator]
 
   - key: object
@@ -198,8 +200,8 @@ modules:
     icon: icon-default
     blurb: The UPFI museum of film-related objects, such as cameras, projectors, editing equipment, costumes, props, awards and memorabilia.
     object_types: Technical equipment;Camera;Projector;Editing equipment;Sound equipment;Lighting equipment;Costume;Prop;Set piece;Award/trophy;Memorabilia;Merchandise;Other
-    fields: [identifier, title, object_type, object_type_aat, object_subtype, related_work, wikidata, related_person, related_org, related_event, related_records, description, manufacturer, product_number, date, dimensions, usage, provenance, owner, material_type, condition, conservation, source, shelf_location, access, rights, notes, internal_note]
-    required: [identifier, title, object_type]
+    fields: [classification, institutional_use, identifier, title, object_type, object_type_aat, object_subtype, related_work, wikidata, related_person, related_org, related_event, related_records, description, manufacturer, product_number, date, dimensions, usage, provenance, owner, material_type, condition, conservation, source, shelf_location, access, rights, notes, internal_note]
+    required: [classification, identifier, title, object_type]
     facets: [object_type, manufacturer, material_type, source]
 
   - key: document
@@ -209,6 +211,6 @@ modules:
     icon: icon-default
     blurb: Institutional records of the Film Center and Film Institute, such as correspondence, proposals, forms and administrative files.
     object_types: Correspondence;Company files;Contract;Financial record;Form;Proposal;Report;Personnel record;Minutes;Other
-    fields: [identifier, title, object_type, object_type_aat, object_subtype, analog_digital, related_work, wikidata, related_person, related_org, related_event, related_records, creator, language, date, extent, pages, dimensions, description, contents, subject, lcsh_subject, rights_holder, condition, source, level, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
-    required: [identifier, title, object_type, analog_digital]
+    fields: [classification, institutional_use, identifier, title, object_type, object_type_aat, object_subtype, analog_digital, related_work, wikidata, related_person, related_org, related_event, related_records, creator, language, date, extent, pages, dimensions, description, contents, subject, lcsh_subject, rights_holder, condition, source, level, series, subseries, shelf_location, access, rights, rightsstatement, notes, internal_note]
+    required: [classification, identifier, title, object_type, analog_digital]
     facets: [object_type, series, subseries, creator]
