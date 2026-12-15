@@ -12,7 +12,7 @@ Every record has an **Access Classification** (field `classification`) and, for 
 | Role | Sees |
 |---|---|
 | Admin | Everything |
-| UPFI QA Team | Confidential, Internal, Public (not Sensitive Confidential unless granted) |
+| UPFI QA Team | Confidential, Internal, Public (never Sensitive Confidential: Admin only, decided 2026-12-15) |
 | Catalogers | Internal and Public |
 | Institutional users | Public, plus Internal records that carry Institutional Use = Yes. Never Confidential or Sensitive Confidential |
 | Public (not signed in) | Public only |
