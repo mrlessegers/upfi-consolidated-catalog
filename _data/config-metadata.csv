@@ -76,6 +76,8 @@ product_number,Product / Model Number,,,Physical & Technical,
 digital_file,Digital File,,,Physical & Technical,
 file_specs,Digital Specifications,,,Physical & Technical,true
 shelf_location,Shelf Location,,,Custody & Access,
+classification,Access Classification,true,,Custody & Access,
+institutional_use,Institutional Use,,,Custody & Access,
 access,Access Conditions,,,Custody & Access,true
 rights,Rights,,,Custody & Access,
 rightsstatement,Rights Statement,,true,Custody & Access,true

@@ -1,4 +1,6 @@
 name,label,type,options,help,authority
+classification,Access Classification,select,Public;Internal;Confidential;Sensitive Confidential,"Public: freely open to anyone. Internal: low risk to people or UP Diliman. Confidential: medium risk. Sensitive Confidential: high risk. When in doubt, choose the higher level and ask the QA team.",
+institutional_use,Institutional Use,select,Yes,Tick Yes on an Internal record to let signed-in institutional users see it. Never use it for Confidential or Sensitive Confidential records.,
 identifier,Accession / Item Number,text,,"Unique identifier written on the item or its housing, e.g. UPFI-UM-00629 or 2022-UPFIB000001.",
 title,Title,text,,Title as written on the object. Put devised titles in [square brackets] and say so in Notes.,
 alternative,Alternative / Other Titles,text,,"Other titles, translated titles or titles from other sources. Separate with semicolons.",

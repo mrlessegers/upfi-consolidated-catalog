@@ -51,7 +51,7 @@ layout: default
         {%- assign wide = false -%}{%- if d.type == 'textarea' or fname == 'title' or d.authority == 'lcsh' -%}{%- assign wide = true -%}{%- endif -%}
         {%- capture fmods -%}{%- for k in page.modules -%}{%- assign mm = site.data.catalog-modules.modules | where: 'key', k | first -%}{%- if mm.fields contains fname -%}{{ k }} {% endif -%}{%- endfor -%}{%- endcapture -%}
         <div class="{% if wide %}col-12{% else %}col-md-6{% endif %}" data-field="{{ fname }}"{% if page.modules.size > 1 %} data-mods="{{ fmods | strip }}"{% endif %}>
-          <label for="f_{{ fname }}" class="form-label">{{ d.label }}{% if page.modules.size > 1 %}<span class="text-danger upfi-req d-none" title="required"> *</span>{% elsif req %} <span class="text-danger" title="required">*</span>{% endif %}</label>
+          <label for="f_{{ fname }}" class="form-label">{{ d.label }}{% if page.modules.size > 1 %}<span class="text-danger upfi-star d-none" title="required"> *</span>{% elsif req %} <span class="text-danger" title="required">*</span>{% endif %}</label>
           {%- if d.type == 'credits' -%}
           <input type="hidden" id="f_{{ fname }}" name="{{ fname }}">
           <div class="upfi-credits-edit" data-for="f_{{ fname }}">
@@ -272,8 +272,9 @@ window.UPFI_RECORDS = (function () {
     form.querySelectorAll("[data-mods]").forEach(function (w) {
       var on = (" " + w.getAttribute("data-mods") + " ").indexOf(" " + mk + " ") > -1;
       w.classList.toggle("d-none", !on);
-      var star = w.querySelector(".upfi-req"); if (star) { star.classList.toggle("d-none", req.indexOf(w.getAttribute("data-field")) === -1); }
+      var star = w.querySelector(".upfi-star"); if (star) { star.classList.toggle("d-none", req.indexOf(w.getAttribute("data-field")) === -1); }
     });
+    if (window.upfiClassSync) { upfiClassSync(); }
   }
   function moduleKey() {
     var r = form.querySelector('[name="__module"]:checked') || form.querySelector('[name="__module"]');
@@ -321,7 +322,7 @@ window.UPFI_RECORDS = (function () {
         if (el.name.indexOf("__") === 0) { return; }
         setValue(el, rec[el.name] || "");
       });
-      UPFIAuthority.refresh(); applyModule();
+      UPFIAuthority.refresh(); applyModule(); if (window.upfiClassSync) { upfiClassSync(); }
       editRev = r.rev; editOrig = values();
       form.classList.remove("upfi-form-loading");
       saveBtn.disabled = false;
@@ -348,6 +349,25 @@ window.UPFI_RECORDS = (function () {
       show("info", "Restored your unsaved draft.");
     }
   } catch (e) {}
+  /* access classification: a prominent panel at the top, default Public, institutional tick only for Internal */
+  (function () {
+    var c = form.querySelector('[data-field="classification"]'), iu = form.querySelector('[data-field="institutional_use"]');
+    if (!c) { return; }
+    var panel = document.createElement("div"); panel.className = "upfi-classify";
+    panel.innerHTML = '<div class="upfi-classify-h"><strong>Access classification</strong><span>Who may see this record. Everything on the site is public until the move to a private repository, so do not enter confidential or sensitive details yet.</span></div><div class="row g-3"></div>';
+    var row = panel.querySelector(".row"); row.appendChild(c); if (iu) { row.appendChild(iu); }
+    form.querySelector(".upfi-fieldset, fieldset").insertAdjacentElement("beforebegin", panel);
+    var sel = c.querySelector("select"), ius = iu && iu.querySelector("select");
+    function sync() {
+      panel.setAttribute("data-level", sel.value.toLowerCase().replace(/\s+/g, "-"));
+      if (iu) { var on = sel.value === "Internal"; iu.classList.toggle("d-none", !on); if (!on && ius) { ius.value = ""; } }
+    }
+    function def() { if (!editId && !sel.value) { sel.value = "Public"; } sync(); }
+    sel.addEventListener("change", sync); window.upfiClassSync = sync;
+    form.addEventListener("reset", function () { setTimeout(def); });
+    def();
+    sel.querySelector('option[value=""]') && (sel.querySelector('option[value=""]').textContent = "Choose a level");
+  })();
   UPFIAuthority.init();
   applyModule();
   form.addEventListener("change", function (e) { if (e.target.name === "__module") { applyModule(); } });
