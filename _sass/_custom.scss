@@ -704,3 +704,8 @@ $lv-public: #2f5d50; $lv-internal: #24485f; $lv-conf: #a8601a; $lv-sens: #8c1c1c
 .upfi-group legend { font-size: 1.2rem; margin-bottom: 0.15rem; }
 .upfi-group-help { color: var(--upfi-muted); font-size: 0.8rem; margin: 0 0 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--upfi-rule); }
 .upfi-lookup-note { margin: -0.4rem 0 1.4rem; }
+
+/* MARC record view/editor */
+.upfi-marc { margin-top: 2.5rem; }
+.upfi-marc-text, .upfi-marc-editor { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--upfi-surface, #f7f7f7); border: 1px solid var(--upfi-line, #ddd); border-radius: 4px; padding: .9rem 1rem; white-space: pre; overflow-x: auto; color: inherit; }
+.upfi-marc-editor { width: 100%; min-height: 28rem; white-space: pre; resize: vertical; }

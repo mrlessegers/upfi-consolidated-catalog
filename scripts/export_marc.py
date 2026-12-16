@@ -77,6 +77,25 @@ def build(r, warn):
     base="https://mrlessegers.github.io/upfi-consolidated-catalog/items/"
     add("856","4","2",[("u",base+r["objectid"]+".html"),("z","Catalog record")])
     return lead,cf,df
+def mrk(lead,cf,df):
+    o=[f"=LDR  00000n{lead}m a2200000 i 4500"]+[f"={t}  {v}" for t,v in sorted(cf.items())]
+    for t,a,b,sub in sorted(df,key=lambda x:x[0]):
+        o.append(f"={t}  {a.replace(' ','\\')}{b.replace(' ','\\')}"+"".join(f"${c}{v}" for c,v in sub))
+    return "\n".join(o)
+def parse_mrk(text):
+    """Parse MarcEdit-style mnemonic text -> (leader06, control dict, datafields)."""
+    lead,cf,df="g",{},[]
+    for ln in text.splitlines():
+        m=re.match(r"^=(LDR|\d{3})  (.*)$",ln.rstrip())
+        if not m: continue
+        t,rest=m.groups()
+        if t=="LDR": lead=rest[6:7] or "g"
+        elif t<"010": cf[t]=rest
+        else:
+            ind=rest[:2].replace("\\"," ").ljust(2)
+            subs=[(x[0],x[1:]) for x in rest[2:].split("$")[1:] if x]
+            df.append((t,ind[0],ind[1],subs))
+    return lead,cf,df
 def xml(lead,cf,df):
     o=['<record>',f'<leader>00000n{lead}m a2200000 i 4500</leader>']
     o+= [f'<controlfield tag="{t}">{escape(v)}</controlfield>' for t,v in sorted(cf.items())]
@@ -86,7 +105,13 @@ def xml(lead,cf,df):
 def main():
     rows=list(csv.DictReader(open(os.path.join(ROOT,"_data/upfi-catalog.csv"),encoding="utf-8")))
     rows=[r for r in rows if r["access"]!="Sample record" or True]
-    warn=[];recs=[build(dict(r),warn) for r in rows]
+    warn=[];recs=[];js={}
+    for r in rows:
+        g=build(dict(r),warn); gen=mrk(*g); ov=(r.get("marc_record") or "").strip()
+        js[r["objectid"]]={"marc":ov or gen,"edited":bool(ov)}
+        if ov: js[r["objectid"]]["generated"]=gen; g=parse_mrk(ov)
+        recs.append(g)
+    import json; json.dump(js,open(os.path.join(ROOT,"marc/records.json"),"w",encoding="utf-8") if os.makedirs(os.path.join(ROOT,"marc"),exist_ok=True) is None else None,ensure_ascii=False)
     os.makedirs(os.path.join(ROOT,"marc"),exist_ok=True)
     with open(os.path.join(ROOT,"marc/upfi.xml"),"w",encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<collection xmlns="http://www.loc.gov/MARC21/slim">\n'+"\n".join(xml(*x) for x in recs)+"\n</collection>\n")

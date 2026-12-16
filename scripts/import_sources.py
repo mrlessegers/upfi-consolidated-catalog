@@ -43,7 +43,7 @@ COLUMNS = [
     "provenance", "owner", "condition", "conservation", "curatorial_remarks",
     "shelf_location", "access", "rights_holder", "rights", "rightsstatement",
     # notes and record history
-    "notes", "internal_note", "record_history",
+    "notes", "internal_note", "record_history", "marc_record",
 ]
 
 PREFIX = {"digital": "dg", "umatic": "um", "vhs": "vh", "betamax": "bm", "poster": "ps",

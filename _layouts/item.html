@@ -41,6 +41,16 @@ gallery: true
         </div>
     </div>
 
+    <section id="item-marc" class="upfi-marc d-none" aria-labelledby="marcHead">
+        <div class="d-flex align-items-baseline gap-3 flex-wrap">
+            <h2 id="marcHead" class="h4 mb-0">MARC record</h2>
+            <span id="marcEdited" class="small text-muted d-none">edited by a cataloger</span>
+            <a id="marcEditBtn" class="upfi-act upfi-act-edit upfi-cataloger-only d-none ms-auto" href="#" title="Edit this MARC record (catalogers only)"><span class="upfi-act-label">Edit MARC</span><span class="upfi-act-arrow" aria-hidden="true">&#9998;</span></a>
+            <button id="marcCopy" type="button" class="btn btn-link btn-sm p-0">Copy</button>
+        </div>
+        <pre id="marcText" class="upfi-marc-text"></pre>
+    </section>
+
     <section id="item-related" class="upfi-related d-none" aria-labelledby="relatedHead"></section>
 
     {% include upfi/config-js.html %}
@@ -52,6 +62,14 @@ gallery: true
         var mods = { {% for m in site.data.catalog-modules.modules %}{{ m.prefix | jsonify }}: [{{ m.key | jsonify }}, {{ m.label | jsonify }}]{% unless forloop.last %}, {% endunless %}{% endfor %} };
         var m = mods[id.replace(/\d+$/, "")];
         var eu = id && window.UPFI ? UPFI.editUrl(id, m && m[0]) : "";
+        document.getElementById("marcEditBtn").href = {{ '/cataloger/marc.html' | relative_url | jsonify }} + "?edit=" + encodeURIComponent(id);
+        fetch({{ '/marc/records.json' | relative_url | jsonify }}).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+            var m = d[id]; if (!m) { return; }
+            document.getElementById("marcText").textContent = m.marc;
+            document.getElementById("item-marc").classList.remove("d-none");
+            if (m.edited) { document.getElementById("marcEdited").classList.remove("d-none"); }
+            document.getElementById("marcCopy").onclick = function () { if (navigator.clipboard) { navigator.clipboard.writeText(m.marc); this.textContent = "Copied"; } };
+        }).catch(function () {});
         if (eu) { document.getElementById("editBtn").href = eu; } else { document.getElementById("editBtn").remove(); }
         if (m) {
             window.upfiModuleLabel = m[1].toUpperCase();
