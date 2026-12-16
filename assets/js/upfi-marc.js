@@ -14,6 +14,7 @@
     if (n.indexOf(",") > -1 || n.indexOf(" ") < 0) { return n; }
     var i = n.lastIndexOf(" "); return n.slice(i + 1) + ", " + n.slice(0, i);
   }
+  function clean(v) { return String(v == null ? "" : v).replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(); }
   function pad(s, n) { s = String(s); while (s.length < n) { s += " "; } return s; }
   function generate(r0) {
     var r = Object.assign({}, r0), pub = r.classification === "Public", warn = [];
@@ -24,6 +25,7 @@
     var ctry = (r.country || "").toLowerCase() === "philippines" ? "ph " : "xx ";
     var langs = sp(r.language), l0 = langs.length ? (LANG[langs[0].toLowerCase()] || "und") : "und";
     var f008 = "000000" + t + pad(d1, 4) + pad(d2, 4) + ctry + pad("", 17) + l0 + " d";
+    Object.keys(r).forEach(function (k) { r[k] = clean(r[k]); });
     var out = ["=LDR  00000n" + lead + "m a2200000 i 4500", "=001  " + r.objectid, "=003  " + ORGCODE, "=008  " + f008], df = [];
     function add(tag, i, subs) {
       subs = subs.filter(function (s) { return s[1]; });
