@@ -10,7 +10,7 @@
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">spa</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">A duel of command</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">A duel of command</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Virginia Moreno's A duel of command (title from onscreen)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1988-06-07</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -46,7 +46,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00002</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Reyes, Alice</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Itim asu. Rushes. Part 1</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Itim asu. Rushes. Part 1</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Itim asu ballet</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">UP Film Center; Alice Reyes Dance Co.</subfield><subfield code="c">1990</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">color</subfield></datafield>
@@ -78,7 +78,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00003</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Reyes, Alice</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Itim asu. Rushes. Part 2</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Itim asu. Rushes. Part 2</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Itim asu ballet</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">UP Film Center; Alice Reyes Dance Co.</subfield><subfield code="c">1990</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">color</subfield></datafield>
@@ -110,7 +110,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00004</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Navasero, Dimas Rico</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Bodabil ; A woman in Paris ; Tatay na, nanay pa</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Bodabil ; A woman in Paris ; Tatay na, nanay pa</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Bodabil = Vaudeville ; Tatay na, nanay pa = Already a father, also a mother</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">University of the Philippines Film Center; Varan Atelieres</subfield><subfield code="c">1980s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -151,7 +151,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00005</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights. Recap # 5. Reel 2 ; Con todo pakulo</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights. Recap # 5. Reel 2 ; Con todo pakulo</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 highlights. Recap # 5</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -184,7 +184,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00006</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights. Reel 1</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights. Reel 1</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 highlights</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -219,7 +219,7 @@
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-01085</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00007</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights. Tape 3</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights. Tape 3</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 highlights</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -259,7 +259,7 @@
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-01566</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00008</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Tatay na, nanay pa ; A woman in Paris</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Tatay na, nanay pa ; A woman in Paris</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Tatay na, nanay pa = Already a father, also a mother</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">University of the Philippines Film Center; Varan Atelieres</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -298,7 +298,7 @@
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Ma. Guerrero, Rafael</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Nick Joaquin special (Metromagazine 1979)</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Nick Joaquin special (Metromagazine 1979)</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Nick Joaquin special (Metro Magazine 1979)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">Metro Manila Commission</subfield><subfield code="c">1979</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -332,7 +332,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00010</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Center, University of the Philippines Film</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">12 Aprils of U.P. Film Center</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">12 Aprils of U.P. Film Center</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">12 Aprils of the University of the Philippines Film Center; 12 Aprils of UP Film Center; Champaka tree and sampaguita bush-planting ritual</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">U.P. Film Center</subfield><subfield code="c">1988-04-25</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -368,7 +368,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00011</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Center, University of the Philippines Film</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">UP Film Center April anniversary. 24 April 1989. Part 1</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">UP Film Center April anniversary. 24 April 1989. Part 1</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">University of the Philippines Film Center April anniversary; U.P. Film Center April anniversary</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">UP Film Center</subfield><subfield code="c">1989-04-24</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -408,7 +408,7 @@
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Center, University of the Philippines Film</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">UP Film Center April anniversary. 24 April 1989. Part 2</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">UP Film Center April anniversary. 24 April 1989. Part 2</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">University of the Philippines Film Center April anniversary; U.P. Film Center April anniversary</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">UP Film Center</subfield><subfield code="c">1989-04-24</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -445,7 +445,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00013</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Center, University of the Philippines Film</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">UP Film Center April anniversary. 24 April 1989. Copy</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">UP Film Center April anniversary. 24 April 1989. Copy</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">University of the Philippines Film Center April anniversary; U.P. Film Center April anniversary</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">UP Film Center</subfield><subfield code="c">1989-04-24</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -481,7 +481,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00014</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">spa</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Visit of UNESCO Director General Federico Mayor Zaragoza, Manila, Philippines, 18-20 November 1991</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Visit of UNESCO Director General Federico Mayor Zaragoza, Manila, Philippines, 18-20 November 1991</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">Produced by The Culture Committee UNESCO National Commission of the Philippines and The Film Center University of the Philippines</subfield><subfield code="c">1991-12</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">005448</subfield></datafield>
@@ -525,7 +525,7 @@
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-00860</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00015</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">The living voice of Filipino writers and artists (1983)</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">The living voice of Filipino writers and artists (1983)</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">1983 SEC (Science Education Center)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">UP Film Center</subfield><subfield code="c">1983</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -586,7 +586,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00016</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Experimental Cinema of the Philippines Symposium on Gerry de Leon. Part 1</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Experimental Cinema of the Philippines Symposium on Gerry de Leon. Part 1</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">E.C.P. Symposium : Gerry de Leon</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">Experimental Cinema of the Philippines</subfield><subfield code="c">1982-09-19</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -619,7 +619,7 @@
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00017</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Experimental Cinema of the Philippines Symposium on Gerry de Leon. Part 2</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Experimental Cinema of the Philippines Symposium on Gerry de Leon. Part 2</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">E.C.P. Symposium : Gerry de Leon</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">Experimental Cinema of the Philippines</subfield><subfield code="c">1982-09-19</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -651,7 +651,7 @@
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-01058</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00018</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 highlights</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -691,7 +691,7 @@
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Aguiluz, Amable, VI</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Father Balweg, rebel priest. Part I</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Father Balweg, rebel priest. Part I</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Balweg, the rebel priest Part - I (Title from container)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Moving Pictures Inc. &amp; Independent Cinema of the Philippines</subfield><subfield code="c">1986</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -726,7 +726,7 @@
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Aguiluz, Amable, VI</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Father Balweg, rebel priest. Part II</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Father Balweg, rebel priest. Part II</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Balweg, the rebel priest Part - II (Title from container)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Moving Pictures Inc. &amp; Independent Cinema of the Philippines</subfield><subfield code="c">1986</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -760,7 +760,7 @@
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Center, University of the Philippines Film</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Fr. Balweg rebel priest; Indian Film Festival</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Fr. Balweg rebel priest; Indian Film Festival</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Fr. Balweg Film Showing (Title from container)
 Indian Filmfest (Title from container)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">UP Film Center</subfield><subfield code="c">1987</subfield></datafield>
@@ -793,7 +793,7 @@ Indian Filmfest (Title from container)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00022</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Red, Raymond</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Ang magpakailanman; Anino; Isang araw sa bangketa ng kanto ng Katipunan</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Ang magpakailanman; Anino; Isang araw sa bangketa ng kanto ng Katipunan</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Ang magpakailanman = Eternity; Anino = Shadow; Isang araw sa bangketa ng kanto ng Katipunan = A Day in the street corner of Katipunan</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">UP Film Center; Goethe Institut</subfield><subfield code="c">1980s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -839,7 +839,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00023</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Reyes, Restituto A.</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">The Philippines: "Rising over red tide"</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">The Philippines: "Rising over red tide"</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">UP Marine Science Institute in collaboration with UP Film Center</subfield><subfield code="c">1993</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">002106</subfield></datafield>
@@ -870,7 +870,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-00399</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00024</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">8th Cinema as art</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">8th Cinema as art</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">Undated</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">000352</subfield></datafield>
@@ -896,7 +896,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00025</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Aguiluz, Amable, VI</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Banahaw, the holy mountain</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Banahaw, the holy mountain</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Mt. Banahaw, holy mountain; Mount Banahaw, holy mountain</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">Filipinas Foundation, Inc.</subfield><subfield code="c">1976</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -928,7 +928,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00026</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Lemoine, Bernard</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">L'emploi du temps = The time schedule</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">L'emploi du temps = The time schedule</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">A game between time and camera; A game between time and camera (training film); Time and camera</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">France</subfield><subfield code="b">Film de la Elbee; Film de la Pleiade</subfield><subfield code="c">1967</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">black and white</subfield></datafield>
@@ -961,7 +961,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Center, University of the Philippines Film</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">5th Manila Short Film Festival</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">5th Manila Short Film Festival</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Fifth Manila Short Film Festival; UP Film Center's 5th Manila Short Film Festival; 5th Short Film Fest; [5th Manila Short Film Festival interviews]</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">U.P. Film Center</subfield><subfield code="c">1985-04</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1004,7 +1004,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Atienza, Josephine</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">[6th Cinema-as-Art Workshop short film compilation]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">[6th Cinema-as-Art Workshop short film compilation]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Sixth Cinema-as-Art Workshop; Sorbetero; Ang lumikha; And the word was made flesh; Angelus</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">U.P. Film Center</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1048,7 +1048,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00029</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Experimental Cinema of the Philippines Symposium on Gerry de Leon</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Experimental Cinema of the Philippines Symposium on Gerry de Leon</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">E.C.P. Symposium : Gerry de Leon</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">Experimental Cinema of the Philippines</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1081,7 +1081,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-00791</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00030</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 festival highlights</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 highlights</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1112,7 +1112,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-00800</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00031</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : opening ceremonies : Presidential Family arrivals and lobby coverage]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : opening ceremonies : Presidential Family arrivals and lobby coverage]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 opening ceremonies; MIFF '82 opening ceremonies</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1146,7 +1146,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00032</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : Pangkat Kawayan performance]. Reel 2</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : Pangkat Kawayan performance]. Reel 2</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 Pangkat Kawayan performance; MIFF '82 Pangkat Kawayan performance</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-26</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1181,7 +1181,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-00804</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00033</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : interview with 'How Do I Make It in the Movies' cast and crew]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : interview with 'How Do I Make It in the Movies' cast and crew]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 interview with 'How Do I Make It in the Movies' cast and crew; MIFF '82 interview with 'How Do I Make It in the Movies' cast and crew</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-21</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1216,7 +1216,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00034</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : interviews with Milomir Marinović, Weng-Weng, and Indonesian delegation]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : interviews with Milomir Marinović, Weng-Weng, and Indonesian delegation]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 interviews with Milomir Marinović, Weng-Weng, and Indonesian delegation; MIFF '82 interviews with Milomir Marinović, Weng-Weng, and Indonesian delegation</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-19</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1252,7 +1252,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">GMA Network, Inc.</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Handong ng Pilipino sa Mundo; Electronic revolution; People power &amp; four days of revolution; Okey ang Pinoy</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Handong ng Pilipino sa Mundo; Electronic revolution; People power &amp; four days of revolution; Okey ang Pinoy</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">GMA News; Philippine Airlines; Kapisanan ng mga Brodkaster ng Pilipinas (KBP); J. Walter Thompson Co. (Phils.) Inc.</subfield><subfield code="c">1986</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">004703</subfield></datafield>
@@ -1305,7 +1305,7 @@ Fruto Corre (director); Rene Boncocan (music)</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Estrada, Cynthia</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Unwed mother; Kristo; Binay</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Unwed mother; Kristo; Binay</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Binay, Metro Aide</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">UP Film Center and Varan</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1345,7 +1345,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Navasero, Dimas Rico</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Bodabil; Alingawngaw; Jeepney driver; Mahanito</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Bodabil; Alingawngaw; Jeepney driver; Mahanito</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">Noman Films; UP Film Center</subfield><subfield code="c">1980s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">010116</subfield></datafield>
@@ -1389,7 +1389,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Costard, Hellmuth, 1940-</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Experimental films - late 60's</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Experimental films - late 60's</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Selbstschuesse = Self shots; Warum hast du mich wachgeküsst? = Why Did You Kiss Me Awake?; Jüm-Jüm; Same player shoots again; Adolf Winkelmann, Kassel, 9.12.1967, 11.54h 9; Polly</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Germany</subfield><subfield code="b">Cinegrafik; Wim Wenders Stiftung; Adolf Winkelmann Filmproduktion</subfield><subfield code="c">1960s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color + black &amp; white</subfield></datafield>
@@ -1437,7 +1437,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Huillet, Danièle</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Experimental films last part of 20s &amp; start of 50's</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Experimental films last part of 20s &amp; start of 50's</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Reflektorische Farblichtspiele = Reflecting Color-Light-Play; The Studio of Dr. Faust = Ateljéinteriör; Suden im schatter ein = South in the shadow; Geschwindigkeit = Speed; Machorka-Muff</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Germany; Sweden</subfield><subfield code="b">F.-J. Spieker (Munich);  Insel-Film; Edgar Reitz Filmproduktion; Cineropa-Film and Walter Krüttner</subfield><subfield code="c">Various dates</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color + black &amp; white</subfield></datafield>
@@ -1490,7 +1490,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-01571</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00040</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">The U.N. hour. May 14, 1988 episode</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">The U.N. hour. May 14, 1988 episode</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">The United Nations hour; The U.N. hour : World Decade of Culture with Virginia R. Moreno; VRM : World Decade of Culture</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Makati Ciy, Philippines</subfield><subfield code="b">U.N. Information Centre; PTV-4 Public Affairs</subfield><subfield code="c">1988-05-14</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1534,7 +1534,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00041</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Red, Raymond</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Ang magpakailanman; Anino; Isang araw sa bangketa ng Katipunan; The criminal</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Ang magpakailanman; Anino; Isang araw sa bangketa ng Katipunan; The criminal</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Ang magpakailanman = Eternity; Anino = Shadow; Isang araw sa bangketa ng kanto ng Katipunan = A Day in the street corner of Katipunan</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">UP Film Center; Media Concepts, Inc.</subfield><subfield code="c">1980s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1589,7 +1589,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00042</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Red, Raymond</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Ang magpakailanman; Sa likod ng himala; Lansangan; The criminal</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Ang magpakailanman; Sa likod ng himala; Lansangan; The criminal</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Ang magpakailanman = Eternity</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">UP Film Center; Media Concepts, Inc.</subfield><subfield code="c">1980s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1647,7 +1647,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Kristl, Vlado</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Experimental films last of 50s to 60's; start of late 60's</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Experimental films last of 50s to 60's; start of late 60's</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Madeleine, Madeleine; Inside out; Eine regnerische Nacht in Potsdam =  = A rainy night in Potsdam</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Germany</subfield><subfield code="b">Houwer-Film; Cinegrafik Hamburg</subfield><subfield code="c">Various dates</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1696,7 +1696,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-00148</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00044</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Luncheon in honor of the delegates of the Manila International Film Festival</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Luncheon in honor of the delegates of the Manila International Film Festival</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1981</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">010245</subfield></datafield>
@@ -1728,7 +1728,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00045</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 Dinner for delegates</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 Dinner for delegates</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1981</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">010217</subfield></datafield>
@@ -1757,7 +1757,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00046</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="100" ind1="1" ind2=" "><subfield code="a">Abaya, Marilou Diaz-</subfield><subfield code="e">creator</subfield><subfield code="4">cre</subfield></datafield>
-<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Babaeng babae</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Babaeng babae</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Video-documentary on women</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Quezon City, Philippines</subfield><subfield code="b">Ateneo Center for Social Policy and Public Affairs</subfield><subfield code="c">1992</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color + black &amp; white</subfield></datafield>
@@ -1788,7 +1788,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-00743</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00047</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Symposium (film production)</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Symposium (film production)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">001917</subfield></datafield>
@@ -1821,7 +1821,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00048</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Banquet Hall PMPPA</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Banquet Hall PMPPA</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">002130</subfield></datafield>
@@ -1853,7 +1853,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-00742</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00049</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Video of Satyagit Ray</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Video of Satyagit Ray</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Interview - Satyajit Ray - Press Con (Title from the tape's label)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1882,7 +1882,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-01551</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00050</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : opening ceremonies and ribbon cutting. Part 1]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : opening ceremonies and ribbon cutting. Part 1]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 opening ceremonies; MIFF '82 opening ceremonies</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Film Archives of the Philippines; Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-18</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1919,7 +1919,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-02169</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00051</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : closing night dinner and reception. Part 5]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : closing night dinner and reception. Part 5]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 closing night dinner and reception; MIFF '82 closing night dinner and reception</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-29</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1955,7 +1955,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-02225</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00052</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : closing night : Golden Eagle Awards and Symposia speakers presentation. Part 3]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[1982 MIFF : closing night : Golden Eagle Awards and Symposia speakers presentation. Part 3]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 closing night Golden Eagle Awards; MIFF '82 closing night Golden Eagle Awards</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-29</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -1990,7 +1990,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00053</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Guests arrival to the Manila Film Center]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Guests arrival to the Manila Film Center]</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">000607</subfield></datafield>
@@ -2017,7 +2017,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00054</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Eddie Romero interview</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Eddie Romero interview</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-21</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">002221</subfield></datafield>
@@ -2053,7 +2053,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00055</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">spa</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Crowd entering movie theatre</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Crowd entering movie theatre</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Film Center cov. "Body Heat' and "Los Viernes dela..."</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-28</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -2082,7 +2082,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00056</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 interviews Rita Gomez / Robert Arevalo</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF '82 interviews Rita Gomez / Robert Arevalo</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">MIFF interview 1. Rita Gomez 2. Robert Arevalo 3. Diff. starts (roving) (title from the tape's label)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -2116,7 +2116,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00057</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF interview 1. Bembol Rocco 2. Meeting: Johnny Litton 3. Cirio Santiago</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF interview 1. Bembol Rocco 2. Meeting: Johnny Litton 3. Cirio Santiago</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">002204</subfield></datafield>
@@ -2151,7 +2151,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00058</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">1. Interview w/ Dr. Bienvenido Lumbera | 2. Excerpts from 1. DUPLO, "Gabi ng Kundiman" | 2. Dalagang bukid | 3. PLT-CBB MATERIAL (Version 1)</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">1. Interview w/ Dr. Bienvenido Lumbera | 2. Excerpts from 1. DUPLO, "Gabi ng Kundiman" | 2. Dalagang bukid | 3. PLT-CBB MATERIAL (Version 1)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">Cultural Center of the Philippines</subfield><subfield code="c">1980s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">002230</subfield></datafield>
@@ -2191,7 +2191,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00059</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[MIFF '82 festival highlights. January 28 episode]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[MIFF '82 festival highlights. January 28 episode]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Manila International Film Festival 1982 highlights</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-28</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -2235,7 +2235,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-01076</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00060</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Artworks in the Philippine International Convention Center]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Artworks in the Philippine International Convention Center]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Paintings sceneries logo MIFF (title from the tape's cover)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -2261,7 +2261,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-01050</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00061</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Symposium on film marketing</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">Symposium on film marketing</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982-01-26</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">002215</subfield></datafield>
@@ -2292,7 +2292,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00062</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF interview: Tony Santos, Sr., Nora Aunor</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">MIFF interview: Tony Santos, Sr., Nora Aunor</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1981-01-10</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">001859</subfield></datafield>
@@ -2324,7 +2324,7 @@ Binay (00:36:31 - 00:59:22)</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">UPFI-UM-01075</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)um00063</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Press conference of Satyajit Ray]</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Press conference of Satyajit Ray]</subfield></datafield>
 <datafield tag="246" ind1="3" ind2=" "><subfield code="a">Press con S. Ray (title from tape's label)</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="a">Manila, Philippines</subfield><subfield code="b">Maharlika Broadcasting System (MBS-4)</subfield><subfield code="c">1982</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
@@ -24854,7 +24854,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)vh00001</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Student film screening reel</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Student film screening reel</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1996</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">011200</subfield></datafield>
@@ -24882,7 +24882,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-VH-002</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)vh00002</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Documentary programme, episode 4</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Documentary programme, episode 4</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1999-08</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">004530</subfield></datafield>
@@ -24908,7 +24908,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-VH-003</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)vh00003</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Lecture recording</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Lecture recording</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1994</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">013510</subfield></datafield>
@@ -24935,7 +24935,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)bm00001</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Broadcast dub, festival news</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Broadcast dub, festival news</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1984</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">001800</subfield></datafield>
@@ -24961,7 +24961,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-BM-002</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)bm00002</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">tgl</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Filmmaking workshop highlights</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Filmmaking workshop highlights</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1988</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">002740</subfield></datafield>
@@ -24986,7 +24986,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-BM-003</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)bm00003</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Interview master tape</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Interview master tape</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1980s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">005215</subfield></datafield>
@@ -25072,7 +25072,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-SC-001</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)sc00001</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Untitled thesis film, shooting script</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Untitled thesis film, shooting script</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">2003</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="336" ind1=" " ind2=" "><subfield code="a">two-dimensional moving image</subfield><subfield code="b">tdi</subfield><subfield code="2">rdacontent</subfield></datafield>
@@ -25094,7 +25094,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-SC-002</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)sc00002</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Short film treatment</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Short film treatment</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1991</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="336" ind1=" " ind2=" "><subfield code="a">two-dimensional moving image</subfield><subfield code="b">tdi</subfield><subfield code="2">rdacontent</subfield></datafield>
@@ -25117,7 +25117,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)sc00003</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Dialogue list for subtitling</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Dialogue list for subtitling</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">2010</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="336" ind1=" " ind2=" "><subfield code="a">two-dimensional moving image</subfield><subfield code="b">tdi</subfield><subfield code="2">rdacontent</subfield></datafield>
@@ -25138,7 +25138,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <controlfield tag="008">000000n        xx                  und d</controlfield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-OB-001</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)ob00001</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] 16mm film camera</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] 16mm film camera</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1960s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="336" ind1=" " ind2=" "><subfield code="a">two-dimensional moving image</subfield><subfield code="b">tdi</subfield><subfield code="2">rdacontent</subfield></datafield>
@@ -25157,7 +25157,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <controlfield tag="008">000000n        xx                  und d</controlfield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-OB-002</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)ob00002</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Film projector</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Film projector</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1970s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="336" ind1=" " ind2=" "><subfield code="a">two-dimensional moving image</subfield><subfield code="b">tdi</subfield><subfield code="2">rdacontent</subfield></datafield>
@@ -25176,7 +25176,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <controlfield tag="008">000000n        xx                  und d</controlfield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-OB-003</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)ob00003</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Festival award trophy</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Festival award trophy</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1990s</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="336" ind1=" " ind2=" "><subfield code="a">two-dimensional moving image</subfield><subfield code="b">tdi</subfield><subfield code="2">rdacontent</subfield></datafield>
@@ -25196,7 +25196,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-OD-001</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)od00001</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">und</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Film score recordings</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Film score recordings</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">2003</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">005820</subfield></datafield>
@@ -25222,7 +25222,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)od00002</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Thesis films 2004, disc 1</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Thesis films 2004, disc 1</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">2004</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield><subfield code="b">sound</subfield><subfield code="b">color</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">014500</subfield></datafield>
@@ -25250,7 +25250,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-OR-001</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)or00001</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Location sound, reel 3</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Location sound, reel 3</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1983~</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">003000</subfield></datafield>
@@ -25275,7 +25275,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)or00002</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Radio programme master</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Radio programme master</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">198X</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">002830</subfield></datafield>
@@ -25300,7 +25300,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-CT-001</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)ct00001</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">fil</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Oral history interview</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Oral history interview</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1995-08-12</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">005800</subfield></datafield>
@@ -25326,7 +25326,7 @@ Award:  UPFI Best Thesis 2007-2008</subfield></datafield>
 <datafield tag="024" ind1="8" ind2=" "><subfield code="a">SAMPLE-CT-002</subfield></datafield>
 <datafield tag="035" ind1=" " ind2=" "><subfield code="a">(PhUPFI)ct00002</subfield></datafield>
 <datafield tag="041" ind1=" " ind2=" "><subfield code="a">eng</subfield></datafield>
-<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Seminar lecture recording</subfield><subfield code="h">[videorecording]</subfield></datafield>
+<datafield tag="245" ind1="0" ind2="0"><subfield code="a">[Sample] Seminar lecture recording</subfield></datafield>
 <datafield tag="264" ind1=" " ind2="1"><subfield code="c">1999</subfield></datafield>
 <datafield tag="300" ind1=" " ind2=" "><subfield code="a">1 videocassette</subfield></datafield>
 <datafield tag="306" ind1=" " ind2=" "><subfield code="a">012800</subfield></datafield>

@@ -47,7 +47,7 @@ def build(r, warn):
     names=sp(r["creator"]); 
     if names: add("100","1"," ",[("a",flip(names[0])),("e","creator"),("4","cre")]); names=names[1:]
     title=r["title"] or "[Untitled]"
-    add("245","1" if names or df and any(x[0]=="100" for x in df) else "0","0",[("a",title),("h","[videorecording]") if lead=="g" else ("a","")])
+    add("245","1" if names or df and any(x[0]=="100" for x in df) else "0","0",[("a",title)])
     if r["alternative"]: add("246","3"," ",[("a",r["alternative"])])
     add("264"," ","1",[("c",r["date"])]) if r["date"] and not r["publisher"] else add("264"," ","1",[("a",r["pub_place"]),("b",r["publisher"]),("c",r["date"])])
     add("300"," "," ",[("a",r["extent"] or "1 "+c338),("b","sound" if r["sound"]=="Sound" else ""),("b",r["color"].lower() if r["color"] else "")])
