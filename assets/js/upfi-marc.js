@@ -48,7 +48,7 @@
     add("346", "\\\\", [["b", r.broadcast_standard]]);
     add("490", "0\\", [["a", r.series]]);
     add("520", "\\\\", [["a", r.description]]);
-    add("505", "\\\\", [["a", r.contents]]);
+    add("505", "0\\", [["a", r.contents]]);
     if (r.rights) { add("540", "\\\\", [["a", r.rights], ["u", r.rightsstatement]]); }
     add("506", "\\\\", [["a", r.access]]);
     add("511", "1\\", [["a", sp(r.cast).map(function (x) { return x.replace(/\s*\(.*?\)/g, ""); }).join("; ")]]);
