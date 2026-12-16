@@ -1,0 +1,39 @@
+830 records
+37 warnings
+um00004: date '1980s' not usable for 008
+um00022: date '1980s' not usable for 008
+um00024: date 'Undated' not usable for 008
+um00037: date '1980s' not usable for 008
+um00038: date '1960s' not usable for 008
+um00039: date 'Various dates' not usable for 008
+um00041: date '1980s' not usable for 008
+um00042: date '1980s' not usable for 008
+um00043: date 'Various dates' not usable for 008
+um00058: date '1980s' not usable for 008
+dg00552: date '' not usable for 008
+dg00553: date '' not usable for 008
+dg00562: date '' not usable for 008
+dg00563: date '' not usable for 008
+dg00564: date '' not usable for 008
+dg00565: date '' not usable for 008
+dg00568: date '' not usable for 008
+dg00574: date '' not usable for 008
+dg00575: date '' not usable for 008
+dg00577: date '' not usable for 008
+dg00595: date '' not usable for 008
+dg00612: date '' not usable for 008
+dg00613: date '' not usable for 008
+dg00618: date '' not usable for 008
+dg00619: date '' not usable for 008
+dg00639: date '' not usable for 008
+pr00013: date '1990s' not usable for 008
+pr00021: date '1970s' not usable for 008
+pr00026: date '1996-1997?' not usable for 008
+pr00043: date '2001-2004' not usable for 008
+bm00003: date '1980s' not usable for 008
+st00001: date '1970s' not usable for 008
+ob00001: date '1960s' not usable for 008
+ob00002: date '1970s' not usable for 008
+ob00003: date '1990s' not usable for 008
+or00001: date '1983~' not usable for 008
+or00002: date '198X' not usable for 008
