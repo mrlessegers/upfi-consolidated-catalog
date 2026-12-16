@@ -61,7 +61,7 @@ def build(r, warn):
     add("344"," "," ",[("a","analog" if r["analog_digital"]=="Analog" else "digital" if r["analog_digital"] else "")])
     add("346"," "," ",[("b",r["broadcast_standard"])])
     add("490","0"," ",[("a",r["series"])])
-    for k,tag in (("description","520"),("contents","505")): add(tag," "," ",[("a",r[k])])
+    for k,tag in (("description","520"),("contents","505")): add(tag,"0" if tag=="505" else " "," ",[("a",r[k])])
     if r["rights"]: add("540"," "," ",[("a",r["rights"]),("u",r["rightsstatement"])])
     add("506"," "," ",[("a",r["access"])])
     add("511","1"," ",[("a","; ".join(re.sub(r"\s*\(.*?\)","",x) for x in sp(r["cast"])))])

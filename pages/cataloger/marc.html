@@ -41,7 +41,15 @@ sitemap: false
   el("marcTitle").textContent = "Edit MARC record " + id;
   el("marcBack").href = {{ '/item.html?id=' | relative_url | jsonify }} + encodeURIComponent(id);
   function msg(k, h) { el("marcMsg").innerHTML = '<div class="alert alert-' + k + '">' + h + "</div>"; }
+  function allowed(set) { return set.split("").map(function (c) { return c === "\\" ? "blank" : c; }).join(", "); }
   var firstBad = -1;
+  /* allowed indicator values per tag (MARC 21); "\\" = blank. Tags not listed are not checked. */
+  var IND = { "024": ["01234578\\", "01\\"], "035": ["\\", "\\"], "041": ["01\\", "7\\"], "100": ["013", "\\"], "110": ["012", "\\"], "111": ["012", "\\"],
+    "130": ["0123456789", "\\"], "245": ["01", "0123456789"], "246": ["0123", "012345678\\"], "264": ["23\\", "01234"], "300": ["\\", "\\"], "306": ["\\", "\\"],
+    "336": ["\\", "\\"], "337": ["\\", "\\"], "338": ["\\", "\\"], "344": ["\\", "\\"], "346": ["\\", "\\"], "490": ["01", "\\"], "505": ["0128", "\\0"],
+    "506": ["\\01", "\\"], "508": ["\\", "\\"], "511": ["01", "\\"], "520": ["\\012348", "\\"], "540": ["\\", "\\"], "546": ["\\", "\\"],
+    "650": ["\\012", "01234567"], "651": ["\\", "01234567"], "653": ["\\012", "\\0123456"], "655": ["\\", "01234567"],
+    "700": ["013", "\\2"], "710": ["012", "\\2"], "711": ["012", "\\2"], "787": ["01", "\\8"], "852": ["\\0123478", "\\012"], "856": ["\\01234 5 6 7".replace(/ /g, ""), "\\0128"] };
   function goLine(idx) {
     var ta = el("marcEditor"), ls = ta.value.split("\n"), pos = 0;
     if (idx < 0 || idx >= ls.length) { return; }
@@ -73,6 +81,11 @@ sitemap: false
       var m = /^=(LDR|\d{3})  (.*)$/.exec(l);
       if (!m) { bad.push([i, "expected =TAG, two spaces, then data"]); return; }
       has[m[1]] = 1;
+      var ind = IND[m[1]], ix = m[2].slice(0, 2).replace(/[ #]/g, "\\");
+      if (ind && m[1] > "009" && ix.length === 2) {
+        if (ind[0].indexOf(ix[0]) < 0) { bad.push([i, m[1] + " first indicator '" + (ix[0] === "\\" ? "blank" : ix[0]) + "' is not valid (allowed: " + allowed(ind[0]) + ")"]); return; }
+        if (ind[1].indexOf(ix[1]) < 0) { bad.push([i, m[1] + " second indicator '" + (ix[1] === "\\" ? "blank" : ix[1]) + "' is not valid (allowed: " + allowed(ind[1]) + ")"]); return; }
+      }
       if (m[1] !== "LDR" && m[1] > "009" && !/^[\\ 0-9#]{2}(\$.[^$]*)+$/.test(m[2])) { bad.push([i, m[1] + " needs two indicators and at least one $subfield"]); }
     });
     ["LDR", "001", "245"].forEach(function (t) { if (!has[t]) { bad.push([-1, "missing " + t]); } });
