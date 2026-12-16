@@ -9,9 +9,22 @@ sitemap: false
 <h1 class="upfi-title" id="marcTitle">Edit MARC record</h1>
 <p class="mb-4" style="max-width:52rem">One line per field in MarcEdit mnemonic form: <code style="white-space:pre">=245  10$aTitle$bSubtitle</code>. Indicators come right after the two spaces (<code>\</code> means blank); control fields (001–009) hold plain text. Add, delete or reorder lines freely. Saving stores your version for this record, so later changes to the catalog fields no longer change its MARC until you reset it.</p>
 <div id="marcSignedOut" class="upfi-panel d-none"><div id="marcGsi" class="my-2"></div><p class="small mb-0">Sign in to edit. Only catalogers on the e-mail list can edit records.</p></div>
+<style>
+.marc-wrap{display:flex;border:1px solid #ccc;border-radius:4px;background:#fff;overflow:hidden}
+.marc-gutter{width:3.4rem;flex:none;overflow:hidden;background:#f1f1f1;border-right:1px solid #ddd;text-align:right;padding:.9rem .5rem .9rem 0;font:13px/19.5px ui-monospace,Menlo,monospace;color:#999;user-select:none;white-space:pre}
+.marc-gutter .bad{color:#fff;background:#dc3545;font-weight:700;display:block}
+.marc-gutter span{display:block;height:19.5px;padding-right:.5rem}
+.marc-ta{position:relative;flex:1;min-width:0}
+.marc-wrap .upfi-marc-editor{border:0;border-radius:0;margin:0;display:block;line-height:19.5px;padding:.9rem 1rem;min-height:28rem;overflow:auto;background:transparent;width:100%}
+.marc-hl{position:absolute;left:0;right:0;top:0;height:100%;overflow:hidden;pointer-events:none}
+.marc-hl i{position:absolute;left:0;right:0;height:19.5px;background:rgba(220,53,69,.18);border-top:1px solid rgba(220,53,69,.5);border-bottom:1px solid rgba(220,53,69,.5)}
+</style>
 <div id="marcMsg" role="status" aria-live="polite"></div>
 <div id="marcForm" class="d-none">
-  <textarea id="marcEditor" class="upfi-marc-editor" spellcheck="false" aria-label="MARC record"></textarea>
+  <div class="marc-wrap">
+    <div id="marcGutter" class="marc-gutter" aria-hidden="true"></div>
+    <div class="marc-ta"><textarea id="marcEditor" class="upfi-marc-editor" wrap="off" spellcheck="false" aria-label="MARC record"></textarea><div id="marcHl" class="marc-hl" aria-hidden="true"></div></div>
+  </div>
   <div id="marcCheck" class="small my-2"></div>
   <div class="d-flex gap-2 flex-wrap">
     <button id="marcSave" class="btn btn-dark" type="button">Save MARC</button>
@@ -29,18 +42,34 @@ sitemap: false
   el("marcBack").href = {{ '/item.html?id=' | relative_url | jsonify }} + encodeURIComponent(id);
   function msg(k, h) { el("marcMsg").innerHTML = '<div class="alert alert-' + k + '">' + h + "</div>"; }
   var firstBad = -1;
-  function goLine(n) {
+  function goLine(idx) {
     var ta = el("marcEditor"), ls = ta.value.split("\n"), pos = 0;
-    var raw = ta.value.split(/\r?\n/).filter(function (l) { return l.trim(); })[n];
-    var idx = ls.indexOf(raw); if (idx < 0) { return; }
+    if (idx < 0 || idx >= ls.length) { return; }
     for (var i = 0; i < idx; i++) { pos += ls[i].length + 1; }
-    ta.focus(); ta.setSelectionRange(pos, pos + raw.length);
-    ta.scrollTop = Math.max(0, idx * 19.5 - ta.clientHeight / 2);
+    ta.focus(); ta.setSelectionRange(pos, pos + ls[idx].length);
+    ta.scrollTop = Math.max(0, idx * 19.5 - ta.clientHeight / 2); sync();
   }
   el("marcCheck").addEventListener("click", function (e) { var a = e.target.closest(".marc-go"); if (a) { e.preventDefault(); goLine(+a.getAttribute("data-i")); } });
+  function paint(badIdx) {
+    var ta = el("marcEditor"), n = ta.value.split("\n").length, g = "", h = "";
+    for (var i = 0; i < n; i++) {
+      var bad = badIdx.indexOf(i) > -1;
+      g += '<span' + (bad ? ' class="bad"' : "") + ">" + (i + 1) + "</span>";
+      if (bad) { h += '<i style="top:' + (14.4 + i * 19.5) + 'px"></i>'; }
+    }
+    el("marcGutter").innerHTML = g; el("marcHl").innerHTML = '<div style="position:relative">' + h + "</div>";
+    sync();
+  }
+  function sync() {
+    var ta = el("marcEditor");
+    el("marcGutter").firstChild && (el("marcGutter").scrollTop = ta.scrollTop);
+    var hl = el("marcHl").firstChild; if (hl) { hl.style.transform = "translate(" + (-ta.scrollLeft) + "px," + (-ta.scrollTop) + "px)"; }
+  }
+  el("marcEditor").addEventListener("scroll", sync);
   function check() {
-    var lines = el("marcEditor").value.split(/\r?\n/).filter(function (l) { return l.trim(); }), bad = [], has = {};
-    lines.forEach(function (l, i) {
+    var all = el("marcEditor").value.split("\n"), bad = [], has = {};
+    all.forEach(function (l, i) {
+      l = l.replace(/\r$/, ""); if (!l.trim()) { return; }
       var m = /^=(LDR|\d{3})  (.*)$/.exec(l);
       if (!m) { bad.push([i, "expected =TAG, two spaces, then data"]); return; }
       has[m[1]] = 1;
@@ -48,7 +77,9 @@ sitemap: false
     });
     ["LDR", "001", "245"].forEach(function (t) { if (!has[t]) { bad.push([-1, "missing " + t]); } });
     firstBad = bad.length ? bad[0][0] : -1;
-    el("marcCheck").innerHTML = bad.length ? '<span class="text-danger">' + bad.map(function (b) { return b[0] < 0 ? esc(b[1]) : '<a href="#" class="marc-go text-danger" data-i="' + b[0] + '">Line ' + (b[0] + 1) + '</a>: ' + esc(b[1]) + " <code>" + esc(lines[b[0]].slice(0, 70)) + "</code>"; }).join("<br>") + "</span>" : '<span class="text-muted">' + lines.length + " fields · looks valid</span>";
+    paint(bad.map(function (b) { return b[0]; }));
+    var nf = all.filter(function (l) { return l.trim(); }).length;
+    el("marcCheck").innerHTML = bad.length ? '<span class="text-danger">' + bad.map(function (b) { return b[0] < 0 ? esc(b[1]) : '<a href="#" class="marc-go text-danger" data-i="' + b[0] + '">Line ' + (b[0] + 1) + "</a>: " + esc(b[1]) + " <code>" + esc(all[b[0]].slice(0, 70)) + "</code>"; }).join("<br>") + "</span>" : '<span class="text-muted">' + nf + " fields · looks valid</span>";
     return !bad.length;
   }
   el("marcEditor").addEventListener("input", check);
