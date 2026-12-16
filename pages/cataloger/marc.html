@@ -5,6 +5,7 @@ permalink: /cataloger/marc.html
 sitemap: false
 ---
 {% include upfi/config-js.html %}
+<script src="{{ '/assets/js/upfi-marc.js' | relative_url }}"></script>
 <h1 class="upfi-title" id="marcTitle">Edit MARC record</h1>
 <p class="upfi-blurb">One line per field in MarcEdit mnemonic form: <code>=245  10$aTitle$bSubtitle</code>. Indicators come right after the two spaces (<code>\\</code> means blank); control fields (001–009) hold plain text. Add, delete or reorder lines freely. Saving stores your version for this record, so later changes to the catalog fields no longer change its MARC until you reset it.</p>
 <div id="marcSignedOut" class="upfi-panel d-none"><div id="marcGsi" class="my-2"></div><p class="small mb-0">Sign in to edit. Only catalogers on the e-mail list can edit records.</p></div>
@@ -43,10 +44,9 @@ sitemap: false
   function load() {
     el("marcSignedOut").classList.add("d-none");
     msg("secondary", "Loading " + esc(id) + "…");
-    Promise.all([UPFI.getRecord(id), fetch({{ '/marc/records.json' | relative_url | jsonify }}).then(function (r) { return r.json(); })]).then(function (a) {
-      rec = a[0].record; rev = a[0].rev; var g = a[1][id] || {};
-      gen = g.generated || g.marc || "";
-      el("marcEditor").value = rec.marc_record || g.marc || "";
+    UPFI.getRecord(id).then(function (a) {
+      rec = a.record; rev = a.rev; gen = UPFIMarc.generate(rec);
+      el("marcEditor").value = rec.marc_record || gen;
       el("marcForm").classList.remove("d-none"); el("marcMsg").innerHTML = ""; check();
     }).catch(function (e) { msg("danger", esc(e.message)); });
   }

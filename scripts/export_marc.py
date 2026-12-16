@@ -65,7 +65,7 @@ def build(r, warn):
     add("508"," "," ",[("a",r["crew"])])
     add("546"," "," ",[("a","; ".join(langs))])
     for s in sp(r["lcsh_subject"]):
-        p=s.split("--"); add("650"," ","0",[("a",p[0])]+[("x" if i==0 else "z" if re.search(r"Philippines|\(",q) else "y" if re.search(r"\d{3}",q) else "x",q) for i,q in enumerate(p[1:])])
+        p=s.split("--"); add("650"," ","0",[("a",p[0])]+[("z" if re.search(r"Philippines|\(",q) else "y" if re.search(r"\d{3}",q) else "x",q) for i,q in enumerate(p[1:])])
     for s in sp(r["subject"]): add("653"," "," ",[("a",s)])
     for g in sp(r["genre"])+sp(r["form"]): add("655"," ","7",[("a",g),("2","lcgft")])
     if r["object_type_aat"]: add("655"," ","7",[("a",r["object_type_aat"]),("2","aat")])
@@ -74,8 +74,8 @@ def build(r, warn):
         if u and "id.loc.gov/authorities" in u: add("700","1"," ",[("a",flip(lab)),("0",u)])
     for rec in sp(r["related_records"]): add("787","0","8",[("i","Related record:"),("w",f"({ORGCODE}){rec}")])
     add("852"," "," ",[("a",ORG),("b",ORGCODE),("h",r["shelf_location"]),("p",r["objectid"])])
-    base="https://mrlessegers.github.io/upfi-consolidated-catalog/items/"
-    add("856","4","2",[("u",base+r["objectid"]+".html"),("z","Catalog record")])
+    base="https://mrlessegers.github.io/upfi-consolidated-catalog/item.html?id="
+    add("856","4","2",[("u",base+r["objectid"]),("z","Catalog record")])
     return lead,cf,df
 def mrk(lead,cf,df):
     o=[f"=LDR  00000n{lead}m a2200000 i 4500"]+[f"={t}  {v}" for t,v in sorted(cf.items())]
@@ -108,10 +108,8 @@ def main():
     warn=[];recs=[];js={}
     for r in rows:
         g=build(dict(r),warn); gen=mrk(*g); ov=(r.get("marc_record") or "").strip()
-        js[r["objectid"]]={"marc":ov or gen,"edited":bool(ov)}
-        if ov: js[r["objectid"]]["generated"]=gen; g=parse_mrk(ov)
+        if ov: g=parse_mrk(ov)
         recs.append(g)
-    import json; json.dump(js,open(os.path.join(ROOT,"marc/records.json"),"w",encoding="utf-8") if os.makedirs(os.path.join(ROOT,"marc"),exist_ok=True) is None else None,ensure_ascii=False)
     os.makedirs(os.path.join(ROOT,"marc"),exist_ok=True)
     with open(os.path.join(ROOT,"marc/upfi.xml"),"w",encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<collection xmlns="http://www.loc.gov/MARC21/slim">\n'+"\n".join(xml(*x) for x in recs)+"\n</collection>\n")

@@ -41,7 +41,7 @@ gallery: true
         </div>
     </div>
 
-    <section id="item-marc" class="upfi-marc d-none" aria-labelledby="marcHead">
+    <section id="item-marc" class="upfi-marc upfi-cataloger-only d-none" aria-labelledby="marcHead">
         <div class="d-flex align-items-baseline gap-3 flex-wrap">
             <h2 id="marcHead" class="h4 mb-0">MARC record</h2>
             <span id="marcEdited" class="small text-muted d-none">edited by a cataloger</span>
@@ -54,6 +54,7 @@ gallery: true
     <section id="item-related" class="upfi-related d-none" aria-labelledby="relatedHead"></section>
 
     {% include upfi/config-js.html %}
+    <script src="{{ '/assets/js/upfi-marc.js' | relative_url }}"></script>
     <script>
     (function () {
         var id = new URLSearchParams(location.search).get("id") || "";
@@ -63,13 +64,18 @@ gallery: true
         var m = mods[id.replace(/\d+$/, "")];
         var eu = id && window.UPFI ? UPFI.editUrl(id, m && m[0]) : "";
         document.getElementById("marcEditBtn").href = {{ '/cataloger/marc.html' | relative_url | jsonify }} + "?edit=" + encodeURIComponent(id);
-        fetch({{ '/marc/records.json' | relative_url | jsonify }}).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
-            var m = d[id]; if (!m) { return; }
-            document.getElementById("marcText").textContent = m.marc;
-            document.getElementById("item-marc").classList.remove("d-none");
-            if (m.edited) { document.getElementById("marcEdited").classList.remove("d-none"); }
-            document.getElementById("marcCopy").onclick = function () { if (navigator.clipboard) { navigator.clipboard.writeText(m.marc); this.textContent = "Copied"; } };
-        }).catch(function () {});
+        /* MARC is shown to signed-in catalogers only (private until the move to a private repository) */
+        function showMarc() {
+            if (!window.UPFI || !UPFI.isSignedIn()) { return; }
+            UPFI.getRecord(id).then(function (r) {
+                var ed = !!(r.record.marc_record || "").trim(), text = ed ? r.record.marc_record : UPFIMarc.generate(r.record);
+                document.getElementById("marcText").textContent = text;
+                document.getElementById("item-marc").classList.remove("d-none");
+                document.getElementById("marcEdited").classList.toggle("d-none", !ed);
+                document.getElementById("marcCopy").onclick = function () { if (navigator.clipboard) { navigator.clipboard.writeText(text); this.textContent = "Copied"; } };
+            }).catch(function () {});
+        }
+        showMarc();
         if (eu) { document.getElementById("editBtn").href = eu; } else { document.getElementById("editBtn").remove(); }
         if (m) {
             window.upfiModuleLabel = m[1].toUpperCase();
