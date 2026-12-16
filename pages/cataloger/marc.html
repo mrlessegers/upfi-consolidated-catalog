@@ -7,7 +7,7 @@ sitemap: false
 {% include upfi/config-js.html %}
 <script src="{{ '/assets/js/upfi-marc.js' | relative_url }}"></script>
 <h1 class="upfi-title" id="marcTitle">Edit MARC record</h1>
-<p class="upfi-blurb">One line per field in MarcEdit mnemonic form: <code>=245  10$aTitle$bSubtitle</code>. Indicators come right after the two spaces (<code>\\</code> means blank); control fields (001–009) hold plain text. Add, delete or reorder lines freely. Saving stores your version for this record, so later changes to the catalog fields no longer change its MARC until you reset it.</p>
+<p class="mb-4" style="max-width:52rem">One line per field in MarcEdit mnemonic form: <code style="white-space:pre">=245  10$aTitle$bSubtitle</code>. Indicators come right after the two spaces (<code>\</code> means blank); control fields (001–009) hold plain text. Add, delete or reorder lines freely. Saving stores your version for this record, so later changes to the catalog fields no longer change its MARC until you reset it.</p>
 <div id="marcSignedOut" class="upfi-panel d-none"><div id="marcGsi" class="my-2"></div><p class="small mb-0">Sign in to edit. Only catalogers on the e-mail list can edit records.</p></div>
 <div id="marcMsg" role="status" aria-live="polite"></div>
 <div id="marcForm" class="d-none">
@@ -28,16 +28,27 @@ sitemap: false
   el("marcTitle").textContent = "Edit MARC record " + id;
   el("marcBack").href = {{ '/item.html?id=' | relative_url | jsonify }} + encodeURIComponent(id);
   function msg(k, h) { el("marcMsg").innerHTML = '<div class="alert alert-' + k + '">' + h + "</div>"; }
+  var firstBad = -1;
+  function goLine(n) {
+    var ta = el("marcEditor"), ls = ta.value.split("\n"), pos = 0;
+    var raw = ta.value.split(/\r?\n/).filter(function (l) { return l.trim(); })[n];
+    var idx = ls.indexOf(raw); if (idx < 0) { return; }
+    for (var i = 0; i < idx; i++) { pos += ls[i].length + 1; }
+    ta.focus(); ta.setSelectionRange(pos, pos + raw.length);
+    ta.scrollTop = Math.max(0, idx * 19.5 - ta.clientHeight / 2);
+  }
+  el("marcCheck").addEventListener("click", function (e) { var a = e.target.closest(".marc-go"); if (a) { e.preventDefault(); goLine(+a.getAttribute("data-i")); } });
   function check() {
     var lines = el("marcEditor").value.split(/\r?\n/).filter(function (l) { return l.trim(); }), bad = [], has = {};
     lines.forEach(function (l, i) {
       var m = /^=(LDR|\d{3})  (.*)$/.exec(l);
-      if (!m) { bad.push("line " + (i + 1) + ": expected =TAG␣␣data"); return; }
+      if (!m) { bad.push([i, "expected =TAG, two spaces, then data"]); return; }
       has[m[1]] = 1;
-      if (m[1] !== "LDR" && m[1] > "009" && !/^[\\ 0-9#]{2}(\$.[^$]*)+$/.test(m[2])) { bad.push("line " + (i + 1) + ": " + m[1] + " needs two indicators and at least one $subfield"); }
+      if (m[1] !== "LDR" && m[1] > "009" && !/^[\\ 0-9#]{2}(\$.[^$]*)+$/.test(m[2])) { bad.push([i, m[1] + " needs two indicators and at least one $subfield"]); }
     });
-    ["LDR", "001", "245"].forEach(function (t) { if (!has[t]) { bad.push("missing " + t); } });
-    el("marcCheck").innerHTML = bad.length ? '<span class="text-danger">' + bad.map(esc).join("<br>") + "</span>" : '<span class="text-muted">' + lines.length + " fields · looks valid</span>";
+    ["LDR", "001", "245"].forEach(function (t) { if (!has[t]) { bad.push([-1, "missing " + t]); } });
+    firstBad = bad.length ? bad[0][0] : -1;
+    el("marcCheck").innerHTML = bad.length ? '<span class="text-danger">' + bad.map(function (b) { return b[0] < 0 ? esc(b[1]) : '<a href="#" class="marc-go text-danger" data-i="' + b[0] + '">Line ' + (b[0] + 1) + '</a>: ' + esc(b[1]) + " <code>" + esc(lines[b[0]].slice(0, 70)) + "</code>"; }).join("<br>") + "</span>" : '<span class="text-muted">' + lines.length + " fields · looks valid</span>";
     return !bad.length;
   }
   el("marcEditor").addEventListener("input", check);
@@ -57,7 +68,7 @@ sitemap: false
       return UPFI.getRecord(id).then(function (x) { rev = x.rev; rec = x.record; });
     }).catch(function (e) { msg("danger", esc(e.message)); });
   }
-  el("marcSave").onclick = function () { if (!check()) { msg("warning", "Fix the problems listed below the editor first."); return; } save(el("marcEditor").value.trim() === gen.trim() ? "" : el("marcEditor").value.trim()); };
+  el("marcSave").onclick = function () { if (!check()) { msg("warning", "Fix the problems listed below the editor first. The first one is selected."); goLine(firstBad); return; } save(el("marcEditor").value.trim() === gen.trim() ? "" : el("marcEditor").value.trim()); };
   el("marcReset").onclick = function () { el("marcEditor").value = gen; check(); save(""); };
   if (!id) { msg("warning", "No record number given."); }
   else if (!UPFI.isSignedIn()) {

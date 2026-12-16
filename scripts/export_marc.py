@@ -27,7 +27,10 @@ def edtf008(d):
     m=re.match(r"^(\d{4})(?:-(\d\d)(?:-(\d\d))?)?$",d or "")
     if not m: return "n","    ","    "
     return ("e",m.group(1),(m.group(2) or "  ")+(m.group(3) or "  ")) if m.group(3) else ("s",m.group(1),"    ")
+def clean(v):
+    v=re.sub(r"<[^>]*>"," ",v or ""); return re.sub(r"\s+"," ",v.replace("&amp;","&")).strip()
 def build(r, warn):
+    r={k:clean(v) for k,v in r.items()}
     pub = r["classification"]=="Public"
     for k in NEVER+([] if pub else SENSITIVE_EXTRA): r[k]=""
     lead,c337,c338,c338c = CARRIER.get(r["module"],("g","video","videocassette","vf"))
