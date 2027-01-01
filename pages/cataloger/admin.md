@@ -19,6 +19,7 @@ sitemap: false
   <ul class="nav upfi-admin-tabs mb-4" role="tablist">
     <li class="nav-item"><button class="nav-link active" data-tab="catalogers" type="button">Catalogers <span id="catCount" class="upfi-n"></span></button></li>
     <li class="nav-item"><button class="nav-link" data-tab="requests" type="button">Access requests <span id="reqCount" class="upfi-n"></span></button></li>
+    <li class="nav-item"><button class="nav-link" data-tab="collections" type="button">Collections</button></li>
   </ul>
   <div id="adminMsg" role="status" aria-live="polite"></div>
 
@@ -36,6 +37,17 @@ sitemap: false
       </table>
     </div>
     <p class="small text-muted">Changes apply within a minute. People sign in at <a href="{{ '/cataloger/' | relative_url }}">Catalogers</a> with Google; no GitHub account is needed.</p>
+  </section>
+
+  <section id="tab-collections" class="d-none">
+    <p class="text-muted">Hide a collection to remove it from the home page, menus, browse and search. Records are not deleted; Show brings it back. The site rebuilds in a minute or two.</p>
+    <div class="table-responsive">
+      <table class="table upfi-admin-table align-middle">
+        <thead><tr><th>Collection</th><th>Records</th><th>Status</th><th></th></tr></thead>
+        <tbody id="colRows"><tr><td colspan="4" class="text-muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="small text-muted">Hiding is visibility only: the records remain in the public repository until the catalog moves to a private one.</p>
   </section>
 
   <section id="tab-requests" class="d-none">
@@ -85,6 +97,7 @@ sitemap: false
       document.querySelectorAll(".upfi-admin-tabs .nav-link").forEach(function (x) { x.classList.toggle("active", x === b); });
       document.getElementById("tab-catalogers").classList.toggle("d-none", b.dataset.tab !== "catalogers");
       document.getElementById("tab-requests").classList.toggle("d-none", b.dataset.tab !== "requests");
+      document.getElementById("tab-collections").classList.toggle("d-none", b.dataset.tab !== "collections");
       msg.innerHTML = "";
     });
   });
@@ -162,6 +175,26 @@ sitemap: false
   document.getElementById("reqFilter").addEventListener("change", drawReqs);
   document.getElementById("reqSearch").addEventListener("input", drawReqs);
 
+  /* ---------- collections ---------- */
+  var COLS = [{% for m in site.data.catalog-modules.modules %}{% assign n = site.data[site.metadata] | where: 'module', m.key %}{ key: {{ m.key | jsonify }}, label: {{ m.label | jsonify }}, n: {{ n.size }} }{% unless forloop.last %},{% endunless %}{% endfor %}];
+  var hiddenNow = {{ site.data.hidden-collections.hidden | jsonify }} || [];
+  function drawCols() {
+    document.getElementById("colRows").innerHTML = COLS.map(function (c) {
+      var h = hiddenNow.indexOf(c.key) > -1;
+      return "<tr><td>" + esc(c.label) + "</td><td>" + c.n + "</td><td>" + (h ? '<span class="badge text-bg-secondary">Hidden</span>' : "Public") + '</td><td class="text-end"><button class="btn btn-sm ' + (h ? "btn-dark" : "btn-outline-dark") + '" data-key="' + c.key + '" data-hide="' + (h ? 0 : 1) + '" type="button">' + (h ? "Show" : "Hide") + "</button></td></tr>";
+    }).join("");
+  }
+  function loadCols() { UPFI.call("listHidden").then(function (j) { hiddenNow = j.hidden; drawCols(); }).catch(function () { drawCols(); }); }
+  document.getElementById("colRows").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-key]"); if (!b) { return; }
+    b.disabled = true;
+    UPFI.call("setCollectionHidden", { key: b.dataset.key, hidden: b.dataset.hide === "1" }).then(function (j) {
+      hiddenNow = j.hidden; drawCols(); flash("success", "Saved. The public site updates after the next rebuild.");
+    }).catch(function (e) { fail(e); drawCols(); });
+  });
+  drawCols();
+
   start();
+  if (UPFI.isSignedIn()) { loadCols(); }
 })();
 </script>

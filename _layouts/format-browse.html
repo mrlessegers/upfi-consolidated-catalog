@@ -7,6 +7,7 @@ layout: default
 {%- assign field_defs = site.data.catalog-fields -%}
 {%- assign recs = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
 {%- if mod -%}{%- assign recs = recs | where: 'module', mod.key -%}{%- endif -%}
+{%- assign is_hidden = false -%}{%- if mod and site.data.hidden-collections.hidden contains mod.key -%}{%- assign is_hidden = true -%}{%- assign recs = '' | split: ',' -%}{%- endif -%}
 {%- assign heroimg = recs | where_exp: 'r', "r.format contains 'image'" | first -%}
 {%- assign recdates = recs | map: 'date' -%}
 <div class="upfi-page-head{% if heroimg %} upfi-page-head-img{% endif %}"{% if heroimg %} style="--upfi-head-img: url('{% if heroimg.filename contains '/' %}{{ heroimg.filename }}{% else %}{{ heroimg.filename | prepend: '/objects/' | relative_url }}{% endif %}');"{% endif %}>
@@ -31,6 +32,7 @@ layout: default
 </div>
 
 <div class="container-xl my-4">
+  {% if is_hidden %}<div class="alert alert-secondary" role="status"><strong>This collection is not currently public.</strong> It has been hidden by the archive. <a href="{{ '/request-access.html' | relative_url }}">Request access</a> if you need to consult it.</div>{% endif %}
   {{ content }}
   <div class="row g-4">
     <aside class="col-lg-3" aria-label="Filters">

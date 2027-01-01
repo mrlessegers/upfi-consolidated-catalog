@@ -10,11 +10,11 @@
       </div>
       <div class="col-6 col-lg-2">
         <div class="upfi-footer-head">Audiovisual</div>
-        <ul class="list-unstyled">{% for m in mods %}{% if m.group == 'av' %}<li><a href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a></li>{% endif %}{% endfor %}</ul>
+        <ul class="list-unstyled">{% for m in mods %}{% if m.group == 'av' %}{% unless site.data.hidden-collections.hidden contains m.key %}<li><a href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a></li>{% endunless %}{% endif %}{% endfor %}</ul>
       </div>
       <div class="col-6 col-lg-2">
         <div class="upfi-footer-head">Film-related</div>
-        <ul class="list-unstyled">{% for m in mods %}{% if m.group == 'frm' %}<li><a href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a></li>{% endif %}{% endfor %}</ul>
+        <ul class="list-unstyled">{% for m in mods %}{% if m.group == 'frm' %}{% unless site.data.hidden-collections.hidden contains m.key %}<li><a href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a></li>{% endunless %}{% endif %}{% endfor %}</ul>
       </div>
       <div class="col-6 col-lg-3">
         <div class="upfi-footer-head">Catalog</div>

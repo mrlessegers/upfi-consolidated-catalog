@@ -346,8 +346,39 @@ var ADMIN_ACTIONS = {
   saveCataloger: function (user, b) { return saveCataloger_(user, b.cataloger || {}); },
   removeCataloger: function (user, b) { return removeCataloger_(user, String(b.email || '').toLowerCase()); },
   listRequests: function () { return { ok: true, requests: requestRows_() }; },
-  updateRequest: function (user, b) { return updateRequest_(user, b); }
+  updateRequest: function (user, b) { return updateRequest_(user, b); },
+  listHidden: function () { return { ok: true, hidden: loadHidden_().list }; },
+  setCollectionHidden: function (user, b) { return setCollectionHidden_(user, b); }
 };
+
+/* ---------------- hidden collections (_data/hidden-collections.yml) ---------------- */
+
+var HIDDEN_PATH = '_data/hidden-collections.yml';
+
+function loadHidden_() {
+  var f = gh_('get', contentsPath_(HIDDEN_PATH) + '?ref=' + BRANCH);
+  var text = Utilities.newBlob(Utilities.base64Decode(f.content.replace(/\n/g, ''))).getDataAsString('UTF-8');
+  var list = [], m = text.match(/^hidden:\s*\[(.*)\]/m);
+  if (m) { list = m[1].split(',').map(function (x) { return x.replace(/["'\s]/g, ''); }).filter(String); }
+  else { (text.match(/^\s*-\s*([a-z]+)/gm) || []).forEach(function (l) { list.push(l.replace(/[-\s]/g, '')); }); }
+  return { sha: f.sha, list: list };
+}
+
+function setCollectionHidden_(user, b) {
+  var key = String(b.key || '');
+  if (!/^[a-z]+$/.test(key)) throw httpError_(400, 'Unknown collection.');
+  var cur = loadHidden_(), list = cur.list.filter(function (k) { return k !== key; });
+  if (b.hidden) list.push(key);
+  list.sort();
+  var yml = '# Collections (format modules) hidden from public view.\n' +
+    '# Managed from Admin > Collections; edit by hand only if needed. Keys are from catalog-modules.yml.\n' +
+    'hidden: [' + list.join(', ') + ']\n';
+  gh_('put', contentsPath_(HIDDEN_PATH), {
+    message: (b.hidden ? 'Hide' : 'Show') + ' collection ' + key + ' (by ' + user.email + ')',
+    content: Utilities.base64Encode(Utilities.newBlob(yml).getBytes()), sha: cur.sha, branch: BRANCH
+  });
+  return { ok: true, hidden: list };
+}
 var REQUEST_STATUSES = ['new', 'in review', 'approved', 'scheduled', 'declined', 'done'];
 
 function catalogersSheet_() {
