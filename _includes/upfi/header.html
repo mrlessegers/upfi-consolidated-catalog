@@ -33,7 +33,7 @@
           <li class="nav-item"><a class="nav-link{% if page.url == '/browse.html' %} active{% endif %}" href="{{ '/browse.html' | relative_url }}">Browse</a></li>
           <li class="nav-item"><a class="nav-link{% if page.url == '/subjects.html' %} active{% endif %}" href="{{ '/subjects.html' | relative_url }}">Subjects</a></li>
           <li class="nav-item"><a class="nav-link{% if page.url == '/about.html' %} active{% endif %}" href="{{ '/about.html' | relative_url }}">About</a></li>
-          <li class="nav-item"><a class="nav-link{% if page.url == '/request-access.html' %} active{% endif %}" href="{{ '/request-access.html' | relative_url }}">Request Access</a></li>
+          {% if site.data.site-settings.request_access != false %}<li class="nav-item"><a class="nav-link{% if page.url == '/request-access.html' %} active{% endif %}" href="{{ '/request-access.html' | relative_url }}">Request Access</a></li>{% endif %}
           <li class="nav-item ms-lg-2">
             <form class="upfi-navsearch" action="{{ '/browse.html' | relative_url }}" method="get" role="search">
               <label for="navQ" class="visually-hidden">Search the catalog</label>

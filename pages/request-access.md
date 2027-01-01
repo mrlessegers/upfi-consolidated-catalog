@@ -3,7 +3,10 @@ title: Request Access
 layout: page
 permalink: /request-access.html
 ---
-{%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
+{% if site.data.site-settings.request_access == false %}
+<h1 class="upfi-title">Request access</h1>
+<p class="lead">Requests for research viewing are not being accepted right now. Please check back later or contact the archive directly.</p>
+{% else %}{%- assign all = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
 <div class="row g-4">
 <div class="col-lg-8">
 <h1 class="upfi-title">Request access</h1>
@@ -117,3 +120,5 @@ var upfiTitles = {
   });
 })();
 </script>
+
+{% endif %}

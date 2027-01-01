@@ -44,7 +44,7 @@ layout: default
         <div class="upfi-factrow"><span>Unit</span><strong>Film Archives and Library</strong></div>
         <div class="upfi-factrow"><span>Location</span><strong>U.P. Diliman, Quezon City</strong></div>
         <div class="upfi-factrow"><span>Access</span><strong>Research viewing on site, by appointment</strong></div>
-        <a class="btn btn-primary w-100 mt-3" href="{{ '/request-access.html' | relative_url }}">Request access</a>
+        {% if site.data.site-settings.request_access != false %}<a class="btn btn-primary w-100 mt-3" href="{{ '/request-access.html' | relative_url }}">Request access</a>{% endif %}
       </div>
     </aside>
   </section>

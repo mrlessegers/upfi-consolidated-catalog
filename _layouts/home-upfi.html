@@ -29,7 +29,7 @@ layout: default
       <div class="upfi-callout">
         <div class="upfi-kicker-dark">Visit &amp; research</div>
         <p>Holdings are available for research viewing on site, by appointment. Find an item, then use <em>Request access</em> on its page.</p>
-        <a class="btn btn-primary" href="{{ '/request-access.html' | relative_url }}">Request access</a>
+        {% if site.data.site-settings.request_access != false %}<a class="btn btn-primary" href="{{ '/request-access.html' | relative_url }}">Request access</a>{% endif %}
         <a class="btn btn-outline-dark ms-1" href="{{ '/collections.html' | relative_url }}">All collections</a>
       </div>
     </div>

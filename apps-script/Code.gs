@@ -347,9 +347,31 @@ var ADMIN_ACTIONS = {
   removeCataloger: function (user, b) { return removeCataloger_(user, String(b.email || '').toLowerCase()); },
   listRequests: function () { return { ok: true, requests: requestRows_() }; },
   updateRequest: function (user, b) { return updateRequest_(user, b); },
+  getSettings: function () { return { ok: true, request_access: loadSettings_().on }; },
+  setRequestAccess: function (user, b) { return setRequestAccess_(user, b); },
   listHidden: function () { return { ok: true, hidden: loadHidden_().list }; },
   setCollectionHidden: function (user, b) { return setCollectionHidden_(user, b); }
 };
+
+/* ---------------- site settings (_data/site-settings.yml) ---------------- */
+
+var SETTINGS_PATH = '_data/site-settings.yml';
+
+function loadSettings_() {
+  var f = gh_('get', contentsPath_(SETTINGS_PATH) + '?ref=' + BRANCH);
+  var text = Utilities.newBlob(Utilities.base64Decode(f.content.replace(/\n/g, ''))).getDataAsString('UTF-8');
+  return { sha: f.sha, on: !/^request_access:\s*false/m.test(text) };
+}
+
+function setRequestAccess_(user, b) {
+  var on = !!b.enabled, cur = loadSettings_();
+  var yml = '# Site-wide switches. Managed from Admin > Site settings.\nrequest_access: ' + (on ? 'true' : 'false') + '\n';
+  gh_('put', contentsPath_(SETTINGS_PATH), {
+    message: 'Request Access turned ' + (on ? 'on' : 'off') + ' (by ' + user.email + ')',
+    content: Utilities.base64Encode(Utilities.newBlob(yml).getBytes()), sha: cur.sha, branch: BRANCH
+  });
+  return { ok: true, request_access: on };
+}
 
 /* ---------------- hidden collections (_data/hidden-collections.yml) ---------------- */
 
@@ -452,6 +474,7 @@ function updateRequest_(user, b) {
 /* ---------------- access requests (public form) ---------------- */
 
 function accessRequest_(p) {
+  try { if (!loadSettings_().on) return ContentService.createTextOutput('Requests are closed.'); } catch (e) {}
   var ss = ss_();
   var sheet = ss.getSheetByName(REQUESTS_TAB) || ss.insertSheet(REQUESTS_TAB);
   if (sheet.getLastRow() === 0) { sheet.appendRow(REQUEST_FIELDS.concat(['status', 'staff notes'])); sheet.setFrozenRows(1); }
