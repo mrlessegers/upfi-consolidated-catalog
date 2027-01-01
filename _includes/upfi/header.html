@@ -21,11 +21,11 @@
               <div class="row g-0">
                 <div class="col-sm-5">
                   <div class="upfi-mega-head">Audiovisual</div>
-                  {% for m in mods %}{% if m.group == 'av' %}<a class="dropdown-item" href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a>{% endif %}{% endfor %}
+                  {% for m in mods %}{% if m.group == 'av' %}{% unless site.data.hidden-collections.hidden contains m.key %}<a class="dropdown-item" href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a>{% endunless %}{% endif %}{% endfor %}
                 </div>
                 <div class="col-sm-7">
                   <div class="upfi-mega-head">Film-related materials</div>
-                  {% for m in mods %}{% if m.group == 'frm' %}<a class="dropdown-item" href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a>{% endif %}{% endfor %}
+                  {% for m in mods %}{% if m.group == 'frm' %}{% unless site.data.hidden-collections.hidden contains m.key %}<a class="dropdown-item" href="{{ '/formats/' | append: m.key | append: '.html' | relative_url }}">{{ m.label }}</a>{% endunless %}{% endif %}{% endfor %}
                 </div>
               </div>
             </div>

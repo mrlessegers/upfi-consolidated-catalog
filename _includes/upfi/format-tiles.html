@@ -8,6 +8,7 @@
 <div class="row g-3 mb-5">
   {%- assign mods = site.data.catalog-modules.modules | where: 'group', gp[0] -%}
   {%- for m in mods -%}
+  {%- if site.data.hidden-collections.hidden contains m.key -%}{%- continue -%}{%- endif -%}
   {%- assign recs = all | where: 'module', m.key -%}
   {%- assign withimg = recs | where_exp: 'r', "r.format contains 'image'" | first -%}
   {%- assign dates = recs | map: 'date' -%}
