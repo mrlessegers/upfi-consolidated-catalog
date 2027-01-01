@@ -32,7 +32,7 @@ layout: default
 </div>
 
 <div class="container-xl my-4">
-  {% if is_hidden %}<div class="alert alert-secondary" role="status"><strong>This collection is not currently public.</strong> It has been hidden by the archive. <a href="{{ '/request-access.html' | relative_url }}">Request access</a> if you need to consult it.</div>{% endif %}
+  {% if is_hidden %}<div class="alert alert-secondary" role="status"><strong>This collection is not currently public.</strong> It has been hidden by the archive. {% if site.data.site-settings.request_access != false %}<a href="{{ '/request-access.html' | relative_url }}">Request access</a> if you need to consult it.{% endif %}</div>{% endif %}
   {{ content }}
   <div class="row g-4">
     <aside class="col-lg-3" aria-label="Filters">

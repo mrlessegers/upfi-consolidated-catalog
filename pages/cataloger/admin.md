@@ -20,6 +20,7 @@ sitemap: false
     <li class="nav-item"><button class="nav-link active" data-tab="catalogers" type="button">Catalogers <span id="catCount" class="upfi-n"></span></button></li>
     <li class="nav-item"><button class="nav-link" data-tab="requests" type="button">Access requests <span id="reqCount" class="upfi-n"></span></button></li>
     <li class="nav-item"><button class="nav-link" data-tab="collections" type="button">Collections</button></li>
+    <li class="nav-item"><button class="nav-link" data-tab="settings" type="button">Site settings</button></li>
   </ul>
   <div id="adminMsg" role="status" aria-live="polite"></div>
 
@@ -48,6 +49,14 @@ sitemap: false
       </table>
     </div>
     <p class="small text-muted">Hiding is visibility only: the records remain in the public repository until the catalog moves to a private one.</p>
+  </section>
+
+  <section id="tab-settings" class="d-none">
+    <div class="upfi-panel d-flex flex-wrap align-items-center gap-3">
+      <div class="me-auto"><strong>Request Access</strong><div class="small text-muted">When off, the Request Access links and buttons disappear, the request page says requests are closed, and the backend rejects new requests.</div></div>
+      <span id="raState" class="badge text-bg-secondary">…</span>
+      <button id="raBtn" class="btn btn-dark btn-sm" type="button">…</button>
+    </div>
   </section>
 
   <section id="tab-requests" class="d-none">
@@ -98,6 +107,7 @@ sitemap: false
       document.getElementById("tab-catalogers").classList.toggle("d-none", b.dataset.tab !== "catalogers");
       document.getElementById("tab-requests").classList.toggle("d-none", b.dataset.tab !== "requests");
       document.getElementById("tab-collections").classList.toggle("d-none", b.dataset.tab !== "collections");
+      document.getElementById("tab-settings").classList.toggle("d-none", b.dataset.tab !== "settings");
       msg.innerHTML = "";
     });
   });
@@ -194,7 +204,20 @@ sitemap: false
   });
   drawCols();
 
+  var raOn = {{ site.data.site-settings.request_access | default: true | jsonify }};
+  function drawRa() {
+    document.getElementById("raState").textContent = raOn ? "On" : "Off";
+    document.getElementById("raBtn").textContent = raOn ? "Turn off" : "Turn on";
+  }
+  document.getElementById("raBtn").addEventListener("click", function () {
+    var b = this; b.disabled = true;
+    UPFI.call("setRequestAccess", { enabled: !raOn }).then(function (j) {
+      raOn = j.request_access; drawRa(); flash("success", "Saved. The public site updates after the next rebuild.");
+    }).catch(fail).then(function () { b.disabled = false; });
+  });
+  drawRa();
+
   start();
-  if (UPFI.isSignedIn()) { loadCols(); }
+  if (UPFI.isSignedIn()) { loadCols(); UPFI.call("getSettings").then(function (j) { raOn = j.request_access; drawRa(); }).catch(function () {}); }
 })();
 </script>

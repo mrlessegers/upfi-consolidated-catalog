@@ -1,0 +1,2 @@
+# Site-wide switches. Managed from Admin > Site settings.
+request_access: true
