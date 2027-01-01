@@ -7,7 +7,8 @@ catalogs of the **UPFI Film Archives and Library** (University of the Philippine
 - Status: **sandbox**. It is meant to move to the official `upfifilmarchives` GitHub organization and Vercel.
   What is planned, decided and still to build is in [HANDOFF.md](HANDOFF.md).
 
-This README explains how the site works and how to change its basic parts. If you are new, read
+This README explains how the site works and how to change its basic parts. Step-by-step instructions for catalogers and admins, with screenshots, are in the
+**[Manual of Operations](docs/MANUAL.md)**. If you are new, read
 *How it works*, then jump to the *How to...* section you need.
 
 ---

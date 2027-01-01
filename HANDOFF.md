@@ -2,7 +2,7 @@
 
 Everything planned and discussed so far, what is live, what is waiting, and what to build next.
 Written 2027-01-01 from the project chat, project notes, this repository and its pull requests.
-For how the site works, see [README.md](README.md).
+For how the site works, see [README.md](README.md); for day-to-day steps, see [docs/MANUAL.md](docs/MANUAL.md).
 
 ## 1. Purpose
 
